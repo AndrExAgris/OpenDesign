@@ -1,0 +1,18 @@
+# Open Design 2.0 (revisão 2.0.1)
+
+A especificação está em `docs/open-design-2.0.md`. Esta pasta implementa as etapas 1 a 6 da seção 15 como uma camada separada: **nada muda na 1.3** enquanto `<html>` não tiver `data-od-versao="2.0"`.
+
+```html
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<link rel="stylesheet" href="v2/tokens-2.0.css">
+<link rel="stylesheet" href="v2/tema-2.0.css">
+<html data-od-versao="2.0" data-familia="orange" data-densidade="equilibrada">
+```
+
+- `tokens-2.0.css` / `tokens-2.0.json`: gerados por `ferramentas/gerar_tokens_2_0.py`. Contêm as primitivas (`--primitive-color-orange-action`), os tokens semânticos em inglês (`--surface-base`, `--text-primary`, `--action-primary-background`, `--container-primary-background`), a geometria, a tipografia (`--type-body-lg`), o movimento, as paletas de gráficos e as fontes Inter e Source Serif 4 (locais, em `fontes/`).
+- `tema-2.0.css`: liga os tokens 2.0 às variáveis que os componentes já usam (`--fundo`, `--primaria`...) e muda só o que a 2.0 muda: foco branco de 2 px afastado 2 px, desabilitado com 38% e película neutra, bordas de 2 px e divisores de 1 px, campos com `border.control` de 3:1, barras em `surface.bar`, botões sem relevo, secundário tonal, seleção no container da família (ou só borda com `data-selecao="borda"`), sombras em duas camadas, alturas da tabela 4.5 e corpo de 16 px.
+- `data-familia`: orange, teal, violet, plum, emerald, fern, copper, gold, steel, graphite, wine ou abyssal.
+- `data-categoria`: aceita o id da 2.0 ou o nome da versão atual (roxo → violet), para os cartões de categoria.
+
+As decisões da avaliação e as revisões feitas depois da pesquisa estão nas seções 19 e 20 da especificação. As exceções de contraste (Laranja 3,05, Verde-petróleo 2,23 e Dourado 3,14 com texto branco) foram aceitas e continuam medidas e mostradas no site. A única decisão em aberto é o estilo do selecionado (fundo ou borda).

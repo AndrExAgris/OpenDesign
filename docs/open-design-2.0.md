@@ -1,7 +1,9 @@
-# Open Design 1.0
+# Open Design 2.0
 ## Especificação geral do Design System
 
-**Status:** Especificação conceitual consolidada, preparada para implementação e validação.
+**Versão:** 2.0, revisão 2.0.1 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 2.0" até ser renumerado.
+
+**Status:** Especificação aprovada na avaliação do site de amostra, com uma decisão em aberto (estilo do controle de seleção, seção 8.2). As mudanças desta revisão estão no registro da seção 19 e as notas de pesquisa na seção 20.
 
 **Objetivo:** Estabelecer uma linguagem visual e funcional compartilhada entre os projetos Web e Android, mantendo consistência, acessibilidade, personalização e flexibilidade para diferentes tipos de aplicação.
 
@@ -119,7 +121,7 @@ O texto branco é uma decisão visual intencional e deve ser mantido por consist
 - Teal: 2,23:1.
 - Gold: 3,14:1.
 
-Essas exceções devem ser documentadas e não podem ser apresentadas como conformidade AA. Não utilizar essas combinações em textos pequenos ou informações essenciais sem uma alternativa acessível.
+**Decisão (2.0.1): exceção de contraste aceita.** O texto branco sobre Orange, Teal e Gold fica como está, por decisão de identidade. As combinações continuam sem conformidade AA e não podem ser apresentadas como conformes. Teal fica abaixo até de 3:1, o mínimo para texto grande (24 px, ou 18,66 px em negrito). Em textos pequenos ou informações essenciais, use a alternativa acessível: texto do container sobre o container (botão tonal) ou acento sobre a superfície.
 
 As demais cores de ação apresentam contraste aproximado superior a 4,5:1 com texto branco.
 
@@ -208,23 +210,29 @@ Isso permite que as famílias de identidade tenham maior protagonismo.
 
 ## 3.2 Escala oficial de superfícies
 
-| Papel | Token | HEX | RGB |
-|---|---|---|---|
-| Fundo absoluto | `surface.canvas` | `#000000` | 0, 0, 0 |
-| Base | `surface.base` | `#161616` | 22, 22, 22 |
-| Intermediária | `surface.container` | `#262626` | 38, 38, 38 |
-| Elevada | `surface.elevated` | `#393939` | 57, 57, 57 |
+Revisada em 2.0.1: a escala ficou um pouco mais clara, ganhou um papel intermediário e passou a cobrir as barras.
 
-Usos:
+| Papel | Token | HEX | L* | Uso |
+|---|---|---|---:|---|
+| Base | `surface.base` | `#181818` | 8 | Fundo do app |
+| Container | `surface.container` | `#2A2A2A` | 17 | Cartões, painéis, grupos e barras (superior, inferior, lateral) |
+| Container alto | `surface.container-high` | `#343434` | 21 | O que fica dentro de um container: trilho de segmentado, chip, cabeçalho de tabela, campo e bloco de código dentro de cartão, ícone em quadro |
+| Elevada | `surface.elevated` | `#404040` | 27 | Menus, popovers, diálogos, folhas, snackbar, dica |
+| Canvas | `surface.canvas` | `#000000` | 0 | Só fora do app (moldura, letterbox); nunca como fundo de tela |
 
-- `surface.canvas`: fundo mais profundo, especialmente útil como camada externa e em telas OLED.
-- `surface.base`: superfície principal da aplicação.
-- `surface.container`: agrupamentos, cards neutros e áreas de conteúdo.
-- `surface.elevated`: menus, popovers, diálogos, painéis flutuantes e elementos internos elevados.
+Apelidos semânticos, para que os papéis possam se separar no futuro sem trocar os componentes:
 
-O preto absoluto não deve substituir indiscriminadamente as superfícies dos componentes.
+- `surface.bar` = `surface.container`: barras superior e inferior, navegação lateral.
+- `surface.panel` = `surface.container`: painéis e grupos.
+- `surface.floating` e `surface.modal` = `surface.elevated`.
 
-A hierarquia deve ser preservada sem depender exclusivamente de sombras.
+Regras:
+
+- **Como a escala foi construída.** A base passou de `#161616` para `#181818`. Container e elevada subiram na mesma proporção de luminosidade L* (×1,14), o que dá `#2A2A2A` e `#404040`. O papel novo, `#343434`, fica no meio entre os dois. Os degraus (8 → 17 → 21 → 27) são maiores que os do Material 3 escuro (6 → 12 → 17 → 22) porque a 2.0 usa poucas sombras e precisa que a superfície carregue a hierarquia.
+- **Barras têm fundo próprio.** Barra superior, barra inferior e navegação lateral usam `surface.bar`, com divisor de 1 px (`border.subtle`) do lado do conteúdo. A cor do fundo com só uma linha não basta.
+- **Mais alto = mais perto.** Uma superfície dentro de outra sobe um degrau (base → container → container-high). O que flutua usa `elevated` com contorno e sombra (3.6).
+- **Sem preto puro em áreas grandes.** O preto absoluto aumenta o contraste com o texto a ponto de causar brilho e arrasto na rolagem em telas OLED, e impede que as sombras apareçam. Por isso fica fora do app.
+- **Sem superfície de código.** Blocos de código usam `surface.container-high`.
 
 ## 3.3 Superfícies flutuantes e modais
 
@@ -237,71 +245,89 @@ Modais e elementos flutuantes também utilizam bordas, sombras e scrim conforme 
 
 O scrim deve escurecer o conteúdo de fundo sem comprometer a legibilidade do modal.
 
-O valor de 48% de preto é uma referência experimental, sujeito a validação visual.
+**Scrim (2.0.1): preto a 56%.** No tema escuro, o conteúdo de trás já é escuro, então o véu precisa ser mais denso que no claro: o Material 3 usa 32% como base. O modal se destaca pela soma de véu, superfície elevada, contorno translúcido e sombra alta. Abaixo de 50%, cartões coloridos de trás competiam com o diálogo; acima de 65%, o contexto some.
 
 ## 3.4 Neutros de texto
 
-A escala precisa manter hierarquia sem prejudicar a leitura.
+| Papel | Token | Valor | Contraste na base / no container |
+|---|---|---|---|
+| Principal | `text.primary` | `#F4F4F4` | 16,1 / 13,1 |
+| Secundário | `text.secondary` | `#C7C7C7` | 10,5 / 8,5 |
+| Terciário | `text.tertiary` | `#ADADAD` | 7,9 / 6,4 |
+| Desabilitado | `text.disabled` | `#F4F4F4` a 38% | cerca de 3,3 / 2,9 (fora da exigência de contraste) |
+| Inverso | `text.inverse` | `#181818` | — |
 
-Valores de referência anteriores:
+Os três primeiros são conteúdo ativo e passam de 4,5:1 em todas as superfícies, inclusive a elevada.
 
-| Papel | Cor |
-|---|---|
-| Principal | `#F4F4F4` |
-| Secundário | `#C7C7C7` |
-| Terciário | `#ADADAD` |
-| Desabilitado | `#848484` |
+**Desabilitado (2.0.1).** O valor anterior (`#848484`) ficava perto demais do terciário e não parecia inativo. O que comunica "desabilitado" não é uma cor de texto, mas uma combinação aplicada ao componente inteiro:
 
-Os três primeiros representam níveis de conteúdo ativo.
+1. Conteúdo (texto e ícone) a 38% do texto principal (`text.disabled`), igual ao Material 3. Fica bem abaixo do terciário em qualquer superfície.
+2. Fundo de controle preenchido trocado por uma película neutra de 12% (`surface.disabled`). Campos perdem a borda.
+3. Nenhuma cor de família, de erro ou de seleção, e nenhuma sombra.
+4. Nenhuma reação a hover ou pressionado; o cursor mostra not-allowed.
+5. Quando não for óbvio, dizer por que está indisponível e o que libera o controle (texto de apoio ao lado ou dica). Se o motivo for importante, prefira manter o controle ativo e explicar ao usar.
 
-Texto desabilitado deve ser reservado a controles e informações realmente inativos. Não deve ser usado como alternativa genérica para texto terciário.
-
-**Pendente:** a cor definitiva de texto desabilitado ainda não foi aprovada. Deve ser revisada visualmente e ter sua utilização definida com precisão.
-
-O texto inverso deve usar um tom escuro compatível com o contexto, não necessariamente uma única cor aplicada a qualquer superfície.
+A WCAG isenta componentes inativos de contraste mínimo, mas o texto continua legível de perto. Texto desabilitado não substitui o terciário.
 
 ## 3.5 Bordas, divisores e foco
 
-Referências anteriores:
+### Bordas e divisores (2.0.1)
 
-- Divisor sutil: `#373737`.
-- Borda padrão: `#494949`.
-- Borda enfatizada: `#686868`.
-- Foco externo: `#FFFFFF`.
-- Separação interna do foco: `#000000`.
+| Papel | Token | Valor | Contraste no container | Uso |
+|---|---|---|---:|---|
+| Divisor | `border.subtle` | `#3B3B3B` | 1,3 | Divisores de 1 px, contorno do cartão informativo |
+| Contorno | `border.default` | `#525252` | 1,8 | Separação visível, decorativa |
+| Controle | `border.control` | `#7A7A7A` | 3,3 | Limite de campo, caixa de seleção, opção, interruptor, botão contornado |
+| Ênfase | `border.emphasis` | `#9E9E9E` | 5,4 | Hover de controle |
+| Flutuante | `border.overlay` | branco a 8% | — | Contorno de 1 px de menu, diálogo, folha, snackbar |
+| Desabilitado | `border.disabled` | `#F4F4F4` a 12% | — | Caixa e opção desabilitadas |
 
-Esses valores precisam ser revisados em conjunto com a nova escala de superfícies inspirada no Carbon.
+O papel novo é `border.control`. A WCAG 1.4.11 pede 3:1 para o que identifica um componente: sem a borda, não se sabe onde está o campo. Os valores antigos (`#494949` e `#686868`) davam de 1,6 a 2,6:1 e ficavam abaixo disso. Material e Carbon também usam um cinza médio forte no contorno dos campos.
 
-Espessuras aprovadas:
+Espessuras: bordas de 2 px; divisores de 1 px; ênfase de 4 px (faixa dos avisos); foco de 2 px.
 
-| Papel | Espessura |
+### Foco (2.0.1)
+
+O foco foi refeito do zero. A versão anterior (anel de 4 px com separação preta) era pesada demais.
+
+| Propriedade | Valor |
 |---|---|
-| Sutil | 2 px |
-| Padrão | 2 px |
-| Enfatizada | 4 px |
-| Foco | 4 px |
+| Forma | Anel (outline) que acompanha o raio do componente |
+| Espessura | 2 px (`border.width.focus`) |
+| Cor | Branco `#FFFFFF` (`border.focus`), em qualquer família |
+| Afastamento | 2 px para fora (`focus.ring.offset`): o fundo aparece entre o anel e o controle |
+| Variante para dentro | −2 px (`focus.ring.offset.inset`) em itens encostados: linhas de lista, itens de menu, abas, células de tabela, itens de navegação |
+| Quando | Só com `:focus-visible` (teclado, controle remoto, leitor de tela); clique e toque não mostram |
 
-Bordas sutis e padrão diferem principalmente pelo contraste e pela função, não pela espessura.
+Por que assim:
 
-O foco deve ser perceptível e independente da cor de identidade.
+- **Fino e visível ao mesmo tempo.** 2 px é a espessura mínima da WCAG 2.4.13 (aparência do foco, AAA) quando o indicador fica em volta do componente. Branco sobre as superfícies dá de 9:1 a 16:1, muito acima dos 3:1 exigidos entre o estado focado e o não focado.
+- **Independente da família.** O afastamento faz o anel ficar sobre a superfície, não sobre a cor do controle. Por isso a separação preta deixou de ser necessária: o próprio vão faz esse papel. É o mesmo princípio do Atlassian (2 px, afastado) e do Radix (anel de 2 px). O Carbon usa 2 px branco no tema escuro; o Fluent, 2 px com um traço interno.
+- **Combina com os estados.** Em erro, a borda vermelha fica e o anel aparece por fora. Em selecionado, o container fica e o anel aparece por fora. O anel nunca troca de cor.
+- **Para dentro só quando precisa.** Dentro de listas e menus que rolam, um anel para fora seria cortado. Nesses casos o anel vai para dentro, sobre o fundo do item. A WCAG considera um anel interno de 2 px mais fraco: aceitável no nível AA (2.4.7), não suficiente para o AAA.
+- **Campos.** Além do anel, a borda do campo vai para `border.emphasis`.
+- **Alto contraste do sistema.** O anel usa `outline`, que o modo de cores forçadas troca sozinho pela cor de destaque do sistema.
+- **Nunca coberto.** Barras fixas e folhas não podem esconder o elemento focado (WCAG 2.4.11): role com margem (`scroll-padding`).
 
 ## 3.6 Profundidade e sombras
 
 Modelo de profundidade:
 
 - Integrada: superfície base, sem sombra.
-- Contida: superfície intermediária, normalmente sem sombra.
-- Elevada: superfície elevada.
-- Flutuante: superfície elevada, borda discreta e sombra.
-- Modal: scrim, superfície elevada e sombra.
+- Contida: container. O cartão informativo tem contorno de 1 px e sombra baixa (vem da 1.3); os outros cartões não têm sombra.
+- Flutuante: superfície elevada, contorno translúcido de 1 px, fio de luz no topo e sombra média.
+- Modal: scrim, superfície elevada, contorno, fio de luz e sombra alta.
 
-Referências de sombra:
+**Sombras (2.0.1).** As referências anteriores, com uma camada só e 18 a 28% de preto, quase não apareciam sobre o cinza escuro. A revisão segue o modelo de duas camadas do Fluent: uma sombra curta e mais densa, que desenha a borda, e uma longa, que dá a distância. As opacidades são de tema escuro, mais altas que as do claro.
 
-| Nível | Deslocamento Y | Blur | Opacidade preta |
-|---|---:|---:|---:|
-| Low | 2 px | 6 px | 18% |
-| Medium | 4 px | 12 px | 22% |
-| High | 8 px | 24 px | 28% |
+| Nível | Token | Valor | Uso |
+|---|---|---|---|
+| Baixa | `shadow.low` | `0 1px 2px` 40% + `0 2px 6px` 32% | Cartão informativo |
+| Média | `shadow.medium` | `0 2px 4px` 40% + `0 8px 16px` 40% | Menu, popover, snackbar, dica, FAB |
+| Alta | `shadow.high` | `0 4px 8px` 45% + `0 16px 32px` 50% | Diálogo, folha inferior |
+| Fio de luz | `shadow.highlight` | `inset 0 1px 0` branco a 6% | Topo do que é elevado |
+
+No escuro, a sombra sozinha não basta: sobre `#181818` há pouca luminosidade para escurecer. Por isso o que flutua soma superfície mais clara, contorno translúcido e o fio de luz no topo, como fazem Apple, Radix e Linear. A 1.3 já usava esse fio nos cartões.
 
 Evitar:
 
@@ -439,6 +465,12 @@ No Android, áreas interativas devem preservar pelo menos 48 dp de área de toqu
 
 Na Web, respeitar as recomendações de alvos de toque da WCAG e considerar interfaces touch.
 
+**Revisão 2.0.1.** As três densidades seguem os passos de 8 px do Carbon (32, 40, 48) e o sistema de densidade do Material. Regras:
+
+- A compacta é para interfaces com mouse (painéis, tabelas, ferramentas de desktop). Em toque, use a padrão ou a confortável.
+- A área de toque é separada do tamanho visual: no mínimo 24 × 24 px (WCAG 2.5.8, AA), 44 pt no iOS e 48 dp no Android. Um botão compacto de 32 px ganha a área extra com margem invisível.
+- A densidade muda alturas e espaços internos, nunca o tamanho do texto do corpo.
+
 ## 4.6 Iconografia
 
 Escala:
@@ -553,7 +585,13 @@ Evitar efeitos de mola, quique e elasticidade como comportamento padrão.
 
 Respeitar `prefers-reduced-motion` na Web e as configurações equivalentes no Android.
 
-Essas durações são referências para validação na implementação.
+**Revisão 2.0.1:**
+
+- Curvas: `motion.easing` padrão `cubic-bezier(0.2, 0, 0, 1)`; entrada `cubic-bezier(0, 0, 0, 1)`; saída `cubic-bezier(0.3, 0, 1, 1)`.
+- A saída é mais curta que a entrada (cerca de 75%): fechar deve parecer imediato.
+- Hover e pressionado usam `motion.fast`; abrir menus e trocar abas, `motion.normal`; folhas e diálogos, `motion.slow`; resultado de partida, `motion.special`.
+- Com movimento reduzido: sem deslocamento, escala ou paralaxe; só esmaecer, em até `motion.fast`. Indicadores de progresso continuam (são informação), mas sem pulsar.
+- Nada pisca mais de 3 vezes por segundo (WCAG 2.3.1).
 
 ---
 
@@ -586,6 +624,21 @@ Exemplos:
 - Selected + Focus: seleção preservada com anel de foco.
 - Disabled: não recebe hover, pressed ou focus.
 - Readonly: diferente de disabled; pode receber foco e permitir leitura.
+
+**Ordem de prioridade (2.0.1):** desabilitado > erro > foco > selecionado > pressionado > hover. Como cada um aparece:
+
+| Combinação | Resultado |
+|---|---|
+| Selecionado + hover | Fundo de seleção com a camada de estado de 8% por cima |
+| Selecionado + pressionado | Fundo de seleção com camada de 12% |
+| Selecionado + foco | Seleção preservada, anel branco por fora |
+| Erro + foco | Borda de erro preservada, anel branco por fora |
+| Erro + hover | Borda de erro preservada (não vai para `border.emphasis`) |
+| Desabilitado + selecionado | Película neutra; a marca (✓) fica, sem a cor da família |
+| Readonly | Borda tracejada `border.subtle`, sem fundo; recebe foco |
+| Carregando | Conteúdo substituído pelo indicador; largura mantida; sem hover |
+
+Camadas de estado: `state.hover` é branco a 8% e `state.pressed` é branco a 12%. As ações preenchidas usam os valores explícitos de 7.4.
 
 ## 7.3 Matriz de estados
 
@@ -655,6 +708,7 @@ Ações destrutivas devem receber confirmação conforme risco e reversibilidade
 ### Icon Button
 
 - Mesmas hierarquias do Button.
+- **Sem preenchimento (2.0.1):** setas de navegação (voltar, anterior, próximo), busca, notificações e similares ficam em `text.primary` (branco) em repouso. No hover, ganham a camada de estado e o ícone vai para o acento da família; ativo (`aria-pressed`) também fica no acento; desabilitado em 38%. A cor da família fica reservada para o que é ação principal ou está ativo, como no botão de ícone padrão do Material e no "ghost" do Carbon e do Radix. Setas dentro de linhas de lista seguem `text.secondary`.
 - Escala visual de 32, 40 e 48 px.
 - Nome acessível obrigatório.
 - Tooltip em interfaces com mouse quando a função não for óbvia.
@@ -703,6 +757,15 @@ Variantes:
 - Suggestion.
 
 Chips selecionáveis utilizam container tonal como padrão. Borda é opcional.
+
+**Decisão em aberto (2.0.1): estilo do selecionado.** Há duas variantes implementadas para chip, segmentado, cartão de seleção, linha de lista e item de navegação. O site de amostra mostra as duas lado a lado.
+
+| Variante | Selecionado | Por quê |
+|---|---|---|
+| Fundo (2.0, padrão) | Fundo no container da família, texto do container, ✓ | Mais forte à distância e em telas pequenas; usado pelo Material 3 (chips de filtro, segmentado) |
+| Borda (1.3) | Fundo neutro, contorno de 2 px no acento, ✓ | Mais calmo em telas com muitas opções; o contorno passa de 3:1 contra o não selecionado |
+
+Nas duas, a marca (✓ ou indicador) continua, para não depender só da cor (WCAG 1.4.1). No código: `data-selecao="borda"` em qualquer ancestral.
 
 ### Segmented Control
 
@@ -795,9 +858,9 @@ Alternativa compacta à navegação lateral, especialmente em telas intermediár
 
 O Card é flexível e possui quatro usos principais:
 
-1. Informativo: superfície neutra, descrição e ações.
+1. Informativo: superfície neutra (`surface.container`) com contorno de 1 px (`border.subtle`) e sombra baixa, como na 1.3, com descrição e ações.
 2. Categoria: container tonal colorido, ícone de acento e título.
-3. Seleção: opção selecionável com estado persistente.
+3. Seleção: opção selecionável com estado persistente. Selecionado com fundo no container da família e contorno de 2 px no acento.
 4. Conteúdo: imagem, metadados, descrição e ações.
 
 Cards de categoria são variantes do Card, não um componente separado obrigatório.
@@ -1001,6 +1064,18 @@ Em telas menores:
 
 A composição deve ser orientada pelo conteúdo, e não por breakpoints rígidos definidos antecipadamente.
 
+**Classes de janela (2.0.1)**, as mesmas do Material 3 e do Android, para que Web e Compose decidam igual:
+
+| Classe | Largura | Colunas | Margem | Navegação |
+|---|---|---:|---:|---|
+| Compacta | < 600 px | 4 | 16 px | Barra inferior |
+| Média | 600–839 px | 8 | 24 px | Barra inferior ou trilho |
+| Expandida | 840–1199 px | 12 | 24 px | Trilho ou lateral |
+| Grande | 1200–1599 px | 12 | 32 px | Lateral fixa |
+| Extra grande | ≥ 1600 px | 12 | 32 px, conteúdo limitado | Lateral fixa |
+
+Espaço entre colunas: 16 px nas compactas e 24 px nas demais. Texto longo limitado a cerca de 66 caracteres por linha. Componentes reagem à largura do próprio contêiner (container queries) sempre que possível, e não à da janela.
+
 ## 9.2 Alinhamento
 
 Centralizado:
@@ -1035,10 +1110,10 @@ Para grupos sem ordem numérica.
 Paleta de sete cores:
 
 `#EE7733`
-`#0077BB`
+`#007DC5`
 `#33BBEE`
 `#EE3377`
-`#CC3311`
+`#DF3813`
 `#009988`
 `#BBBBBB`
 
@@ -1066,13 +1141,13 @@ Para valores abaixo e acima de uma referência central.
 
 Sete amostras:
 
-`#365F91`
+`#457ABA`
 `#578CB8`
 `#8FB9CF`
 `#C4C9C5`
 `#E5B477`
 `#DF8051`
-`#BD4E45`
+`#C0574E`
 
 ## 10.4 Térmica
 
@@ -1080,7 +1155,7 @@ Para progressão de frio a quente.
 
 Sete amostras:
 
-`#3B6FB6`
+`#4178C2`
 `#4D9AC6`
 `#69B9B1`
 `#A7C96B`
@@ -1088,7 +1163,11 @@ Sete amostras:
 `#E88A45`
 `#D94F45`
 
-## 10.5 Regras de visualização
+## 10.5 Revisão para fundo escuro (2.0.1)
+
+Todas as cores usadas como marca isolada (linha, barra, ponto) passam de 3:1 sobre `surface.container` (WCAG 1.4.11). Cinco cores foram clareadas mantendo o matiz: categórica 2 `#0077BB` → `#007DC5`, categórica 5 `#CC3311` → `#DF3813`, pontas da divergente (`#365F91` → `#457ABA`, `#BD4E45` → `#C0574E`) e o azul da térmica (`#3B6FB6` → `#4178C2`). Na sequencial, os passos 1 e 2 continuam escuros de propósito (são o "pouco" da escala). Só valem em áreas contíguas (mapa de calor) com legenda e valores, nunca como linha ou barra isolada. As paletas categórica (Paul Tol) e sequencial (Viridis) já foram desenhadas para daltonismo; mesmo assim, séries continuam com rótulo direto, forma ou tracejado além da cor.
+
+## 10.6 Regras de visualização
 
 - Categórica: grupos sem ordem.
 - Sequencial: intensidade crescente.
@@ -1379,25 +1458,27 @@ A ordem recomendada é:
 
 # 16. Pendências conhecidas
 
-As seguintes questões devem ser resolvidas durante a implementação e validação, não tratadas como decisões já aprovadas.
+Situação depois da revisão 2.0.1:
 
-| Pendência | Situação |
-|---|---|
-| Texto desabilitado | Cor final não aprovada |
-| Bordas e divisores | Revisar valores após mudança de superfícies |
-| Bordas Wine e Abyssal | Valores finais pendentes |
-| Contraste geral | Recalcular após implementação |
-| Exceções Orange, Teal e Gold | Documentadas; avaliar usos adequados |
-| Paletas de gráficos | Aprovadas como propostas; validar em fundo escuro e CVD |
-| Tipografia | Testar fontes e escala em aplicações reais |
-| Densidades | Validar visualmente nas plataformas |
-| Estados combinados | Validar em componentes reais |
-| Movimento | Validar durações e acessibilidade |
-| Breakpoints e grades | Definir conforme conteúdo e plataforma |
-| Light Theme | Fora do escopo ativo |
-| OLED | Possibilidade futura |
+| Item | Situação | Onde |
+|---|---|---|
+| Estilo do selecionado (fundo ou borda) | **Em aberto, decisão do responsável** | 8.2 |
+| Texto desabilitado | Resolvido: 38% + película de 12% + sem cor | 3.4 |
+| Bordas e divisores | Resolvido: escala nova com `border.control` de 3:1 | 3.5 |
+| Bordas Wine e Abyssal | Resolvido | 2.5 |
+| Contraste geral | Recalculado (tabelas 3.4 e 3.5) | 3.4, 3.5 |
+| Exceções Orange, Teal e Gold | Aceitas e registradas | 2.3 |
+| Paletas de gráficos | Aprovadas; revisadas para fundo escuro | 10.5 |
+| Tipografia | Aprovada | 5 |
+| Densidades | Regras de toque definidas | 4.5 |
+| Estados combinados | Ordem e aparência definidas | 7.2 |
+| Movimento | Curvas, saída e movimento reduzido definidos | 6.2 |
+| Scrim | 56% | 3.3 |
+| Breakpoints e grades | Classes de janela definidas | 9.1 |
+| Light Theme | Fora do escopo ativo | — |
+| OLED | Possibilidade futura | — |
 
-A existência dessas pendências não impede o início da implementação.
+Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
 
 ---
 
@@ -1439,3 +1520,89 @@ A implementação deve preservar as decisões aprovadas, validar as pendências 
 A prioridade é construir uma base sólida de tokens, superfícies, cores, tipografia, estados e componentes. Depois, os produtos podem utilizar essa base de maneiras diferentes, mantendo a identidade comum.
 
 **Regra principal:** consistência no sistema, flexibilidade nos produtos e clareza para o usuário.
+
+---
+
+# 19. Registro de mudanças
+
+## 2.0.1 (dezembro de 2026): decisões da avaliação
+
+**Renumeração.** "Open Design 1.0" passou a se chamar Open Design 2.0. A versão anterior em uso é a 1.3.
+
+**Decidido na avaliação (fica como na 2.0):**
+
+- Famílias de cor novas.
+- Texto branco sobre Orange, Teal e Gold: exceção de contraste aceita, deixa de ser pendência (2.3).
+- Bordas de Wine e Abyssal: resolvidas.
+- Tipografia, espaçamentos, raios, cores semânticas, bordas, ícones e paletas de gráficos.
+- Botão secundário no container da família; Icon Button e elementos flutuantes.
+- Hover e selecionado.
+- List, Dialog, Bottom Sheet, Snackbar e Tooltip.
+- Cards: os novos ficam. O informativo volta ao da 1.3 (contorno de 1 px e sombra baixa); o de seleção fica o novo (8.5).
+- Sem superfície própria para código (3.2).
+
+**Em aberto:** estilo do selecionado, com fundo ou só borda (8.2). As duas variantes estão implementadas.
+
+**Revisado depois de pesquisa:**
+
+- Foco refeito: anel branco de 2 px, afastado 2 px; para dentro em listas (3.5).
+- Texto desabilitado: combinação de 38% de conteúdo, película de 12% e nenhuma cor (3.4).
+- Sombras em duas camadas com opacidade de tema escuro, mais um fio de luz (3.6).
+- Superfícies mais claras (`#181818`, `#2A2A2A`, `#404040`), com o papel novo `surface.container-high` (`#343434`), os apelidos `surface.bar` e `surface.panel`, e barras com fundo próprio (3.2).
+- Bordas: escala nova e o papel `border.control`, de 3:1 (3.5).
+- Setas e botões de ícone sem preenchimento: brancos, com acento no hover (8.1).
+- Scrim de 56% (3.3).
+- Estados combinados (7.2), movimento (6.2), densidades e toque (4.5), classes de janela (9.1).
+- Paletas de gráficos ajustadas para 3:1 sobre o container (10.5).
+
+**Tokens novos:** `surface.container-high`, `surface.bar`, `surface.panel`, `surface.disabled`, `border.control`, `border.disabled`, `border.overlay`, `focus.ring.offset`, `focus.ring.offset.inset`, `shadow.highlight`, `state.hover`, `state.pressed`, `motion.easing.enter`, `motion.easing.exit`, `breakpoint.*`.
+
+**Tokens removidos:** `border.focus.inner` (a separação preta do foco).
+
+## 2.0 (antes chamada 1.0)
+
+Primeira versão da especificação: Dark Theme neutro, 12 famílias, tokens em inglês, Inter e Source Serif 4, densidades, estados e componentes.
+
+---
+
+# 20. Notas de pesquisa (revisão 2.0.1)
+
+**Foco.**
+- A WCAG 2.2 tem dois critérios novos. O 2.4.11 (AA) pede que o foco não fique coberto. O 2.4.13 (AAA) pede um indicador com área de pelo menos um contorno de 2 px em volta do componente e 3:1 entre o estado focado e o não focado. Anéis para dentro precisam ser mais grossos para ter a mesma área.
+- Sistemas de referência: o Carbon usa 2 px branco no escuro; o Fluent 2, um traço externo de 2 px com um interno de 1 px; o Atlassian, 2 px afastado 2 px; o Radix, anel de 2 px; o Material 3, 3 dp afastado 2 dp; a Apple, um halo na cor de destaque do sistema.
+- Conclusão: com 2 px afastados sobre fundo escuro, branco puro dá o maior contraste possível e dispensa a separação preta.
+
+**Desabilitado.**
+- O Material 3 usa 38% do texto para o conteúdo e 12% para o fundo do controle.
+- O Carbon e o Fluent também usam um tom neutro bem abaixo do texto terciário.
+- A WCAG isenta componentes inativos de contraste.
+- Boas práticas (Carbon, padrão "disabled states"): explicar o motivo e evitar desabilitar quando der para validar ao usar.
+
+**Sombras.**
+- O Fluent 2 constrói sombras com duas camadas (ambiente e chave) e usa opacidades maiores no tema escuro.
+- O Material 3 trocou a elevação por sobreposição de cor por tons de superfície, e mantém a sombra só para o que flutua.
+- Conclusão: no escuro, a separação vem principalmente da superfície mais clara e do contorno; a sombra completa.
+
+**Superfícies.**
+- O Material 2 recomendava `#121212`.
+- O Material 3 escuro usa tons de superfície em L* 6, 12, 17, 22 e 24, com cinco papéis de container (lowest, low, container, high, highest).
+- O Carbon usa camadas (`layer-01` a `03`) que sobem um degrau a cada aninhamento.
+- A Apple separa o fundo base do fundo "elevado" no escuro.
+- Princípios comuns:
+  - evitar o preto puro em áreas grandes;
+  - subir a luminosidade com a elevação;
+  - manter degraus perceptíveis (cerca de 4 a 10 de L*);
+  - não tingir o cinza quando a identidade é colorida.
+- A 2.0 usa quatro papéis, e não cinco como o Material, porque só precisa de um nível de aninhamento dentro do container.
+
+**Bordas.** A WCAG 1.4.11 pede 3:1 para os limites que identificam um controle. Material (outline) e Carbon (borda inferior do campo) usam cinzas médios fortes.
+
+**Gráficos.** O contraste das 28 cores das quatro paletas foi medido contra `#181818` e `#2A2A2A`; cinco ficavam abaixo de 3:1 no container.
+
+Fontes consultadas:
+- W3C, Understanding SC 2.4.13 Focus Appearance (w3.org/WAI/WCAG22/Understanding/focus-appearance).
+- W3C, Understanding SC 2.4.11 e 1.4.11.
+- Fluent 2, Elevation e Color tokens (fluent2.microsoft.design).
+- Carbon, Color tokens e Disabled states (carbondesignsystem.com).
+- Material Design, tone-based surface color (material.io/blog/tone-based-surface-color-m3) e Dark theme (m2.material.io).
+- Sara Soueidan, A guide to designing accessible, WCAG-conformant focus indicators.

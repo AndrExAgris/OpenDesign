@@ -1,7 +1,7 @@
 {
- "name": "Open Design 1.0",
- "status": "implementação para validação (etapas 1 a 6 da seção 15)",
- "source": "docs/open-design-1.0.md",
+ "name": "Open Design 2.0",
+ "status": "revisão 2.0.1: decisões da avaliação aplicadas",
+ "source": "docs/open-design-2.0.md",
  "families": [
   {
    "id": "orange",
@@ -157,10 +157,10 @@
  "charts": {
   "categorical": [
    "#EE7733",
-   "#0077BB",
+   "#007DC5",
    "#33BBEE",
    "#EE3377",
-   "#CC3311",
+   "#DF3813",
    "#009988",
    "#BBBBBB"
   ],
@@ -174,16 +174,16 @@
    "#E5E419"
   ],
   "diverging": [
-   "#365F91",
+   "#457ABA",
    "#578CB8",
    "#8FB9CF",
    "#C4C9C5",
    "#E5B477",
    "#DF8051",
-   "#BD4E45"
+   "#C0574E"
   ],
   "thermal": [
-   "#3B6FB6",
+   "#4178C2",
    "#4D9AC6",
    "#69B9B1",
    "#A7C96B",

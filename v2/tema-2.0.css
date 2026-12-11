@@ -1,0 +1,271 @@
+/* Open Design 2.0: tema (revisão 2.0.1). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
+   Só vale com <html data-od-versao="2.0">: sem o atributo, nada aqui se aplica e a versão atual fica intacta.
+   Os componentes continuam os mesmos (classes e variáveis da versão atual); este arquivo mapeia as variáveis que eles
+   consomem para os tokens semânticos da 2.0 e muda só o comportamento que a especificação muda.
+   As decisões e o porquê de cada valor estão em docs/open-design-2.0.md (registro de mudanças no fim). */
+
+/* ============ Etapa 1. Fundamentos: superfícies, texto, bordas, identidade, semânticas ============ */
+:root[data-od-versao="2.0"] {
+  color-scheme: dark;
+  /* Superfícies (3.2): base é o fundo do app; container é cartão, painel, grupo e barra; container-high fica dentro
+     de um container; elevated flutua. Não há superfície própria para código: o bloco usa container-high. */
+  --fundo: var(--surface-base);
+  --superficie: var(--surface-container);
+  --superficie-elevada: var(--surface-elevated);
+  --superficie-sutil: var(--surface-container-high);
+  --superficie-codigo: var(--surface-container-high);
+  --quadro-icone: var(--surface-container-high);
+  /* Texto (3.4) */
+  --texto: var(--text-primary);
+  --texto-2: var(--text-secondary);
+  --texto-3: var(--text-tertiary);
+  --texto-desabilitado: var(--text-disabled);
+  /* Bordas (3.5) */
+  --borda: var(--border-subtle);
+  --borda-controle: var(--border-control);
+  --borda-enfatizada: var(--border-emphasis);
+  --borda-fina: var(--border-width-default);
+  --largura-divisor: var(--divider-width);
+  /* Camadas de estado (7.1) */
+  --sobreposicao-hover: var(--state-hover);
+  --sobreposicao-pressionado: var(--state-pressed);
+  --sobreposicao-modal: var(--surface-scrim);
+  /* Identidade (2.3 a 2.5): ação, acento, container. */
+  --primaria: var(--action-primary-background);
+  --primaria-hover: var(--action-primary-background-hover);
+  --primaria-pressionado: var(--action-primary-background-pressed);
+  --primaria-sobre: var(--action-primary-foreground);
+  --primaria-texto: var(--accent-primary-foreground);
+  --primaria-fundo: var(--container-primary-background);
+  --primaria-fundo-texto: var(--container-primary-foreground);
+  --secundaria: var(--action-secondary-background);
+  --secundaria-sobre: var(--action-secondary-foreground);
+  --secundaria-texto: var(--accent-secondary-foreground);
+  --secundaria-fundo: var(--container-secondary-background);
+  --secundaria-fundo-texto: var(--container-secondary-foreground);
+  /* Foco (3.5): anel branco de 2 px, afastado 2 px do controle, independente da identidade. */
+  --foco: var(--border-focus);
+  --anel-foco: var(--border-width-focus);
+  /* Semânticas (2.6): uma cor por papel; o fundo dos avisos é derivado. */
+  --sucesso: var(--feedback-success-foreground); --sucesso-texto: var(--feedback-success-foreground); --sucesso-fundo: var(--feedback-success-background); --sucesso-sobre: var(--feedback-success-on-solid);
+  --erro: var(--feedback-error-foreground); --erro-texto: var(--feedback-error-foreground); --erro-fundo: var(--feedback-error-background); --erro-sobre: var(--feedback-error-on-solid);
+  --aviso: var(--feedback-warning-foreground); --aviso-texto: var(--feedback-warning-foreground); --aviso-fundo: var(--feedback-warning-background); --aviso-sobre: var(--feedback-warning-on-solid);
+  --info: var(--feedback-info-foreground); --info-texto: var(--feedback-info-foreground); --info-fundo: var(--feedback-info-background); --info-sobre: var(--feedback-info-on-solid);
+  /* Gráficos (10): eixos X, Y, Z saem da paleta categórica (pendente de validação). */
+  --grafico-x: var(--primitive-chart-categorical-5);
+  --grafico-y: var(--primitive-chart-categorical-6);
+  --grafico-z: var(--primitive-chart-categorical-2);
+
+  /* ============ Etapa 2. Tipografia e geometria ============ */
+  --font-interface: var(--font-family-sans);
+  --font-editorial: var(--font-family-serif);
+  --font-codigo: var(--font-family-mono);
+  --e-1: var(--space-1); --e-2: var(--space-2); --e-3: var(--space-3); --e-4: var(--space-4);
+  --e-5: var(--space-6); --e-6: var(--space-8); --e-7: var(--space-12); --e-8: var(--space-16);
+  --raio-tecnico: var(--radius-none);
+  --raio-indicador: var(--radius-sm);
+  --raio-controle: var(--radius-md);
+  --raio-painel: var(--radius-lg);
+  --raio-flutuante: var(--radius-xl);
+  --raio-total: var(--radius-full);
+  --tamanho-ui-pequeno: 12px; --tamanho-ui: 16px; --tamanho-ui-subtitulo: 16px; --tamanho-ui-titulo: 18px; --tamanho-ui-titulo-pagina: 24px;
+  /* Sombras (3.6): integrada e contida sem sombra; flutuante e modal com sombra. */
+  --sombra-relevo: none;
+  --sombra-afundado: none;
+  --sombra-painel: var(--shadow-low);
+  --sombra-cartao: none;
+  --sombra-menu: var(--shadow-medium), var(--shadow-highlight);
+  --sombra-dialogo: var(--shadow-high), var(--shadow-highlight);
+  /* Movimento (6.2) */
+  --duracao-rapida: var(--motion-fast);
+  --duracao: var(--motion-normal);
+  --duracao-lenta: var(--motion-slow);
+  --curva: var(--motion-easing);
+  /* Densidade padrão (4.5) */
+  --fator: 1; --altura-controle: 40px; --altura-campo: 44px; --altura-chip: 32px; --altura-aba: 48px;
+  --altura-barra-superior: 56px; --altura-item-lista: 48px; --altura-item-nav: 48px;
+}
+:root[data-od-versao="2.0"][data-densidade="compacta"] { --fator: 0.75; --altura-controle: 32px; --altura-campo: 36px; --altura-chip: 28px; --altura-aba: 40px; --altura-barra-superior: 48px; --altura-item-lista: 40px; --altura-item-nav: 40px; }
+:root[data-od-versao="2.0"][data-densidade="equilibrada"] { --fator: 1; --altura-controle: 40px; --altura-campo: 44px; --altura-chip: 32px; --altura-aba: 48px; --altura-barra-superior: 56px; --altura-item-lista: 48px; --altura-item-nav: 48px; }
+:root[data-od-versao="2.0"][data-densidade="arejada"] { --fator: 1.25; --altura-controle: 48px; --altura-campo: 48px; --altura-chip: 40px; --altura-aba: 52px; --altura-barra-superior: 64px; --altura-item-lista: 56px; --altura-item-nav: 56px; }
+
+/* Texto padrão em 16 px (5.3); 14 nos contextos compactos. */
+[data-od-versao="2.0"] body { font-size: 16px; line-height: 24px; }
+[data-od-versao="2.0"] .ui-titulo-pagina { font: var(--type-headline-sm); letter-spacing: 0; }
+[data-od-versao="2.0"] .ui-titulo { font: var(--type-title-md); }
+[data-od-versao="2.0"] .ui-subtitulo { font: var(--type-title-sm); }
+[data-od-versao="2.0"] .ui { font: var(--type-body-lg); }
+[data-od-versao="2.0"] .ui-medio { font: var(--type-label-lg); }
+[data-od-versao="2.0"] .ui-pequeno { font: var(--type-body-sm); }
+[data-od-versao="2.0"] .editorial-destaque { font: 600 48px/56px var(--font-family-serif); }
+[data-od-versao="2.0"] .editorial-leitura, [data-od-versao="2.0"] .texto-editorial { font: 400 18px/27px var(--font-family-serif); max-width: 66ch; }
+[data-od-versao="2.0"] .leitura-destaque { font: 600 48px/56px var(--font-family-sans); font-variant-numeric: tabular-nums; }
+[data-od-versao="2.0"] .leitura { font: 600 28px/36px var(--font-family-sans); font-variant-numeric: tabular-nums; }
+[data-od-versao="2.0"] .barra-superior h1 { font: var(--type-title-lg); }
+[data-od-versao="2.0"] .dialogo h2, [data-od-versao="2.0"] .folha-inferior h2 { font: var(--type-title-lg); }
+/* Ícones de 20 px (4.6), sem passar por cima dos tamanhos dos componentes: :where() mantém a especificidade de .icone. */
+:where([data-od-versao="2.0"]) .icone { width: var(--icon-md); height: var(--icon-md); }
+:where([data-od-versao="2.0"]) .icone-p { width: var(--icon-sm); height: var(--icon-sm); }
+
+/* Divisores de 1 px (8.5): onde a versão atual usava a borda fina para separar. */
+[data-od-versao="2.0"] .barra-superior, [data-od-versao="2.0"] .abas, [data-od-versao="2.0"] .nav-inferior { border-width: 0; }
+[data-od-versao="2.0"] .barra-superior { border-bottom: var(--divider-width) solid var(--border-subtle); }
+[data-od-versao="2.0"] .abas { border-bottom: var(--divider-width) solid var(--border-subtle); }
+[data-od-versao="2.0"] .nav-inferior { border-top: var(--divider-width) solid var(--border-subtle); }
+[data-od-versao="2.0"] .nav-lateral { border-right-width: var(--divider-width); }
+[data-od-versao="2.0"] .nav-rodape { border-top-width: var(--divider-width); }
+[data-od-versao="2.0"] .linha-config + .linha-config::before { height: var(--divider-width); }
+[data-od-versao="2.0"] .divisoria, [data-od-versao="2.0"] .menu-separador { height: var(--divider-width); }
+[data-od-versao="2.0"] .tabela th, [data-od-versao="2.0"] .tabela td { border-bottom-width: var(--divider-width); }
+[data-od-versao="2.0"] .secao + .secao { border-top-width: var(--divider-width); }
+
+/* ============ Etapa 3. Estados ============ */
+/* Foco (3.5 e 7.3, revisão 2.0.1): anel branco de 2 px, 2 px para fora. O fundo aparece no vão, então o anel
+   contrasta com a superfície (16:1 sobre a base) e não encosta na cor do controle: funciona igual em qualquer família,
+   sobre erro e sobre seleção. Itens encostados uns nos outros (listas, menus, abas, tabelas) usam o anel para dentro,
+   para não ser cortado pelo contêiner que rola. */
+[data-od-versao="2.0"] :focus-visible,
+[data-od-versao="2.0"] :is(.entrada, .selecao, .area-texto, .cartao-atalho, .botao, .chip, .fab, .interruptor):focus-visible {
+  outline: var(--border-width-focus) solid var(--border-focus); outline-offset: var(--focus-ring-offset); box-shadow: none;
+}
+[data-od-versao="2.0"] :is(.nav-item, .menu-item, .aba, .linha-config, .linha-item-abrir, .arvore-item, .segmentado button, td, th):focus-visible { outline-offset: var(--focus-ring-offset-inset); }
+[data-od-versao="2.0"] .segmentado > label > input:focus-visible + span { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: var(--focus-ring-offset-inset); }
+[data-od-versao="2.0"] .deslizante:focus-visible { outline: none; }
+[data-od-versao="2.0"] .deslizante:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--border-focus); }
+[data-od-versao="2.0"] .deslizante:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--border-focus); }
+/* Erro + foco: a borda de erro fica, o anel aparece por fora. */
+[data-od-versao="2.0"] :is(.campo[data-estado="erro"] .entrada, .entrada[aria-invalid="true"]):focus-visible { border-color: var(--erro); }
+/* Desabilitado (3.4 e 7.2, revisão 2.0.1): o conteúdo cai para 38% do texto, o fundo vira uma película neutra de 12%,
+   borda, cor da família e sombra somem, e nada reage a hover ou toque. É a combinação (não só a cor do texto)
+   que diz "inativo". O cursor mostra not-allowed; quem não pode ser usado ainda deve dizer por quê perto dele. */
+[data-od-versao="2.0"] :disabled, [data-od-versao="2.0"] [aria-disabled="true"] { cursor: not-allowed; }
+[data-od-versao="2.0"] :is(.botao, .chip, .fab, .cartao-opcao, .chip-opcao):is(:disabled, [aria-disabled="true"])::after { opacity: 0 !important; }
+[data-od-versao="2.0"] :is(.chip, .cartao-opcao, .chip-opcao):is(:disabled, [aria-disabled="true"]) { background: var(--surface-disabled) !important; color: var(--text-disabled) !important; box-shadow: none !important; border-color: transparent !important; }
+[data-od-versao="2.0"] :is(.linha-config, .nav-item, .menu-item, .aba):is(:disabled, [aria-disabled="true"]) { color: var(--text-disabled) !important; background: transparent !important; }
+[data-od-versao="2.0"] :is(.linha-config, .nav-item, .menu-item):is(:disabled, [aria-disabled="true"]) :is(.icone, .linha-descricao) { color: var(--text-disabled); }
+[data-od-versao="2.0"] .linha-config:has(input:disabled) { color: var(--text-disabled); }
+[data-od-versao="2.0"] .cartao-atalho:is(:disabled, [aria-disabled="true"]) { opacity: 1; background: var(--surface-disabled) !important; color: var(--text-disabled) !important; }
+[data-od-versao="2.0"] .cartao-atalho:is(:disabled, [aria-disabled="true"]) :is(.icone, .quadro-icone, .cartao-atalho-descricao) { color: var(--text-disabled) !important; background: transparent !important; }
+[data-od-versao="2.0"] .escolha:has(input:disabled) { color: var(--text-disabled); }
+[data-od-versao="2.0"] .escolha input:not(.interruptor):disabled { border-color: var(--border-disabled); background: transparent; }
+[data-od-versao="2.0"] .escolha input:not(.interruptor):disabled:checked { background: var(--surface-disabled); border-color: transparent; color: var(--text-disabled); }
+[data-od-versao="2.0"] .interruptor:disabled { opacity: 1; background: var(--surface-disabled); box-shadow: none; }
+[data-od-versao="2.0"] .interruptor:disabled::before { background: var(--text-disabled); }
+[data-od-versao="2.0"] .segmentado button:disabled { color: var(--text-disabled); background: transparent; }
+
+/* ============ Etapa 4. Componentes fundamentais ============ */
+/* Botões (8.1): primário preenchido com hover e pressed explícitos (7.4), sem relevo; secundário tonal;
+   contornado como alternativa; terciário em acento; destrutivo com a semântica de erro. */
+[data-od-versao="2.0"] .botao { --b-relevo: none; font: var(--type-label-lg); min-height: var(--altura-controle); padding: 0 calc(var(--space-4) * var(--fator)); border-width: 0; }
+[data-od-versao="2.0"] .botao { --b-fundo: var(--container-primary-background); --b-texto: var(--container-primary-foreground); --b-borda: transparent; }
+[data-od-versao="2.0"] .botao.botao-contornado { --b-fundo: transparent; --b-texto: var(--text-primary); --b-borda: var(--border-default); border-width: var(--border-width-default); }
+[data-od-versao="2.0"] .botao-primario { --b-fundo: var(--primaria); --b-texto: var(--primaria-sobre); font-weight: 600; }
+[data-od-versao="2.0"] .botao-primario::after, [data-od-versao="2.0"] .botao-forte::after { content: none; }
+@media (hover: hover) { [data-od-versao="2.0"] .botao-primario:hover { --b-fundo: var(--primaria-hover); } }
+[data-od-versao="2.0"] .botao-primario:active { --b-fundo: var(--primaria-pressionado); }
+[data-od-versao="2.0"] .botao-terciario { --b-fundo: transparent; --b-texto: var(--primaria-texto); }
+[data-od-versao="2.0"] .botao-destrutivo { --b-fundo: transparent; --b-texto: var(--erro); --b-borda: var(--erro); border-width: var(--border-width-default); }
+[data-od-versao="2.0"] .botao-destrutivo.botao-forte { --b-fundo: var(--erro); --b-texto: var(--erro-sobre); --b-borda: transparent; border-width: 0; }
+[data-od-versao="2.0"] .botao:disabled, [data-od-versao="2.0"] .botao[aria-disabled="true"] { --b-fundo: var(--surface-disabled); --b-texto: var(--text-disabled); --b-borda: transparent; border-width: 0; }
+[data-od-versao="2.0"] .botao-primario:is(:disabled, [aria-disabled="true"]):hover, [data-od-versao="2.0"] .botao-primario:is(:disabled, [aria-disabled="true"]):active { --b-fundo: var(--surface-disabled); }
+[data-od-versao="2.0"] .botao-terciario:disabled { --b-fundo: transparent; }
+[data-od-versao="2.0"] .botao-icone { width: var(--altura-controle); padding: 0; }
+/* Botão de ícone sem preenchimento (setas, voltar, buscar, notificações): branco em repouso; no hover ganha a camada de
+   estado e o ícone vai para o acento. A cor da família fica reservada para o que está ativo ou é ação. */
+[data-od-versao="2.0"] .botao-terciario.botao-icone { --b-texto: var(--text-primary); }
+@media (hover: hover) { [data-od-versao="2.0"] .botao-terciario.botao-icone:hover { --b-texto: var(--accent-primary-foreground); } }
+[data-od-versao="2.0"] .botao-terciario.botao-icone[aria-pressed="true"] { --b-texto: var(--accent-primary-foreground); }
+[data-od-versao="2.0"] .botao-terciario.botao-icone:disabled { --b-texto: var(--text-disabled); --b-fundo: transparent; }
+[data-od-versao="2.0"] .fab:hover::after { opacity: 0; }
+[data-od-versao="2.0"] .fab { box-shadow: var(--shadow-medium); }
+@media (hover: hover) { [data-od-versao="2.0"] .fab:hover { background: var(--primaria-hover); } }
+[data-od-versao="2.0"] .fab:active { background: var(--primaria-pressionado); }
+/* Campos (8.3): 44 px no padrão, texto de 16, borda de 2 px; somente leitura diferente de desabilitado. */
+[data-od-versao="2.0"] :is(.entrada, .selecao) { min-height: var(--altura-campo); font: var(--type-body-lg); background-color: var(--surface-base); border-width: var(--border-width-default); border-color: var(--border-control); }
+[data-od-versao="2.0"] .area-texto { font: var(--type-body-lg); background-color: var(--surface-base); border-width: var(--border-width-default); border-color: var(--border-control); }
+[data-od-versao="2.0"] .entrada:hover, [data-od-versao="2.0"] .selecao:hover, [data-od-versao="2.0"] .area-texto:hover { border-color: var(--border-emphasis); }
+[data-od-versao="2.0"] .entrada::placeholder, [data-od-versao="2.0"] .area-texto::placeholder { color: var(--text-tertiary); }
+[data-od-versao="2.0"] :is(.entrada, .selecao, .area-texto):disabled { background-color: var(--surface-disabled); border-color: transparent; color: var(--text-disabled); box-shadow: none; }
+[data-od-versao="2.0"] :is(.entrada, .area-texto):disabled::placeholder { color: var(--text-disabled); }
+[data-od-versao="2.0"] .entrada[readonly] { background-color: transparent; border-style: dashed; border-color: var(--border-subtle); }
+[data-od-versao="2.0"] .campo > label, [data-od-versao="2.0"] .rotulo { font: var(--type-label-lg); }
+[data-od-versao="2.0"] .ajuda, [data-od-versao="2.0"] .mensagem { font: var(--type-body-sm); }
+/* Seleção (8.2): caixa e opção na cor de ação, com o traço do indeterminado; chip e segmentado tonais. */
+[data-od-versao="2.0"] .escolha input:not(.interruptor) { width: 20px; height: 20px; border-width: 2px; border-color: var(--border-control); background: var(--surface-base); }
+[data-od-versao="2.0"] .escolha input:not(.interruptor)[type="radio"]:checked { background: var(--surface-base); border-width: 6px; }
+[data-od-versao="2.0"] .escolha { font: var(--type-body-lg); }
+[data-od-versao="2.0"] .interruptor { box-shadow: inset 0 0 0 2px var(--border-control); }
+[data-od-versao="2.0"] .interruptor:checked { box-shadow: none; }
+[data-od-versao="2.0"] .chip { min-height: var(--altura-chip); border-width: 0; background: var(--surface-container-high); }
+[data-od-versao="2.0"] .chip[aria-pressed="true"] { background: var(--container-primary-background); color: var(--container-primary-foreground); }
+[data-od-versao="2.0"] .chip[aria-pressed="true"] .icone { color: var(--container-primary-foreground); }
+[data-od-versao="2.0"] .chip-sugestao { background: transparent; border: var(--border-width-default) dashed var(--border-default); }
+[data-od-versao="2.0"] .segmentado { border-width: 0; background: var(--surface-container-high); }
+[data-od-versao="2.0"] .segmentado button { min-height: calc(var(--altura-controle) - 6px); font: var(--type-label-lg); }
+[data-od-versao="2.0"] .segmentado button[aria-pressed="true"], [data-od-versao="2.0"] .segmentado button[aria-selected="true"],
+[data-od-versao="2.0"] .segmentado > label > input:checked + span { background: var(--container-primary-background); color: var(--container-primary-foreground); box-shadow: none; }
+/* Navegação (8.4): seleção tonal no container da família; abas com 48 px. */
+[data-od-versao="2.0"] .nav-item { font: var(--type-label-lg); }
+[data-od-versao="2.0"] .nav-item[aria-current="page"] { background: var(--container-primary-background); color: var(--container-primary-foreground); }
+[data-od-versao="2.0"] .nav-item[aria-current="page"] .icone { color: var(--container-primary-foreground); }
+[data-od-versao="2.0"] .aba { min-height: var(--altura-aba); font: var(--type-label-lg); }
+[data-od-versao="2.0"] .aba[aria-selected="true"]::after, [data-od-versao="2.0"] .aba[aria-current="page"]::after { height: 3px; background: var(--primaria-texto); }
+[data-od-versao="2.0"] .nav-inferior a[aria-current="page"] .marca-icone { background: var(--container-primary-background); }
+[data-od-versao="2.0"] .nav-inferior a[aria-current="page"] .icone { color: var(--container-primary-foreground); }
+/* Barras com fundo próprio (revisão 2.0.1): superior, inferior e lateral em surface.bar (= container), com divisor de 1 px. */
+[data-od-versao="2.0"] :is(.nav-inferior, .barra-superior, .nav-lateral) { background: var(--surface-bar); }
+[data-od-versao="2.0"] .tela-app > .barra-superior { background: var(--surface-bar); }
+[data-od-versao="2.0"] .menu-item { font: var(--type-body-md); }
+/* Cartões (8.5): informativo neutro sem sombra; categoria no container da família, ícone em acento e título no texto do container. */
+/* Cartão informativo: o da 1.3 (container com contorno de 1 px e sombra baixa), com as cores da 2.0. */
+[data-od-versao="2.0"] .painel { border: var(--divider-width) solid var(--border-subtle); box-shadow: var(--shadow-low); }
+[data-od-versao="2.0"] .metrica { border-color: transparent; }
+[data-od-versao="2.0"] .cartao-atalho { background: var(--category-background, var(--container-primary-background)); box-shadow: none; color: var(--category-foreground, var(--container-primary-foreground)); }
+[data-od-versao="2.0"] .cartao-atalho-icone { color: var(--category-accent, var(--accent-primary-foreground)); }
+[data-od-versao="2.0"] .cartao-atalho-canto { color: var(--category-accent, var(--accent-primary-foreground)); }
+[data-od-versao="2.0"] .cartao-atalho.cartao-atalho-quadro { background: var(--surface-container); color: var(--text-primary); }
+[data-od-versao="2.0"] .quadro-icone { background: var(--category-background, var(--container-primary-background)); color: var(--category-accent, var(--accent-primary-foreground)); box-shadow: none; }
+[data-od-versao="2.0"] :root[data-od-cor-categorias="acento"] .cartao-atalho, [data-od-versao="2.0"][data-od-cor-categorias="acento"] .cartao-atalho { --category-background: var(--container-primary-background); --category-foreground: var(--container-primary-foreground); --category-accent: var(--accent-primary-foreground); }
+[data-od-versao="2.0"] .cartao-opcao[aria-pressed="true"], [data-od-versao="2.0"] .cartao-opcao[aria-checked="true"] { background: var(--container-primary-background); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
+[data-od-versao="2.0"] .chip-opcao, [data-od-versao="2.0"] .linha-item, [data-od-versao="2.0"] .preparo-cabeca { box-shadow: none; }
+/* Listas (8.5): itens de 48 px no padrão, título 16 e descrição 14. */
+[data-od-versao="2.0"] .linha-config { min-height: max(var(--alvo-toque), var(--altura-item-lista)); font: var(--type-body-lg); }
+[data-od-versao="2.0"] .linha-descricao { font: var(--type-body-md); }
+[data-od-versao="2.0"] .lista-config { border-color: transparent; }
+[data-od-versao="2.0"] .grupo-config-titulo, [data-od-versao="2.0"] .titulo-secao { font: var(--type-label-lg); }
+[data-od-versao="2.0"] .linha-config[aria-checked="true"], [data-od-versao="2.0"] .linha-config[aria-selected="true"] { background: var(--container-primary-background); }
+/* Sobreposições (8.6): superfície elevada, borda e sombra; scrim de 48% (pendente). */
+/* Tudo o que flutua: superfície elevada, contorno de 1 px translúcido, fio de luz no topo e sombra em duas camadas. */
+[data-od-versao="2.0"] :is(.dialogo, dialog.folha-inferior, .resultado, .flutuante, .toast, .menu) { border: var(--divider-width) solid var(--border-overlay); }
+[data-od-versao="2.0"] .toast { font: var(--type-body-md); box-shadow: var(--shadow-medium), var(--shadow-highlight); }
+[data-od-versao="2.0"] .com-dica::after { font: var(--type-body-sm); border: 1px solid var(--border-overlay); box-shadow: var(--shadow-medium); }
+/* Dados e feedback (8.7) */
+[data-od-versao="2.0"] .aviso { border-width: 0; border-left: var(--border-width-emphasis) solid var(--a-cor); }
+[data-od-versao="2.0"] .aviso-titulo { color: var(--a-cor); }
+[data-od-versao="2.0"] .etiqueta { box-shadow: none; font: var(--type-label-md); }
+[data-od-versao="2.0"] .tabela th { background: var(--surface-container-high); font: var(--type-label-md); }
+[data-od-versao="2.0"] .tabela-envolucro { border-color: var(--border-subtle); }
+[data-od-versao="2.0"] .progresso { box-shadow: none; height: 6px; }
+[data-od-versao="2.0"] .vazio { border-width: var(--border-width-subtle); }
+
+/* Movimento (6.1): sem confete nem efeito de mola; o resultado aparece com um esmaecer curto. */
+[data-od-versao="2.0"] .confete { display: none; }
+[data-od-versao="2.0"] .resultado { animation-duration: var(--motion-special); }
+[data-od-versao="2.0"] .fab::after { content: none; }
+
+/* ============ Variante de seleção: só a borda (decisão em aberto, ver 8.2) ============
+   data-selecao="borda" em qualquer ancestral (ou no <html>) troca o selecionado tonal (container da família) pelo
+   contorno de 2 px no acento com o fundo neutro. O ícone de marca continua, para não depender só da cor. */
+[data-od-versao="2.0"] [data-selecao="borda"] .chip[aria-pressed="true"], [data-od-versao="2.0"][data-selecao="borda"] .chip[aria-pressed="true"] {
+  background: var(--surface-container-high); color: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
+[data-od-versao="2.0"] [data-selecao="borda"] .chip[aria-pressed="true"] .icone, [data-od-versao="2.0"][data-selecao="borda"] .chip[aria-pressed="true"] .icone { color: var(--accent-primary-foreground); }
+[data-od-versao="2.0"] [data-selecao="borda"] .segmentado button[aria-pressed="true"], [data-od-versao="2.0"][data-selecao="borda"] .segmentado button[aria-pressed="true"],
+[data-od-versao="2.0"] [data-selecao="borda"] .segmentado > label > input:checked + span, [data-od-versao="2.0"][data-selecao="borda"] .segmentado > label > input:checked + span {
+  background: var(--surface-base); color: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
+[data-od-versao="2.0"] [data-selecao="borda"] .cartao-opcao:is([aria-pressed="true"], [aria-checked="true"]), [data-od-versao="2.0"][data-selecao="borda"] .cartao-opcao:is([aria-pressed="true"], [aria-checked="true"]) {
+  background: var(--surface-container); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
+[data-od-versao="2.0"] [data-selecao="borda"] .linha-config:is([aria-checked="true"], [aria-selected="true"]), [data-od-versao="2.0"][data-selecao="borda"] .linha-config:is([aria-checked="true"], [aria-selected="true"]) {
+  background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
+[data-od-versao="2.0"] [data-selecao="borda"] .nav-item[aria-current="page"], [data-od-versao="2.0"][data-selecao="borda"] .nav-item[aria-current="page"] {
+  background: transparent; color: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
+[data-od-versao="2.0"] [data-selecao="borda"] .nav-item[aria-current="page"] .icone, [data-od-versao="2.0"][data-selecao="borda"] .nav-item[aria-current="page"] .icone { color: var(--accent-primary-foreground); }

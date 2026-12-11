@@ -14,13 +14,14 @@ Depois abra http://localhost:8000/site/. Abrir o arquivo direto (file://) també
 
 ## Controles do topo
 
-- **Versão**: Atual (1.3) ou 1.0. A troca mantém a seção aberta e a tela de cada celular. **Lado a lado** abre as duas versões juntas, com a rolagem sincronizada.
-- **Cor principal / Família de identidade**: 10 famílias na atual, 12 na 1.0. Ao trocar de versão, a família vai para a mais parecida do outro lado.
+- **Versão**: 1.3 ou 2.0. A troca mantém a seção aberta e a tela de cada celular. **Lado a lado** abre as duas versões juntas, com a rolagem sincronizada.
+- **Cor principal / Família de identidade**: 10 famílias na 1.3, 12 na 2.0. Ao trocar de versão, a família vai para a mais parecida do outro lado.
 - **Densidade**: compacta, padrão (equilibrada) ou confortável (arejada).
-- **Tema**: só na atual. A 1.0 tem apenas o escuro.
+- **Tema**: só na 1.3. A 2.0 tem apenas o escuro.
+- **Seleção** (só na 2.0): selecionado com fundo ou só com borda. É a decisão em aberto; a seção "Controle de seleção" mostra as duas lado a lado.
 - **Toque que afunda**: decisão pendente (ver `estado-das-decisoes.md`). Desligado no padrão.
 
-Endereço direto: `?versao=1.0&familia=violet&densidade=compacta#botoes`.
+Endereço direto: `?versao=2.0&familia=violet&densidade=compacta&selecao=borda#botoes`.
 
 ## Arquivos
 

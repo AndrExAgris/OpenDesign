@@ -41,6 +41,16 @@ Todas as decisões abaixo foram aprovadas depois dos testes no laboratório (21/
 | Grade | 4 colunas (até 599), 8 (600 a 839), 12 (840 ou mais); margens 16, 24, 32; medianizes 12, 16, 24 |
 | Toast | some em 5 s; no máximo três |
 
+## Especificação 2.0 (revisão 2.0.1, dezembro de 2026)
+
+A especificação nova se chama 2.0; a versão em uso continua sendo a 1.3. Avaliação feita no site de amostra:
+
+- Aprovado da 2.0: famílias, tipografia, espaços, raios, cores semânticas, bordas, ícones, paletas de gráficos, botões (secundário tonal), botão de ícone, flutuantes, hover, selecionado, listas, diálogo, folha, snackbar, dica e cartões. O cartão informativo vem da 1.3.
+- Aceito: texto branco sobre Laranja, Verde-petróleo e Dourado, registrado como exceção de contraste.
+- Sem superfície de código.
+- Revisado depois de pesquisa: foco, texto desabilitado, sombras, superfícies e barras, bordas de controle, setas, scrim, estados combinados, movimento, densidades e breakpoints. Detalhes em `docs/open-design-2.0.md`, seções 19 e 20.
+- **Pendente:** selecionado com fundo (2.0) ou só borda (1.3). As duas variantes estão no site.
+
 ## Decisões pendentes (1.3): onde os projetos divergem
 
 Nada aqui foi escolhido. Onde dava, as duas variantes existem no pacote; o padrão atual do Open Design continua valendo até a decisão.

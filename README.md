@@ -184,10 +184,10 @@ Componentes e padrões que o Minijogos, o Assistente de Tabuleiro e o Ferramenta
 
 Onde os apps divergiam, as duas variantes existem e o padrão está em `estado-das-decisoes.md` (Decisões pendentes).
 
-## Site de amostra e especificação 1.0
+## Site de amostra e especificação 2.0
 
-- `site/`: o sistema inteiro em uso, com chave Atual / 1.0 / lado a lado, família e densidade. Para abrir: `python3 -m http.server 8000` na raiz e http://localhost:8000/site/ (ver `site/README.md`).
-- `docs/open-design-1.0.md`: a especificação 1.0. `v1/` a implementa como camada separada (`data-od-versao="1.0"`), sem mudar a versão atual (ver `v1/README.md`).
+- `site/`: o sistema inteiro em uso, com chave 1.3 / 2.0 / lado a lado, família e densidade. Para abrir: `python3 -m http.server 8000` na raiz e http://localhost:8000/site/ (ver `site/README.md`).
+- `docs/open-design-2.0.md`: a especificação 2.0. `v2/` a implementa como camada separada (`data-od-versao="2.0"`), sem mudar a 1.3 (ver `v2/README.md`).
 - Peças novas no `bundle.css` (seção 39): chips de filtro, entrada e sugestão, dica (tooltip), progresso circular, paginação, árvore, acordeão, botão flutuante, tecla e campo somente leitura.
 
 ## Escrita
