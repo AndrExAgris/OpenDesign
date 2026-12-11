@@ -35,7 +35,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 5. Dentro do tema, as cores e estilos ficam em `OdTema.cores`, `OdTema.tipografia`, `OdTema.densidade` e `OdTema.sombras`. O `MaterialTheme` por baixo também recebe as cores e as fontes, então componentes do Material 3 usados direto (TextField, Slider, Checkbox) já saem no estilo do Open Design.
 
-Requisitos: `minSdk` 26, Compose 1.9 ou mais novo (BOM 2025.08.00+), Material 3 e `activity-compose` (para o botão Voltar nas subtelas).
+Requisitos: `minSdk` 26, Compose 1.9 ou mais novo (BOM 2025.08.00+), Material 3 e `activity-compose` (para o botão Voltar nas subtelas). Desde a 1.3 o `build.gradle.kts` do módulo segue o que os apps usam: AGP 9 (sem o plugin `kotlin.android`), `compileSdk` 37.2 e o BOM do Compose lido do catálogo do app (`libs.androidx.compose.bom`). A 1.3 foi compilada e passou no lint com AGP 9.5, Kotlin 2.4 e BOM 2026.11.
 
 ## Quando os tokens mudarem
 
@@ -68,6 +68,11 @@ Para usar outro pacote Kotlin: `--pacote com.exemplo.app.tema` nos dois geradore
 | `svg.grafico` | `OdGraficoTempoReal(listOf(odSerieX(x), odSerieY(y), odSerieZ(z)), -10f, 10f)` |
 | `svg.escala` | `OdEscalaLinear`, `OdEscalaArco`, `OdBussola`, `OdNivelBolha`, `OdRegua`, `OdInstrumento` |
 | `.grade` | `OdGrade { celula(compacta = 2) { … } }` |
+| `.cartao-atalho` (1.3) | `OdCartaoAtalho(icone, cor, nome, aoClicar, texto, estilo = OdEstiloAtalho.Suave)`, `OdGradeAtalhos(itens, colunas)`, `OdAtalho`, `OdQuadroIcone`, `odCorCategoria(OdCor.Roxo)` |
+| `.vazio-simples`, `.carregando` (1.3) | `OdVazio(icone, titulo, texto, acao)` |
+| `.contornado` (1.3) | `OdTextoContornado`, `OdIconeContornado`, `odTextoSobre(cor)`, `odCorContorno(tinta)` |
+| Kit de tela (1.3) | `OdColuna(padding)`, `OdPainel(titulo)`, `OdAjuda`, `OdTituloSecao`, `OdResultado`, `OdLinhaContador`, `OdBotaoPasso`, `Modifier.odToqueSegurar` |
+| `OpenDesign.vibrar()` (1.3) | `odVibrar(contexto, OdEvento.Erro, ligada)` (precisa de `VIBRATE` no manifesto) |
 
 ## Decisões para o Compose
 

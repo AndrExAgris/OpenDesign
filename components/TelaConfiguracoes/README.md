@@ -13,3 +13,14 @@ Tela de configurações de app no celular, aberta pelo item "Mais" da barra infe
 - Ações destrutivas do projeto (apagar histórico) pedem confirmação num `Dialogo`.
 - No desktop, o mesmo arranjo fica no `MenuConfiguracoes`: Aparência primeiro, opções do projeto depois.
 - No Compose: `OdTelaConfiguracoes(preferencias, aoMudar, versao = "1.0.0") { /* grupos do projeto */ }`.
+
+## "Mais" em seções nomeadas (1.3)
+
+Vem do Minijogos (08/12/2026). A tela "Mais" (ou "Configurações" no desktop) é dividida em seções com título (`.grupo-config` + `.grupo-config-titulo`), cada configuração abrindo a sua tela:
+
+1. **Aparência**: a linha Aparência, sempre primeiro.
+2. **Preferências**: do app (Sons, Vibração, cor dos ícones...). Vibração ligada e sons desligados por padrão.
+3. Seções do projeto: **Progresso** (recordes, importar, exportar, apagar com confirmação) num jogo; **Partida** (jogadores) no Assistente; **Ferramentas em segundo plano** no Ferramentas.
+4. **Sobre**: Versão e "Créditos e licenças" (componente `TelaCreditos`).
+
+No Compose, `OdTelaConfiguracoes` já monta Aparência primeiro e Sobre no fim; as seções do projeto vão no conteúdo como `OdGrupoConfig("Preferências") { … }`.

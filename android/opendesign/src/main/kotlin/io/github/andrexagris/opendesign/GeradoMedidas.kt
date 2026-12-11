@@ -51,6 +51,7 @@ object OdMedidas {
     val pontoExpandida: Dp = 840.dp
     val alturaNavInferior: Dp = 64.dp
     val vidroDesfoque: Dp = 16.dp
+    val alturaBotaoGrande: Dp = 56.dp
 }
 
 /** Durações (ms) e curva padrão. Com reduzir animações, use 0 (veja OdTema.movimentoReduzido). */
@@ -61,12 +62,15 @@ object OdMovimento {
     const val duracaoPulso: Int = 1600
     const val duracaoToast: Int = 5000
     val curva = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
+    const val duracaoToque: Int = 100
+    const val atrasoCarregando: Int = 150
 }
 
 /** Opacidades das camadas de interação. */
 object OdOpacidades {
     const val hover: Float = 0.08f
     const val pressionado: Float = 0.08f
+    const val escalaPressionado: Float = 0.97f
 }
 
 /** Densidade: muda espaços internos e alturas; nunca fontes, raios ou cores. */

@@ -110,6 +110,10 @@
   --sombra-painel: 0 1px 2px #00000059;
   --sombra-menu: inset 0 1px 0 #ffffff0d, 0 8px 20px #00000073;
   --sombra-dialogo: inset 0 1px 0 #ffffff12, 0 20px 48px #0000008c;
+  --sombra-cartao: inset 0 1px 0 #ffffff12, 0 2px 8px #0000002e;
+  --tinta-escura: #14181c;
+  --tinta-clara: #ffffff;
+  --quadro-icone: #24282c;
 }
 [data-theme="claro"] {
   --fundo: #edf0f2;
@@ -202,6 +206,7 @@
   --sombra-painel: 0 1px 2px #10181f0f;
   --sombra-menu: 0 6px 16px #10181f1a, 0 1px 3px #10181f14;
   --sombra-dialogo: 0 16px 40px #10181f29, 0 2px 6px #10181f14;
+  --sombra-cartao: inset 0 1px 0 #ffffffcc, 0 2px 8px #00000014;
 }
 :root {
   --e-1: 4px;
@@ -250,6 +255,10 @@
   --duracao-pulso: 1600ms;
   --duracao-toast: 5000ms;
   --curva: cubic-bezier(0.2, 0, 0, 1);
+  --altura-botao-grande: 56px;
+  --escala-pressionado: 0.97;
+  --duracao-toque: 100ms;
+  --atraso-carregando: 150ms;
   --font-interface: Geist, "Symbols Nerd Font", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-editorial: Literata, "Symbols Nerd Font", Georgia, "Times New Roman", serif;
   --font-codigo: "JetBrains Mono", "Symbols Nerd Font", ui-monospace, "Cascadia Code", Menlo, monospace;

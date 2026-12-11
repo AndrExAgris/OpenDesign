@@ -857,3 +857,203 @@ meter.progresso:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--e
 [data-theme="claro"] .deslizante-duplo input::-moz-range-thumb { border-color: var(--primaria-texto); }
 .deslizante-duplo input:focus-visible { outline: none; }
 .deslizante-duplo input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklch, var(--foco) 55%, transparent); }
+
+/* ======================================================================================================
+   1.3: o que os apps (Minijogos, Assistente de Tabuleiro, Ferramentas) criaram e virou parte do sistema.
+   Onde os apps divergem, as duas variantes existem e o padrão ainda está em decisão (estado-das-decisoes.md).
+   ====================================================================================================== */
+
+/* ============ 30. Área segura e utilidades de app (1.3) ============ */
+/* Altura da barra de navegação do sistema (botões ou gestos). O Capacitor 8 injeta --safe-area-inset-* quando o WebView não informa env(). */
+:root { --seguro-baixo: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)); --seguro-topo: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); }
+/* Com o teclado do sistema aberto (o app marca <html data-teclado>), a barra de baixo fica coberta: sem margem extra. */
+:root[data-teclado] { --seguro-baixo: 0px; }
+/* Título de seção dentro de uma tela (Usadas por último, Categorias...). Maiúscula só no início, como todo texto. */
+.titulo-secao { margin: 0; font: 600 13px/18px var(--font-interface); color: var(--texto-2); }
+.secao-tela { display: flex; flex-direction: column; gap: calc(var(--e-3) * var(--fator)); }
+/* Linha de estado com altura reservada: a mensagem aparecer ou sumir não empurra nada. */
+.linha-status { min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--texto-2); }
+/* Título no centro nas telas de primeiro nível (variante; o padrão é à esquerda): a ação fica à direita sem empurrar o título. */
+.barra-superior.barra-centro { position: relative; justify-content: center; }
+.barra-superior.barra-centro .contexto { flex: none; align-items: center; }
+.barra-superior.barra-centro > :not(.contexto) { position: absolute; right: calc(var(--e-3) * var(--fator)); top: 50%; transform: translateY(-50%); }
+
+/* ============ 31. Cartões de atalho e quadro de ícone (1.3) ============ */
+/* Entradas de uma coleção (categorias, grupos, jogos, ferramentas). A cor vem de --cor-categoria, uma das dez
+   famílias, escrita no elemento: style="--cor-categoria: var(--roxo)". É a única exceção à regra de não usar
+   cor de destaque pelo nome: é identidade da categoria, não estado nem ação. Com <html data-od-cor-categorias="acento">
+   todas as categorias passam a usar a primária.
+   Duas variantes, padrão em decisão:
+   - .cartao-atalho (Minijogos): quadrado, fundo inteiro na cor em tom suave, ícone na cor forte, só o nome.
+   - .cartao-atalho.cartao-atalho-quadro (Assistente, Ferramentas): cartão neutro, quadro grafite com o ícone, nome e descrição. */
+.cartao-atalho, .quadro-icone { --cor-categoria-efetiva: var(--cor-categoria, var(--primaria)); }
+:root[data-od-cor-categorias="acento"] :is(.cartao-atalho, .quadro-icone) { --cor-categoria-efetiva: var(--primaria); }
+.grade-atalhos { display: grid; grid-template-columns: repeat(var(--colunas-atalho, 3), minmax(0, 1fr)); gap: calc(var(--e-2) * var(--fator) + 2px); margin: 0; padding: 0; list-style: none; }
+.grade-atalhos[data-colunas="2"] { --colunas-atalho: 2; gap: var(--e-3); }
+@media (min-width: 720px) { .grade-atalhos { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .grade-atalhos[data-colunas="2"] { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+.grade-atalhos > li { display: flex; min-width: 0; }
+.cartao-atalho {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 100%; min-width: 0; aspect-ratio: 1; padding: 8px 6px; border: 0; border-radius: var(--raio-painel);
+  background: color-mix(in oklab, var(--cor-categoria-efetiva) 18%, var(--superficie));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cor-categoria-efetiva) 24%, transparent), 0 1px 4px #0000001f;
+  color: var(--texto); font: inherit; text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background var(--duracao-rapida) var(--curva), transform var(--duracao-toque) var(--curva);
+}
+.cartao-atalho-icone { display: grid; place-items: center; width: 52%; aspect-ratio: 1; color: color-mix(in oklab, var(--cor-categoria-efetiva) 82%, var(--texto)); }
+.cartao-atalho-icone > svg { display: block; width: 70%; height: 70%; }
+.cartao-atalho-icone > svg.icone-ilustracao { width: 100%; height: 100%; }
+.cartao-atalho-nome { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; min-height: 34px; align-content: center; font: 600 13.5px/17px var(--font-interface); }
+.cartao-atalho-descricao { display: none; }
+.cartao-atalho-canto { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; color: color-mix(in oklab, var(--cor-categoria-efetiva) 70%, var(--texto)); opacity: 0.85; }
+.cartao-atalho-canto .icone { width: 16px; height: 16px; }
+@media (hover: hover) { .cartao-atalho:hover { background-image: linear-gradient(var(--sobreposicao-hover), var(--sobreposicao-hover)); } }
+.cartao-atalho:active { background-image: linear-gradient(var(--sobreposicao-pressionado), var(--sobreposicao-pressionado)); box-shadow: none; }
+.cartao-atalho:focus-visible { outline: none; box-shadow: 0 0 0 var(--anel-foco) color-mix(in oklch, var(--foco) 55%, transparent); }
+.cartao-atalho:disabled, .cartao-atalho[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+/* Variante quadro: cartão neutro com sombra de cartão, quadro grafite em cima, nome e até 3 linhas de descrição. */
+.cartao-atalho.cartao-atalho-quadro { aspect-ratio: auto; height: 100%; justify-content: flex-start; padding: var(--e-3) var(--e-2); background: var(--superficie); box-shadow: var(--sombra-cartao); }
+.cartao-atalho-quadro .cartao-atalho-icone { display: none; }
+.cartao-atalho-quadro .quadro-icone { --tamanho: 64px; margin-bottom: 6px; }
+.cartao-atalho-quadro .cartao-atalho-nome { min-height: 0; font: 600 15px/22px var(--font-interface); }
+.cartao-atalho-quadro .cartao-atalho-descricao { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--tamanho-ui-pequeno); line-height: 16px; color: var(--texto-2); }
+/* Quadro do ícone: base grafite (a mesma nos dois modos) com 12% da cor, ícone na cor clareada, fio de luz em cima.
+   Nunca usa --*-fundo (com o laranja vira marrom). Serve aos atalhos pequenos e à variante quadro. */
+.quadro-icone { --tamanho: 56px; display: grid; place-items: center; flex: none; width: var(--tamanho); height: var(--tamanho); border-radius: calc(var(--tamanho) * 0.26);
+  background: color-mix(in oklab, var(--cor-categoria-efetiva) 12%, var(--quadro-icone)); color: color-mix(in oklab, var(--cor-categoria-efetiva) 78%, #fff);
+  box-shadow: inset 0 1px 0 #ffffff24, 0 2px 6px #00000038; }
+.quadro-icone > svg { width: 48%; height: 48%; }
+.quadro-icone > svg.icone-ilustracao { width: 62%; height: 62%; }
+/* Atalhos pequenos (usadas por último, favoritas): 4 por linha, quadro e nome em duas linhas. */
+.atalhos-recentes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-2); }
+.atalho { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: var(--e-2) 4px; border: 0; border-radius: var(--raio-painel); background: transparent; color: var(--texto); font: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--duracao-toque) var(--curva); }
+.atalho:active { background: var(--superficie); }
+.atalho-nome { max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; font: 500 13px/16px var(--font-interface); text-align: center; }
+/* Lista de itens com favorito (Todos os jogos, busca). */
+.lista-itens { display: flex; flex-direction: column; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+.linha-item { display: flex; align-items: center; border-radius: var(--raio-painel); background: var(--superficie); box-shadow: var(--sombra-cartao); }
+.linha-item-abrir { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e-3); padding: var(--e-2); border: 0; border-radius: var(--raio-painel); background: transparent; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.linha-item-abrir .quadro-icone { --tamanho: 48px; }
+.linha-item-texto { display: flex; flex-direction: column; min-width: 0; }
+.linha-item-titulo { font-weight: 600; }
+.linha-item-descricao { font-size: var(--tamanho-ui-pequeno); line-height: 16px; color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.botao-favorito { flex: none; display: grid; place-items: center; width: var(--alvo-toque); height: var(--alvo-toque); border: 0; background: transparent; color: var(--texto-2); cursor: pointer; }
+.botao-favorito[aria-pressed="true"] { color: var(--primaria-texto); }
+
+/* ============ 32. Rodapé de ação fixo e botão grande (1.3) ============ */
+/* A ação principal da tela (Jogar, Começar, Salvar) fica presa ao pé, sempre à vista e longe dos gestos do sistema.
+   Uma por tela, na primária. As opções rápidas ficam logo acima dela, dentro do rodapé. */
+.rodape-acao { position: sticky; bottom: 0; z-index: 4; margin-top: auto; display: flex; flex-direction: column; gap: var(--e-2);
+  padding: var(--e-3) var(--grade-margem-compacta) calc(var(--e-3) + var(--seguro-baixo)); background: var(--fundo);
+  box-shadow: 0 -1px 0 var(--borda), 0 -8px 16px -8px #0000002e; }
+.rodape-acao > .segmentado { display: flex; align-self: stretch; }
+.rodape-acao > .segmentado button { flex: 1; }
+.botao-grande { width: 100%; min-height: var(--altura-botao-grande); font-size: 17px; }
+.botao-grande .icone { width: 22px; height: 22px; }
+
+/* ============ 33. Seletor de nível e opções rápidas (1.3) ============ */
+/* Nível: sempre Fácil, Médio e Difícil, com o do meio como padrão (a última escolha continua guardada).
+   Até 4 opções curtas: .segmentado.segmentado-largo. Mais que isso, ou rótulos longos: .chip-opcao, que abre uma FolhaInferior. */
+.segmentado-largo { display: flex; align-self: stretch; }
+.segmentado-largo > button, .segmentado-largo > label { flex: 1; min-width: 0; }
+.opcoes-rapidas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.opcoes-rapidas:empty { display: none; }
+.opcoes-rapidas > .segmentado { flex: 1 0 100%; }
+.chip-opcao { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 6px; align-items: center; min-height: var(--alvo-toque); padding: 6px 10px;
+  border: 0; border-radius: var(--raio-controle); background: var(--superficie); box-shadow: var(--sombra-cartao); color: var(--texto); text-align: left; font: inherit; cursor: pointer; }
+.chip-opcao small { grid-column: 1; font: 500 12px/15px var(--font-interface); color: var(--texto-2); }
+.chip-opcao span { grid-column: 1; font: 600 14px/18px var(--font-interface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip-opcao .icone { grid-column: 2; grid-row: 1 / 3; color: var(--texto-2); }
+/* Cartões de opção (modo de jogo, tipo de conta): escolha única com título e descrição. */
+.grade-opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-2); }
+.cartao-opcao { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: var(--e-3); border: 0; border-radius: var(--raio-painel); background: var(--superficie); box-shadow: var(--sombra-cartao); color: var(--texto); text-align: left; font: inherit; cursor: pointer; }
+.cartao-opcao strong { font: 600 15px/19px var(--font-interface); }
+.cartao-opcao small { font-size: 13px; line-height: 18px; color: var(--texto-2); }
+.cartao-opcao[aria-pressed="true"], .cartao-opcao[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--primaria), var(--sombra-cartao); }
+
+/* ============ 34. Tela de preparo (antes de começar) (1.3) ============ */
+/* Antes de uma partida, teste ou sessão: cabeçalho com ícone, nome e descrição; informações (Como jogar, estatísticas);
+   "Continuar" no meio quando há algo guardado; rodapé de ação com as opções e o botão principal. */
+.preparo { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 100%; }
+.preparo-corpo { display: flex; flex-direction: column; gap: var(--e-3); padding: 0 var(--grade-margem-compacta) var(--e-4); }
+.preparo-cabeca { display: flex; align-items: center; gap: var(--e-4); padding: var(--e-4) var(--e-3); border-radius: var(--raio-painel); background: var(--superficie); box-shadow: var(--sombra-cartao); }
+.preparo-cabeca .quadro-icone { --tamanho: 96px; }
+.preparo-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.preparo-nome { font: 650 22px/27px var(--font-interface); }
+.preparo-descricao { font-size: 14px; line-height: 19px; color: var(--texto-2); }
+.preparo-info { display: flex; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+.preparo-estatisticas { display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 18px; color: var(--texto-2); }
+.preparo-estatisticas strong { color: var(--texto); font-weight: 600; }
+.preparo-continuar { display: flex; flex-direction: column; align-items: center; gap: var(--e-2); margin-block: auto; padding-block: var(--e-5); }
+.preparo-continuar small { color: var(--texto-2); font-size: 13px; }
+.selo { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--raio-controle); background: color-mix(in oklab, var(--secundaria) 14%, transparent); color: var(--secundaria-texto); font: 600 12px/16px var(--font-interface); white-space: nowrap; }
+.selo .icone { width: 14px; height: 14px; }
+
+/* ============ 35. Tela de atividade: área principal em cima, controles logo abaixo (1.3) ============ */
+/* Faixa (informação | relógio | ajuda), a área principal (tabuleiro, mapa, medidor) no alto e as ações, teclados e
+   barras de pesquisa logo abaixo dela; nada interativo encostado na borda de baixo (gestos do sistema). */
+.tela-atividade { display: flex; flex-direction: column; gap: calc(var(--e-4) * var(--fator)); max-width: var(--largura-conteudo); margin-inline: auto; width: 100%; }
+.faixa-atividade { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--e-2); min-height: 44px; padding-inline: var(--grade-margem-compacta); }
+.faixa-atividade > :first-child { justify-self: start; min-width: 0; display: flex; align-items: center; gap: var(--e-2); color: var(--texto-2); font-weight: 500; }
+.faixa-atividade > :nth-child(2) { justify-self: center; }
+.faixa-atividade > :last-child { justify-self: end; }
+.area-principal { display: flex; justify-content: center; align-items: center; padding-top: var(--e-2); }
+.controles-atividade { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-2); padding: 0 var(--grade-margem-compacta) calc(var(--e-4) + var(--seguro-baixo)); }
+/* Aviso durante a atividade: preso ao pé da tela, por cima, sem empurrar a área principal. */
+.tela-atividade > .aviso-flutuante { order: 55; position: sticky; bottom: calc(var(--e-3) + var(--seguro-baixo)); z-index: 4; margin-top: auto; box-shadow: var(--sombra-menu); }
+
+/* ============ 36. Pop-up de resultado (fim de partida) (1.3) ============ */
+/* No centro, por cima da tela: cabeçalho grande na cor do resultado (com o texto dizendo qual é), detalhes em números,
+   ações dentro do cartão e "Ver tabuleiro", que fecha o pop-up e deixa um botão no pé para reabrir.
+   data-tipo: vitoria (sucesso), derrota (erro), empate ou neutro (jogos de pontuação: "Fim de jogo"). */
+.resultado-fundo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: var(--e-4) var(--e-4) calc(var(--e-4) + var(--seguro-baixo)); background: var(--sobreposicao-modal); animation: od-esmaecer var(--duracao-lenta) var(--curva) both; }
+.resultado { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(100%, 360px); max-height: calc(100dvh - 48px); overflow-y: auto; padding: var(--e-5) var(--e-4) var(--e-3); border-radius: var(--raio-flutuante); background: var(--superficie-elevada); border: var(--borda-fina) solid var(--borda); box-shadow: var(--sombra-dialogo); text-align: center; animation: od-dialogo-entrar var(--duracao-lenta) var(--curva) both; }
+.resultado-cabecalho { margin: 0; font: 700 32px/38px var(--font-interface); letter-spacing: -0.01em; color: var(--texto); }
+.resultado-fundo[data-tipo="vitoria"] .resultado-cabecalho { color: var(--sucesso-texto); }
+.resultado-fundo[data-tipo="derrota"] .resultado-cabecalho { color: var(--erro-texto); }
+.resultado-titulo { margin: 0; font: 600 17px/23px var(--font-interface); }
+.resultado-texto { margin: 0; font-size: 15px; line-height: 21px; color: var(--texto-2); }
+.resultado-detalhes { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--e-2); margin: 4px 0 0; }
+.resultado-detalhes > span { display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 6px 12px; border-radius: var(--raio-controle); background: var(--superficie); }
+.resultado-detalhes small { font: 500 12px/16px var(--font-interface); color: var(--texto-2); }
+.resultado-detalhes strong { font: 700 18px/24px var(--font-interface); font-variant-numeric: tabular-nums; }
+.resultado-acoes { display: flex; gap: var(--e-2); width: 100%; margin-top: var(--e-3); }
+.resultado-acoes .botao { flex: 1; min-height: 44px; }
+.resultado-reabrir { position: fixed; z-index: 30; left: 50%; bottom: calc(var(--e-4) + var(--seguro-baixo)); transform: translateX(-50%); box-shadow: var(--sombra-menu); }
+.resultado-reabrir[data-tipo="vitoria"] .icone { color: var(--sucesso-texto); }
+/* Comemoração curta na vitória e tremida no erro: opcionais, somem com movimento reduzido. */
+.confete { position: absolute; inset: 45% 0 auto; height: 0; pointer-events: none; z-index: 1; }
+.confete i { position: absolute; left: calc(6% + var(--k) * 6.5%); top: 0; width: 7px; height: 11px; border-radius: 2px; background: var(--cor, var(--primaria)); opacity: 0; animation: od-confete 0.9s cubic-bezier(.2, .7, .4, 1) calc(var(--k) * 25ms) both; }
+.confete i:nth-child(3n) { --cor: var(--secundaria); }
+.confete i:nth-child(4n) { --cor: var(--sucesso); }
+@keyframes od-confete { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(-120px) translateX(calc((var(--k) - 7) * 6px)) rotate(calc(var(--k) * 70deg)); } }
+.tremer { animation: od-tremer 0.32s ease-in-out; }
+@keyframes od-tremer { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+[data-movimento="reduzido"] .confete { display: none; }
+@media (prefers-reduced-motion: reduce) { .confete { display: none; } }
+
+/* ============ 37. Carregando e estado vazio simples (1.3) ============ */
+/* Roda girando na primária, que só aparece depois de atraso-carregando (o que é rápido não pisca). */
+.carregando { display: flex; align-items: center; justify-content: center; gap: var(--e-3); padding: var(--e-5) var(--e-4); color: var(--texto-2); font: 500 15px/20px var(--font-interface); animation: od-esmaecer var(--duracao) var(--curva) var(--atraso-carregando) both; }
+.carregando-tela { display: grid; place-items: center; min-height: 60dvh; }
+.roda { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 3px solid color-mix(in oklab, var(--primaria) 25%, transparent); border-top-color: var(--primaria); animation: bv-girar 0.8s linear infinite; }
+.linha-config .roda { width: 18px; height: 18px; border-width: 2px; }
+/* Estado vazio sem moldura (variante usada nos apps; a .vazio com borda tracejada é a de páginas de conteúdo). */
+.vazio-simples { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--e-6) var(--e-4); text-align: center; color: var(--texto-2); }
+.vazio-simples > .icone { width: 40px; height: 40px; margin-bottom: 4px; opacity: 0.6; }
+.vazio-simples > strong { color: var(--texto); font: 600 16px/22px var(--font-interface); }
+.vazio-simples > .botao { margin-top: var(--e-2); }
+
+/* ============ 38. Contorno, texto sobre cor qualquer e toque que afunda (1.3) ============ */
+/* Texto e ícone sobre fundo que não é do sistema (cor de jogador, foto, fundo pintado): a tinta vem da luminância do fundo
+   (OpenDesign.textoSobre(cor) devolve tinta-escura ou tinta-clara) e o contorno é a tinta oposta. */
+.contornado { --cor-contorno: var(--tinta-escura); --espessura-contorno: 1.25px; paint-order: stroke fill; -webkit-text-stroke: calc(var(--espessura-contorno) * 2) var(--cor-contorno); }
+.contornado[data-tinta="escura"] { --cor-contorno: var(--tinta-clara); }
+/* Ícones de traço não engrossam: o contorno vem de sombras sem desfoque em volta. */
+.icone-contornado { --cor-contorno: var(--tinta-escura); filter: drop-shadow(1px 0 0 var(--cor-contorno)) drop-shadow(-1px 0 0 var(--cor-contorno)) drop-shadow(0 1px 0 var(--cor-contorno)) drop-shadow(0 -1px 0 var(--cor-contorno)); }
+.icone-contornado[data-tinta="escura"] { --cor-contorno: var(--tinta-clara); }
+/* Toque que afunda (opcional até a decisão; no padrão nada se move ao pressionar): <html data-od-toque="afunda">. */
+:root[data-od-toque="afunda"] :is(.botao, .linha-config, .cartao-atalho, .cartao-opcao, .chip-opcao, .atalho, .linha-item-abrir) { transition-property: background, box-shadow, transform; transition-duration: var(--duracao-toque); }
+:root[data-od-toque="afunda"] :is(.botao, .cartao-atalho, .cartao-opcao, .chip-opcao, .atalho, .linha-item-abrir):not(:disabled):active { transform: scale(var(--escala-pressionado)); }
+:root[data-od-toque="afunda"] .linha-config:is(a, button, label):not(:disabled):active { transform: scale(0.98); }
+:root[data-od-toque="afunda"] .resultado-reabrir:active { transform: translateX(-50%) scale(var(--escala-pressionado)); }

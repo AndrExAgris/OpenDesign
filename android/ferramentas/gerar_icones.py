@@ -20,6 +20,10 @@ PADRAO = {
     "ConfiguracoesCheio": "settings-filled", "Mais": "dots", "MaisCheio": "dots-filled",
     "Inicio": "home", "InicioCheio": "home-filled", "Medidor": "gauge", "MedidorCheio": "gauge-filled",
     "Bateria": "battery-3", "BateriaCheio": "battery-3-filled", "Wifi": "wifi", "Notificacoes": "bell",
+    # 1.3: usados pelos componentes vindos dos apps
+    "Somar": "plus", "Subtrair": "minus", "Copiar": "copy", "Usuarios": "users", "Estrela": "star",
+    "EstrelaCheia": "star-filled", "Refazer": "refresh", "Olho": "eye", "Trofeu": "trophy",
+    "Ajustes": "adjustments-horizontal", "Ajuda": "help",
 }
 ap = argparse.ArgumentParser()
 ap.add_argument("extras", nargs="*")

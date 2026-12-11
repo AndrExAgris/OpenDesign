@@ -26,6 +26,8 @@ Todas as decisões abaixo foram aprovadas depois dos testes no laboratório (21/
 
 - **Versão 1.2 (25/11/2026):** componentes de conteúdo para sites e ferramentas: `PaginaConteudo` (títulos sem margens de navegador e na escala da interface, `pilha`, `linha`, `grade-auto`, tamanhos de texto em variáveis), `TopoSite` (barra superior com marca e engrenagem, abas de navegação como links), `Metrica`, `Progresso`, `EstadoVazio` (vazio e carregando), `CartaoMidia` e `Tabela`. O script monta sozinho a linha e a tela de Aparência (`data-od-linha-aparencia`, `data-od-aparencia`), iguais em todo projeto. A secundária passa a marcar ícones de categoria (métricas, estado vazio).
 
+- **Versão 1.3 (11/12/2026):** o Open Design vira repositório próprio (`~/code/OpenDesign`), juntando a cópia do `Projetos/open-design` (web) e a do `open-design-1.1` (Android, com as correções do Assistente de Tabuleiro). Entra o que os apps criaram: cartões de atalho com cor de categoria, quadro de ícone, rodapé de ação com botão grande, seletor de nível, tela de preparo, tela de atividade (área principal em cima, controles logo abaixo), pop-up de resultado, carregando com atraso, estado vazio simples, contorno e texto sobre cor qualquer, vocabulário de vibração, seções nomeadas na tela Mais e tela de créditos; ícones ilustrativos de uma cor (game-icons.net). No Compose, os componentes que o Assistente e o Ferramentas tinham duplicado viram `Od*`; o `build.gradle.kts` passa a AGP 9, `compileSdk` 37.2 e BOM do app (compilado e com lint limpo).
+
 ## Valores de base (aprovados junto, ajustáveis por projeto sem mudar o sistema)
 
 | Item | Valor |
@@ -39,7 +41,34 @@ Todas as decisões abaixo foram aprovadas depois dos testes no laboratório (21/
 | Grade | 4 colunas (até 599), 8 (600 a 839), 12 (840 ou mais); margens 16, 24, 32; medianizes 12, 16, 24 |
 | Toast | some em 5 s; no máximo três |
 
+## Decisões pendentes (1.3): onde os projetos divergem
+
+Nada aqui foi escolhido. Onde dava, as duas variantes existem no pacote; o padrão atual do Open Design continua valendo até a decisão.
+
+| # | Assunto | Minijogos | Assistente de Tabuleiro | Ferramentas | Open Design hoje |
+|---|---|---|---|---|---|
+| 1 | Cartão de categoria | Quadrado, 3 colunas, fundo suave na cor e ícone forte, só o nome (`.cartao-atalho`) | Cartão neutro, 2 colunas, quadro grafite + nome + descrição | Igual ao Assistente (+ favorito e "Indisponível") | As duas variantes, sem padrão |
+| 2 | Tema padrão | Escuro | Escuro (`padrao`) | Escuro (`PREFERENCIAS_PADRAO`) | Sistema |
+| 3 | Texto secundário (`ui-pequeno`, `linha-descricao`) | 13 px (revisão de 08/12) | 12 sp | 12 sp | 12 px |
+| 4 | Fonte de títulos de tela e nomes de itens | Literata | Geist | Geist | Geist (Literata só em leitura longa) |
+| 5 | Título da barra nas telas de primeiro nível | Centralizado | À esquerda | À esquerda | À esquerda (`.barra-centro` como variante) |
+| 6 | Pressionar | Afunda (escala 0,97) | Ondulação do Material | Ondulação do Material | Nada se move; camada de 8% (`data-od-toque="afunda"` como opção) |
+| 7 | Vibração ao tocar qualquer botão | Sim, no APK | Não (só fim de tempo) | Não (só instrumentos) | Não definido |
+| 8 | Estado vazio | Sem moldura, ícone 40 a 60% | Sem moldura, ícone 40, ação primária | — | Borda tracejada, ícone 32 na secundária (`.vazio-simples` como variante) |
+| 9 | Escurecimento atrás de pop-ups | Preto a 45% | Padrão do Material | Padrão do Material | `sobreposicao-modal` (65% no escuro) |
+| 10 | Ícones de categoria e de item | game-icons.net (CC BY 3.0) | Tabler | Tabler | Tabler (game-icons como ilustração) |
+| 11 | Animações de entrada (tela desliza, cascata, salto, confete) | Sim | Nenhuma (bateria) | Não | Só as transições curtas |
+| 12 | Chip selecionável | — | Pílula (`raio-total`), primária cheia | — | "Sem pílulas" |
+| 13 | Cor das categorias | Por categoria, com opção "cor do acento" | Por grupo | Por grupo | Só primária e secundária (1.3 abre a exceção da categoria) |
+| 14 | Onde ficam as configurações | "Mais" na barra inferior | Engrenagem no topo do Início | "Mais" na barra inferior | Os dois são permitidos |
+| 15 | Rótulo dos recentes | "Jogados por último" | "Usadas por último" | "Usadas recentemente" | — |
+| 16 | Texto de autoria nos créditos | "Claude Code (Anthropic), a partir das ideias, análises e testes do André" | "Claude (Claude Code), a partir das instruções do André" | igual ao Assistente | — |
+| 17 | Ponte da Brasa (`compat/`, `migrar-da-brasa.md`) | — | — | — | O Projetos tirou; voltou porque o dashboard e o site ainda usam a Brasa |
+
 ## Próximos passos
+
+- Decidir a tabela acima e a comparação com a especificação 1.0 (`docs/open-design-1.0.md`, site de amostra em `site/`).
+- Fazer os projetos puxarem deste repositório só o que usam.
 
 - Compilar o módulo Compose num projeto Android real (a sintaxe foi conferida, mas não houve build contra as bibliotecas do Android) e ajustar o que o compilador apontar.
 - Componentes de dados: ordenação de tabela, paleta de gráficos de categoria além dos eixos, modelos de página.

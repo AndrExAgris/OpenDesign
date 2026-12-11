@@ -1,4 +1,4 @@
-**Versão 1.2.** Open Design é a fundação compartilhada dos projetos do André (aplicações desktop, ferramentas Linux, aplicações web e mobile). Ela fixa neutros, tipografia, geometria, estados e navegação, e deixa a identidade (primária e secundária) por conta de cada projeto ou do próprio usuário. A regra que decide qualquer dúvida: **função e contexto antes de decoração**. Consistência, legibilidade e previsibilidade vêm primeiro.
+**Versão 1.3.** Open Design é a fundação compartilhada dos projetos do André (aplicações desktop, ferramentas Linux, aplicações web e mobile). Ela fixa neutros, tipografia, geometria, estados e navegação, e deixa a identidade (primária e secundária) por conta de cada projeto ou do próprio usuário. A regra que decide qualquer dúvida: **função e contexto antes de decoração**. Consistência, legibilidade e previsibilidade vêm primeiro.
 
 ## Como aplicar num projeto
 
@@ -152,6 +152,7 @@ Opcional e contextual: `.vidro` só sobre imagens, vídeos, GIFs, wallpapers e f
 - Ícone sozinho (`.botao-icone`) exige `aria-label` e `title`. Ícone ao lado de texto leva `aria-hidden="true"`.
 - Nerd Fonts complementam em contextos técnicos (terminal, prompt, nomes de arquivo), digitados como caracteres.
 - Sem emoji como decoração.
+- Ícones ilustrativos (1.3, Minijogos): para jogos, categorias e itens que a Tabler não desenha bem, SVG de **uma cor só** do game-icons.net (CC BY 3.0), sem o fundo quadrado original e com `currentColor`, para seguirem o tema e a cor da categoria. Classe `.icone-ilustracao` (preenchido, sem traço). Guarde a lista de autores ao lado dos arquivos (`AUTORES.json`) e cite-os nos créditos. A Tabler continua sendo a biblioteca dos controles e da navegação.
 
 ## Android nativo (Jetpack Compose)
 
@@ -162,6 +163,26 @@ O Compose não lê CSS. A pasta `android/` tem:
 - Geradores em Python para refazer o Kotlin quando os tokens mudarem.
 
 Decisões: as sombras usam `Modifier.dropShadow` e `innerShadow` (Compose 1.9+), com os mesmos valores do CSS, e o relevo some ao pressionar como na web. As cores dinâmicas do Android 12+ (Material You) são ignoradas por padrão; "Sistema" pode ser escolhida como cor principal, e só ela muda. Detalhes em `android/README.md`.
+
+## Vindo dos apps (1.3)
+
+Componentes e padrões que o Minijogos, o Assistente de Tabuleiro e o Ferramentas criaram e que agora servem a qualquer projeto (guia de cada um em `components/<Nome>/README.md`; exemplos no site de amostra, `site/`):
+
+- `CartaoAtalho`: cartões de categoria, grupo, jogo ou ferramenta, com a cor da categoria (`--cor-categoria`), quadro do ícone, atalhos recentes e lista com favorito.
+- `RodapeAcao`: ação principal presa ao pé (`botao-grande`, 56 px) com as opções rápidas logo acima.
+- `SeletorNivel`: Fácil, Médio e Difícil (Médio por padrão); até 4 opções no segmentado, mais que isso numa folha.
+- `Preparo`: tela antes de começar (cabeçalho, como jogar, estatísticas, continuar, rodapé de ação).
+- `TelaAtividade`: área principal no alto e controles logo abaixo dela, nada interativo colado na borda de baixo.
+- `PopupResultado`: fim de partida no centro (vitória, derrota, empate, fim de jogo), com "Ver tabuleiro".
+- `Carregando`: roda na primária que só aparece depois de 150 ms; `.vazio-simples` para estados vazios em app.
+- `Contorno`: texto e ícone sobre cor qualquer, com a tinta pela luminância e contorno na tinta oposta.
+- `Sensacao`: vocabulário de vibração (toque, peça, erro, vitória, derrota) e preferências de som e vibração.
+- `TelaCreditos` e as seções nomeadas da tela "Mais" (`TelaConfiguracoes`).
+- Tokens novos: `sombra-cartao`, `tinta-escura`, `tinta-clara`, `quadro-icone`, `altura-botao-grande`, `escala-pressionado`, `duracao-toque`, `atraso-carregando`; e `--seguro-baixo`/`--seguro-topo` para a área segura.
+- Script: `OpenDesign.textoSobre(cor)` e `OpenDesign.vibrar(evento)`.
+- Compose: `OdCartaoAtalho`, `OdQuadroIcone`, `OdGradeAtalhos`, `OdAtalho`, `OdColuna`, `OdPainel`, `OdAjuda`, `OdTituloSecao`, `OdVazio`, `OdResultado`, `OdLinhaContador`, `OdBotaoPasso`, `Modifier.odToqueSegurar`, `OdTextoContornado`, `OdIconeContornado`, `odTextoSobre`, `odVibrar`.
+
+Onde os apps divergiam, as duas variantes existem e o padrão está em `estado-das-decisoes.md` (Decisões pendentes).
 
 ## Escrita
 

@@ -446,7 +446,26 @@
   document.addEventListener('DOMContentLoaded', function () { duplos(); });
   document.addEventListener('DOMContentLoaded', function () { deslizantes(); });
 
-  window.OpenDesign = { preferencias: copia, definir: definir, toast: toast, abrirDialogo: function (id) { abrirDialogo(typeof id === 'string' ? document.getElementById(id) : id); }, fecharDialogo: function (id, v) { fecharDialogo(typeof id === 'string' ? document.getElementById(id) : id, v); }, irPara: irPara, restaurar: restaurar, montarAparencia: function (refazer) { montarAparencia(refazer); marcar(); }, atualizarDeslizantes: function (raizEl) { deslizantes(raizEl); duplos(raizEl); } };
+  /* Texto sobre uma cor qualquer (1.3): tinta escura sobre fundo claro (luminância acima de 0,40), clara sobre escuro.
+     Aceita #rgb, #rrggbb, rgb() e nomes de variável (--roxo). Devolve 'escura' ou 'clara'. */
+  function tintaSobre(cor) {
+    if (/^--/.test(cor)) cor = getComputedStyle(raiz).getPropertyValue(cor).trim();
+    var m = /^#([\da-f]{3}|[\da-f]{6})/i.exec(cor), r, g, b;
+    if (m) { var h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]; r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16); }
+    else { var n = (cor.match(/[\d.]+/g) || [0, 0, 0]).map(Number); r = n[0]; g = n[1]; b = n[2]; }
+    function c(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b) > 0.40 ? 'escura' : 'clara';
+  }
+
+  /* Vibração (1.3, vocabulário do Minijogos): toque, peca, erro, vitoria, derrota. Obedece a <html data-od-vibrar="nao">.
+     No app nativo (Capacitor), o projeto troca por Haptics; aqui é navigator.vibrate. */
+  var VIBRAR = { toque: 8, peca: 15, erro: [40, 40, 40], vitoria: [30, 60, 30, 60, 60], derrota: [80] };
+  function vibrar(evento) {
+    if (raiz.getAttribute('data-od-vibrar') === 'nao') return;
+    try { if (navigator.vibrate) navigator.vibrate(typeof evento === 'string' ? (VIBRAR[evento] || 15) : evento); } catch (e) { /* sem vibração */ }
+  }
+
+  window.OpenDesign = { preferencias: copia, definir: definir, toast: toast, abrirDialogo: function (id) { abrirDialogo(typeof id === 'string' ? document.getElementById(id) : id); }, fecharDialogo: function (id, v) { fecharDialogo(typeof id === 'string' ? document.getElementById(id) : id, v); }, irPara: irPara, restaurar: restaurar, montarAparencia: function (refazer) { montarAparencia(refazer); marcar(); }, atualizarDeslizantes: function (raizEl) { deslizantes(raizEl); duplos(raizEl); }, textoSobre: tintaSobre, vibrar: vibrar };
   aplicar();
   document.addEventListener('DOMContentLoaded', marcar);
 })();

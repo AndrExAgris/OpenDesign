@@ -17,6 +17,7 @@ data class OdSombras(
     val painel: List<OdCamadaSombra>,
     val menu: List<OdCamadaSombra>,
     val dialogo: List<OdCamadaSombra>,
+    val cartao: List<OdCamadaSombra>,
 )
 
 val odSombrasEscuro = OdSombras(
@@ -25,6 +26,7 @@ val odSombrasEscuro = OdSombras(
     painel = listOf(OdCamadaSombra(0.dp, 1.dp, 2.dp, 0.dp, Color(0x59000000), false)),
     menu = listOf(OdCamadaSombra(0.dp, 1.dp, 0.dp, 0.dp, Color(0x0DFFFFFF), true), OdCamadaSombra(0.dp, 8.dp, 20.dp, 0.dp, Color(0x73000000), false)),
     dialogo = listOf(OdCamadaSombra(0.dp, 1.dp, 0.dp, 0.dp, Color(0x12FFFFFF), true), OdCamadaSombra(0.dp, 20.dp, 48.dp, 0.dp, Color(0x8C000000), false)),
+    cartao = listOf(OdCamadaSombra(0.dp, 1.dp, 0.dp, 0.dp, Color(0x12FFFFFF), true), OdCamadaSombra(0.dp, 2.dp, 8.dp, 0.dp, Color(0x2E000000), false)),
 )
 
 val odSombrasClaro = OdSombras(
@@ -33,4 +35,5 @@ val odSombrasClaro = OdSombras(
     painel = listOf(OdCamadaSombra(0.dp, 1.dp, 2.dp, 0.dp, Color(0x0F10181F), false)),
     menu = listOf(OdCamadaSombra(0.dp, 6.dp, 16.dp, 0.dp, Color(0x1A10181F), false), OdCamadaSombra(0.dp, 1.dp, 3.dp, 0.dp, Color(0x1410181F), false)),
     dialogo = listOf(OdCamadaSombra(0.dp, 16.dp, 40.dp, 0.dp, Color(0x2910181F), false), OdCamadaSombra(0.dp, 2.dp, 6.dp, 0.dp, Color(0x1410181F), false)),
+    cartao = listOf(OdCamadaSombra(0.dp, 1.dp, 0.dp, 0.dp, Color(0xCCFFFFFF), true), OdCamadaSombra(0.dp, 2.dp, 8.dp, 0.dp, Color(0x14000000), false)),
 )

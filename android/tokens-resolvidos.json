@@ -127,7 +127,10 @@
    "escala-marca-menor": "#888d92",
    "escala-ponteiro": "#edeff1",
    "escala-dentro": "#61c674",
-   "escala-referencia": "#ff915e"
+   "escala-referencia": "#ff915e",
+   "tinta-escura": "#14181c",
+   "tinta-clara": "#ffffff",
+   "quadro-icone": "#24282c"
   },
   "claro": {
    "fundo": "#edf0f2",
@@ -226,7 +229,10 @@
    "escala-marca-menor": "#7e888f",
    "escala-ponteiro": "#1b2329",
    "escala-dentro": "#007a2e",
-   "escala-referencia": "#b04907"
+   "escala-referencia": "#b04907",
+   "tinta-escura": "#14181c",
+   "tinta-clara": "#ffffff",
+   "quadro-icone": "#24282c"
   }
  },
  "cores_dependentes": {
@@ -476,6 +482,24 @@
      "cor": "#0000008c",
      "interna": false
     }
+   ],
+   "sombra-cartao": [
+    {
+     "x": 0,
+     "y": 1,
+     "desfoque": 0,
+     "espalhamento": 0,
+     "cor": "#ffffff12",
+     "interna": true
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "desfoque": 8,
+     "espalhamento": 0,
+     "cor": "#0000002e",
+     "interna": false
+    }
    ]
   },
   "claro": {
@@ -552,6 +576,24 @@
      "cor": "#10181f14",
      "interna": false
     }
+   ],
+   "sombra-cartao": [
+    {
+     "x": 0,
+     "y": 1,
+     "desfoque": 0,
+     "espalhamento": 0,
+     "cor": "#ffffffcc",
+     "interna": true
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "desfoque": 8,
+     "espalhamento": 0,
+     "cor": "#00000014",
+     "interna": false
+    }
    ]
   }
  },
@@ -577,7 +619,8 @@
   "ponto-media": 600,
   "ponto-expandida": 840,
   "altura-nav-inferior": 64,
-  "vidro-desfoque": 16
+  "vidro-desfoque": 16,
+  "altura-botao-grande": 56
  },
  "medidas_web": {
   "largura-conteudo": "min(max(75vw, 60rem), 100rem)",
@@ -605,7 +648,8 @@
  },
  "estado": {
   "opacidade-hover": 0.08,
-  "opacidade-pressionado": 0.08
+  "opacidade-pressionado": 0.08,
+  "escala-pressionado": 0.97
  },
  "movimento": {
   "duracao-rapida": 120,
@@ -618,6 +662,8 @@
    0.0,
    0.0,
    1.0
-  ]
+  ],
+  "duracao-toque": 100,
+  "atraso-carregando": 150
  }
 }
