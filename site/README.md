@@ -18,10 +18,10 @@ Depois abra http://localhost:8000/site/. Abrir o arquivo direto (file://) també
 - **Cor principal / Família de identidade**: 10 famílias na 1.3, 12 na 2.0. Ao trocar de versão, a família vai para a mais parecida do outro lado.
 - **Densidade**: compacta, padrão (equilibrada) ou confortável (arejada).
 - **Tema**: só na 1.3. A 2.0 tem apenas o escuro.
-- **Seleção** (só na 2.0): selecionado com fundo ou só com borda. É a decisão em aberto; a seção "Controle de seleção" mostra as duas lado a lado.
+- **Base OLED** (só na 2.0): surface.base em preto puro.
 - **Toque que afunda**: decisão pendente (ver `estado-das-decisoes.md`). Desligado no padrão.
 
-Endereço direto: `?versao=2.0&familia=violet&densidade=compacta&selecao=borda#botoes`.
+Endereço direto: `?versao=2.0&familia=violet&densidade=compacta#botoes`.
 
 ## Arquivos
 

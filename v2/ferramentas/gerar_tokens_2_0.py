@@ -5,20 +5,20 @@ from pathlib import Path
 
 V2 = Path(__file__).resolve().parent.parent
 
-# Seções 2.2 a 2.5 e 7.4: id, nome, ação, texto sobre a ação, acento, container, texto do container, hover, pressed
+# Seções 2.2 a 2.5 e 7.4 (containers da revisão 2.0.2: tom L* 31 a 37, croma moderado, texto do container em L* 91). id, nome, ação, texto sobre a ação, acento, container, texto do container, hover, pressed
 FAMILIAS = [
-    ("orange", "Laranja", "#F56819", "#FFFFFF", "#FF996B", "#4F1C00", "#FFCAB3", "#F0630F", "#E55900"),
-    ("teal", "Verde-petróleo", "#20C2AF", "#FFFFFF", "#35D2BD", "#003630", "#61F3DD", "#13BDAA", "#00B4A1"),
-    ("violet", "Violeta", "#8462C6", "#FFFFFF", "#C1A5FF", "#3A0A6D", "#DCCFFF", "#805DC1", "#7754B7"),
-    ("plum", "Ameixa", "#AC579A", "#FFFFFF", "#EE94DA", "#520047", "#FFC1F0", "#A75395", "#9D4A8C"),
-    ("emerald", "Esmeralda", "#18865B", "#FFFFFF", "#6ECEA0", "#003823", "#8FEFBF", "#0E8157", "#00784F"),
-    ("fern", "Samambaia", "#657D50", "#FFFFFF", "#A9C095", "#22340D", "#C9E1B4", "#61794C", "#587043"),
-    ("copper", "Cobre", "#AC604C", "#FFFFFF", "#F19F8A", "#561201", "#FFC9BB", "#A75C48", "#9D533F"),
-    ("gold", "Dourado", "#B58B2B", "#FFFFFF", "#DAB250", "#3B2B00", "#FBD272", "#B08625", "#A77D16"),
-    ("steel", "Aço", "#5E7793", "#FFFFFF", "#9EBBD9", "#172F47", "#BDDBFA", "#5A738E", "#516A85"),
-    ("graphite", "Grafite", "#6B7681", "#FFFFFF", "#ADB9C5", "#252F38", "#CCD9E5", "#67727D", "#5E6974"),
-    ("wine", "Vinho", "#BE5169", "#FFFFFF", "#E58A9F", "#3F1723", "#F2B8C5", "#B94C65", "#AF435C"),
-    ("abyssal", "Azul abissal", "#3E7AA8", "#FFFFFF", "#79B4DA", "#172E40", "#B9D8EF", "#3976A3", "#306D9A"),
+    ("orange", "Laranja", "#F56819", "#FFFFFF", "#FF996B", "#7A4830", "#FEDFD1", "#F0630F", "#E55900"),
+    ("teal", "Verde-petróleo", "#20C2AF", "#FFFFFF", "#35D2BD", "#215E55", "#BDEFE6", "#13BDAA", "#00B4A1"),
+    ("violet", "Violeta", "#8462C6", "#FFFFFF", "#C1A5FF", "#564671", "#EDE0FF", "#805DC1", "#7754B7"),
+    ("plum", "Ameixa", "#AC579A", "#FFFFFF", "#EE94DA", "#6A4060", "#FEDBF5", "#A75395", "#9D4A8C"),
+    ("emerald", "Esmeralda", "#18865B", "#FFFFFF", "#6ECEA0", "#265740", "#C7EED9", "#0E8157", "#00784F"),
+    ("fern", "Samambaia", "#657D50", "#FFFFFF", "#A9C095", "#435234", "#DAEBCA", "#61794C", "#587043"),
+    ("copper", "Cobre", "#AC604C", "#FFFFFF", "#F19F8A", "#77493C", "#FFDED5", "#A75C48", "#9D533F"),
+    ("gold", "Dourado", "#B58B2B", "#FFFFFF", "#DAB250", "#69542D", "#F7E3C3", "#B08625", "#A77D16"),
+    ("steel", "Aço", "#5E7793", "#FFFFFF", "#9EBBD9", "#475668", "#D5E7FF", "#5A738E", "#516A85"),
+    ("graphite", "Grafite", "#6B7681", "#FFFFFF", "#ADB9C5", "#444A4F", "#DDE6F0", "#67727D", "#5E6974"),
+    ("wine", "Vinho", "#BE5169", "#FFFFFF", "#E58A9F", "#7D444E", "#FFDDE1", "#B94C65", "#AF435C"),
+    ("abyssal", "Azul abissal", "#3E7AA8", "#FFFFFF", "#79B4DA", "#245173", "#D3E8FE", "#3976A3", "#306D9A"),
 ]
 SEMANTICAS = {"error": ("Erro", "#FF6478"), "warning": ("Aviso", "#FFD45A"), "success": ("Sucesso", "#5AD477"), "info": ("Informação", "#55B2FF")}
 # Seção 10: paletas de dados. Revisão 2.0.1: as cores que ficavam abaixo de 3:1 sobre surface.container (WCAG 1.4.11)
@@ -144,6 +144,8 @@ for f in FAMILIAS:
                f'--accent-primary-foreground: var(--primitive-color-{i}-accent); --container-primary-background: var(--primitive-color-{i}-container); '
                f'--container-primary-foreground: var(--primitive-color-{i}-on-container); }}')
 # Categorias (data-categoria com nome da 2.0 ou da 1.3)
+css.append('/* Opção OLED: <html data-superficie="oled"> deixa só a base preta; container, elevada e o resto ficam iguais. */')
+css.append(':root[data-superficie="oled"] { --surface-base: #000000; }')
 css.append("/* Cor de categoria: data-categoria com o id da 2.0 (violet) ou o nome da 1.3 (roxo, mapeado para a família mais próxima). */")
 for f in FAMILIAS:
     i = f[0]

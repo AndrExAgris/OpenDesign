@@ -41,11 +41,6 @@
         <button type="button" data-am-densidade="arejada"><span class="so-atual">Arejada</span><span class="so-v2">Confortável</span></button>
       </div>
     </div>
-    <div class="am-controle so-v2"><span>Seleção</span>
-      <div class="segmentado" role="group" aria-label="Estilo da seleção" title="Decisão sua: fundo (2.0) ou só a borda (1.3)">
-        <button type="button" data-am-selecao="fundo">Fundo</button><button type="button" data-am-selecao="borda">Borda</button>
-      </div>
-    </div>
     <div class="am-controle so-atual"><span>Tema</span>
       <div class="segmentado" role="group" aria-label="Tema" id="am-tema">
         <button type="button" data-am-tema="escuro">Escuro</button><button type="button" data-am-tema="claro">Claro</button>
@@ -53,6 +48,7 @@
     </div>
     <span class="am-aviso-versao so-v2">A 2.0 só tem o tema escuro.</span>
     <label class="am-controle escolha" title="Decisão pendente: no padrão nada se move ao pressionar"><input type="checkbox" class="interruptor" id="am-toque"><span>Toque que afunda</span></label>
+    <label class="am-controle escolha so-v2" title="surface.base em preto (#000000)"><input type="checkbox" class="interruptor" id="am-oled"><span>Base OLED</span></label>
   </div>
 </header>
 
@@ -63,10 +59,9 @@
     <!-- ====================================================== -->
     <section class="am-capitulo" id="sobre-amostra">
       <h2>Site de amostra</h2>
-      <p class="am-intro">O sistema inteiro em uso, para avaliar as decisões e comparar a 1.3 (consolidada a partir do Minijogos, do Assistente de Tabuleiro e do Ferramentas) com a 2.0 (revisão 2.0.1). A chave <strong>Versão</strong> troca tudo sem sair do lugar; <strong>Lado a lado</strong> abre as duas juntas, com a rolagem sincronizada. Cor e densidade valem para a página inteira, inclusive os celulares.</p>
+      <p class="am-intro">O sistema inteiro em uso, para avaliar as decisões e comparar a 1.3 (consolidada a partir do Minijogos, do Assistente de Tabuleiro e do Ferramentas) com a 2.0 (revisão 2.0.2). A chave <strong>Versão</strong> troca tudo sem sair do lugar; <strong>Lado a lado</strong> abre as duas juntas, com a rolagem sincronizada. Cor e densidade valem para a página inteira, inclusive os celulares.</p>
       <div class="am-linha">
-        <span class="am-pendente">Decisão sua</span><span class="am-nota">marca o que ainda precisa da sua escolha.</span>
-        <span class="am-novo">Revisado</span><span class="am-nota">marca o que mudou na revisão 2.0.1, depois da pesquisa (o porquê está no documento e no fim desta página).</span>
+                <span class="am-novo">Revisado</span><span class="am-nota">marca o que mudou nas revisões 2.0.1 e 2.0.2, depois da pesquisa (o porquê está no documento e no fim desta página).</span>
       </div>
     </section>
 
@@ -212,26 +207,19 @@
       </div>
 
       <div class="am-secao" id="selecao-variantes">
-        <h3>Controle de seleção: fundo ou borda <span class="am-pendente">Decisão sua</span></h3>
-        <p class="so-v2">As mesmas peças, com a mesma família, nas duas formas. À esquerda o selecionado muda o fundo para o container da família (2.0); à direita só ganha um contorno de 2 px no acento, como na 1.3, com fundo neutro. Nas duas, o ícone de marca continua, para não depender só da cor. A chave <strong>Seleção</strong> no topo aplica a forma escolhida ao site inteiro, celulares incluídos.</p>
-        <p class="so-atual">Comparação feita na 2.0: troque a versão no topo para ver as duas variantes lado a lado.</p>
+        <h3>Controles de seleção: um estilo por tipo <span class="so-v2 am-novo">Decidido na 2.0.2</span></h3>
+        <p>Cada tipo de controle marca o selecionado do seu jeito. A marca (✓, bloco ou contorno) aparece sempre, para não depender só da cor.</p>
         <div class="am-variantes">
-          <div data-selecao="fundo"><h4>Fundo (2.0)</h4>
-            <div class="chips"><button class="chip" aria-pressed="true" type="button"><svg class="icone" data-i="check"></svg>Para 2</button><button class="chip" aria-pressed="false" type="button">Sozinho</button><button class="chip" aria-pressed="true" type="button"><svg class="icone" data-i="check"></svg>Com tempo</button></div>
-            <div class="segmentado segmentado-largo" role="group" aria-label="Nível"><button type="button">Fácil</button><button type="button" aria-pressed="true">Médio</button><button type="button">Difícil</button></div>
+          <div><h4>Chips: fundo colorido</h4><p class="am-nota" style="margin:0">Container da família e o texto dele.</p>
+            <div class="chips"><button class="chip" aria-pressed="true" type="button"><svg class="icone" data-i="check"></svg>Para 2</button><button class="chip" aria-pressed="false" type="button">Sozinho</button><button class="chip" aria-pressed="true" type="button"><svg class="icone" data-i="check"></svg>Com tempo</button></div></div>
+          <div><h4>Segmentado: só cinza</h4><p class="am-nota" style="margin:0">A opção escolhida é um bloco em cinza elevado, sem cor da família (como na 1.3).</p>
+            <div class="segmentado segmentado-largo" role="group" aria-label="Nível"><button type="button">Fácil</button><button type="button" aria-pressed="true">Médio</button><button type="button">Difícil</button></div></div>
+          <div><h4>Seletor de opção: contorno no acento</h4><p class="am-nota" style="margin:0">Fundo neutro e contorno de 2 px na cor de destaque (como na 1.3). Ex.: tamanho do tabuleiro.</p>
+            <div class="lista-config"><button class="linha-config" type="button" aria-checked="true" role="radio"><svg class="icone" data-i="grid-dots"></svg><span class="linha-texto"><span class="linha-titulo">9 × 9</span><span class="linha-descricao">Clássico</span></span><svg class="icone" data-i="check"></svg></button><button class="linha-config" type="button" aria-checked="false" role="radio"><svg class="icone" data-i="grid-dots"></svg><span class="linha-texto"><span class="linha-titulo">6 × 6</span><span class="linha-descricao">Rápido</span></span></button></div></div>
+          <div><h4>Cartão de seleção: fundo colorido</h4><p class="am-nota" style="margin:0">Container da família; o cartão de opção ganha também o contorno no acento.</p>
             <div class="grade-opcoes"><button class="cartao-opcao" aria-pressed="true" type="button"><strong>Contra o computador</strong><small>Fácil, médio ou difícil</small></button><button class="cartao-opcao" aria-pressed="false" type="button"><strong>Dois jogadores</strong><small>No mesmo aparelho</small></button></div>
-            <div class="lista-config"><button class="linha-config" type="button" aria-selected="true"><svg class="icone" data-i="grid-dots"></svg><span class="linha-texto"><span class="linha-titulo">9 × 9</span></span><svg class="icone" data-i="check"></svg></button><button class="linha-config" type="button"><svg class="icone" data-i="grid-dots"></svg><span class="linha-texto"><span class="linha-titulo">6 × 6</span></span></button></div>
-            <nav class="nav-lateral" style="width:100%;border:0;background:none;padding:0"><div class="nav-lista"><a class="nav-item" href="#selecao-variantes" aria-current="page"><svg class="icone" data-i="layout-dashboard"></svg><span class="nav-rotulo">Painel</span></a><a class="nav-item" href="#selecao-variantes"><svg class="icone" data-i="server"></svg><span class="nav-rotulo">Servidores</span></a></div></nav>
-          </div>
-          <div data-selecao="borda"><h4>Só a borda (1.3)</h4>
-            <div class="chips"><button class="chip" aria-pressed="true" type="button"><svg class="icone" data-i="check"></svg>Para 2</button><button class="chip" aria-pressed="false" type="button">Sozinho</button><button class="chip" aria-pressed="true" type="button"><svg class="icone" data-i="check"></svg>Com tempo</button></div>
-            <div class="segmentado segmentado-largo" role="group" aria-label="Nível"><button type="button">Fácil</button><button type="button" aria-pressed="true">Médio</button><button type="button">Difícil</button></div>
-            <div class="grade-opcoes"><button class="cartao-opcao" aria-pressed="true" type="button"><strong>Contra o computador</strong><small>Fácil, médio ou difícil</small></button><button class="cartao-opcao" aria-pressed="false" type="button"><strong>Dois jogadores</strong><small>No mesmo aparelho</small></button></div>
-            <div class="lista-config"><button class="linha-config" type="button" aria-selected="true"><svg class="icone" data-i="grid-dots"></svg><span class="linha-texto"><span class="linha-titulo">9 × 9</span></span><svg class="icone" data-i="check"></svg></button><button class="linha-config" type="button"><svg class="icone" data-i="grid-dots"></svg><span class="linha-texto"><span class="linha-titulo">6 × 6</span></span></button></div>
-            <nav class="nav-lateral" style="width:100%;border:0;background:none;padding:0"><div class="nav-lista"><a class="nav-item" href="#selecao-variantes" aria-current="page"><svg class="icone" data-i="layout-dashboard"></svg><span class="nav-rotulo">Painel</span></a><a class="nav-item" href="#selecao-variantes"><svg class="icone" data-i="server"></svg><span class="nav-rotulo">Servidores</span></a></div></nav>
-          </div>
+            <nav class="nav-lateral" style="width:100%;border:0;background:none;padding:0"><div class="nav-lista"><a class="nav-item" href="#selecao-variantes" aria-current="page"><svg class="icone" data-i="layout-dashboard"></svg><span class="nav-rotulo">Painel</span></a><a class="nav-item" href="#selecao-variantes"><svg class="icone" data-i="server"></svg><span class="nav-rotulo">Servidores</span></a></div></nav></div>
         </div>
-        <p class="am-nota" style="margin-top: var(--e-3)">Na 1.3 o cartão de seleção já era só borda; na 2.0 você aprovou o cartão com fundo. Se escolher "borda", ele passa a seguir a regra também; dá para manter o cartão como exceção.</p>
       </div>
 
       <div class="am-secao" id="navegacao">
@@ -328,7 +316,7 @@
         <h3>Diálogos, folha inferior, snackbar e dica <span class="so-v2 am-novo">Revisado: scrim de 56%</span></h3>
         <div class="am-grade-2">
           <div class="am-palco"><div class="dialogo"><div class="dialogo-icone"><svg class="icone" data-i="trash"></svg></div><h2>Excluir srv-app-02?</h2><p>O servidor sai do painel e os alertas dele param. Os registros ficam guardados por 30 dias.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Excluir servidor</button></div></div></div>
-          <div class="am-palco am-palco-folha"><div class="am-folha-parada"><button class="folha-alca" aria-label="Fechar" type="button"></button><h2>Tamanho</h2><p>Escolha o tamanho do tabuleiro.</p><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>6 × 6</div><div class="menu-item" style="min-height:48px;background:var(--primaria-fundo)"><svg class="icone" data-i="grid-dots"></svg>9 × 9</div><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>Personalizado</div></div></div>
+          <div class="am-palco am-palco-folha"><div class="am-folha-parada"><button class="folha-alca" aria-label="Fechar" type="button"></button><h2>Tamanho</h2><p>Escolha o tamanho do tabuleiro.</p><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>6 × 6</div><div class="menu-item" role="menuitemradio" aria-checked="true" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>9 × 9<span class="empurra" style="flex:1"></span><svg class="icone" data-i="check"></svg></div><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>Personalizado</div></div></div>
         </div>
         <div class="am-linha" style="margin-top: var(--e-4)">
           <div class="toast"><svg class="icone" data-i="circle-check"></svg><span class="toast-texto">Alterações salvas.</span><button class="botao botao-terciario" type="button">Desfazer</button></div>
@@ -793,15 +781,18 @@
 
     <!-- ====================================================== PENDÊNCIAS -->
     <section class="am-capitulo" id="pendencias">
-      <h2>Decisões e revisão 2.0.1</h2>
-      <p class="am-intro">O que foi decidido na avaliação, o que a pesquisa mudou e o que muda da 1.3 para a 2.0. O registro completo, com as fontes, está em <code>docs/open-design-2.0.md</code> (seção 19). As decisões entre os apps continuam em <code>estado-das-decisoes.md</code>.</p>
+      <h2>Decisões e revisões da 2.0</h2>
+      <p class="am-intro">O que foi decidido na avaliação, o que a pesquisa mudou e o que muda da 1.3 para a 2.0. O registro completo, com as fontes, está em <code>docs/open-design-2.0.md</code> (seções 19 e 20). As decisões entre os apps continuam em <code>estado-das-decisoes.md</code>.</p>
       <div class="am-secao" id="pendencias-2-0">
         <h3>Situação dos itens da seção 16</h3>
         <div class="tabela-envolucro"><table class="tabela"><thead><tr><th>Item</th><th>Situação</th><th>Valor</th><th>Onde ver</th></tr></thead><tbody>
-          <tr><td>Controle de seleção</td><td><span class="am-pendente">Decisão sua</span></td><td>fundo (2.0) ou só borda (1.3)</td><td><a href="#selecao-variantes">Seleção</a></td></tr>
+          <tr><td>Controles de seleção</td><td>Decidido (2.0.2)</td><td>chip e cartão com fundo; segmentado só cinza; seletor de opção com contorno</td><td><a href="#selecao-variantes">Seleção</a></td></tr>
+          <tr><td>Containers das famílias</td><td><span class="am-novo">Revisado (2.0.2)</span></td><td>mais claros e suaves (L* 31 a 37), base no Material 3</td><td><a href="#cores">Famílias</a></td></tr>
+          <tr><td>Paginação</td><td>Decidido (2.0.2)</td><td>números brancos; só o fundo da página atual muda</td><td><a href="#navegacao">Navegação</a></td></tr>
+          <tr><td>Base OLED</td><td>Opção (2.0.2)</td><td>surface.base #000000 com data-superficie="oled"</td><td>chave no topo</td></tr>
           <tr><td>Foco</td><td><span class="am-novo">Revisado</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas</td><td><a href="#texto-bordas">Foco</a></td></tr>
           <tr><td>Texto desabilitado</td><td><span class="am-novo">Revisado</span></td><td>38% do texto, fundo neutro de 12%, sem borda nem cor</td><td><a href="#botoes">Botões</a>, <a href="#campos">Campos</a></td></tr>
-          <tr><td>Superfícies</td><td><span class="am-novo">Revisado</span></td><td>#181818, #2A2A2A, #343434 (novo), #404040; barras em container</td><td><a href="#superficies">Superfícies</a></td></tr>
+          <tr><td>Superfícies</td><td><span class="am-novo">Revisado</span></td><td>#181818, #2A2A2A, #343434 (novo), #404040; barras em container; base OLED opcional</td><td><a href="#superficies">Superfícies</a></td></tr>
           <tr><td>Bordas e divisores</td><td><span class="am-novo">Revisado</span></td><td>#3B3B3B, #525252, #7A7A7A (controle, 3:1), #9E9E9E</td><td><a href="#texto-bordas">Bordas</a></td></tr>
           <tr><td>Sombras</td><td><span class="am-novo">Revisado</span></td><td>duas camadas, 32 a 50% de preto, fio de luz no topo</td><td><a href="#sombras">Sombras</a></td></tr>
           <tr><td>Setas e botões de ícone</td><td><span class="am-novo">Revisado</span></td><td>brancos; acento só no hover e no ativo</td><td><a href="#botoes">Botões</a>, celulares</td></tr>
@@ -833,7 +824,7 @@
           <tr><td>Sombras</td><td>Relevo nos botões, sombra nos menus</td><td>Sem relevo nos controles; duas camadas no que flutua e no cartão informativo</td></tr>
           <tr><td>Alturas</td><td>Botão e campo 36 px</td><td>Botão 40, campo 44, item de lista 48</td></tr>
           <tr><td>Raios</td><td>Painel 10, flutuante 12</td><td>Painel 12, flutuante 16</td></tr>
-          <tr><td>Cartão de categoria</td><td>Cor misturada à superfície (18%)</td><td>Container da família</td></tr>
+          <tr><td>Cartão de categoria</td><td>Cor misturada à superfície (18%)</td><td>Container da família, suave (L* 31 a 37)</td></tr>
           <tr><td>Avisos</td><td>Borda em volta</td><td>Faixa de 4 px à esquerda</td></tr>
         </tbody></table></div>
       </div>

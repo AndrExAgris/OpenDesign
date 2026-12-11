@@ -1,9 +1,9 @@
 # Open Design 2.0
 ## Especificação geral do Design System
 
-**Versão:** 2.0, revisão 2.0.1 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 2.0" até ser renumerado.
+**Versão:** 2.0, revisão 2.0.2 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 2.0" até ser renumerado.
 
-**Status:** Especificação aprovada na avaliação do site de amostra, com uma decisão em aberto (estilo do controle de seleção, seção 8.2). As mudanças desta revisão estão no registro da seção 19 e as notas de pesquisa na seção 20.
+**Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19 e as notas de pesquisa na seção 20.
 
 **Objetivo:** Estabelecer uma linguagem visual e funcional compartilhada entre os projetos Web e Android, mantendo consistência, acessibilidade, personalização e flexibilidade para diferentes tipos de aplicação.
 
@@ -148,34 +148,38 @@ Wine e Abyssal receberam acentos próprios para ampliar a utilidade dessas famí
 
 ## 2.5 Containers cromáticos
 
-Valores aprovados:
+Revisados em 2.0.2. Os containers da 2.0 original eram escuros (L* 14 a 20) e muito saturados (croma de até 62 no Violet), o que deixava as telas pesadas e cansativas. Os novos seguem a lógica dos containers do Material 3 no tema escuro, em que o container fica no tom 30 e o texto do container no tom 90 da mesma paleta (o tom do Material é a luminosidade L*). Ajustes em relação ao Material:
 
-| Família | Container | Texto do container |
-|---|---|---|
-| Orange | `#4F1C00` | `#FFCAB3` |
-| Teal | `#003630` | `#61F3DD` |
-| Violet | `#3A0A6D` | `#DCCFFF` |
-| Plum | `#520047` | `#FFC1F0` |
-| Emerald | `#003823` | `#8FEFBF` |
-| Fern | `#22340D` | `#C9E1B4` |
-| Copper | `#561201` | `#FFC9BB` |
-| Gold | `#3B2B00` | `#FBD272` |
-| Steel | `#172F47` | `#BDDBFA` |
-| Graphite | `#252F38` | `#CCD9E5` |
-| Wine | `#3F1723` | `#F2B8C5` |
-| Abyssal | `#172E40` | `#B9D8EF` |
+- Tom um pouco mais alto, L* 31 a 37, para ficarem leves sobre `surface.base`. Orange, Teal, Copper, Gold, Wine e Steel ficam em 36 ou 37; os demais em 33 (Graphite em 31).
+- Croma moderado e parecido entre as famílias (20 a 30), para nenhuma gritar mais que as outras. O Material deixa o croma da paleta. As escalas do Radix foram consideradas, mas os passos de fundo delas no escuro (3 a 5) são tão escuros quanto os valores antigos.
+- Steel com croma 12, bem mais cinza, para se separar do Abyssal; Graphite com croma 4.
+- Texto do container em L* 91, com o mesmo matiz e croma baixo. O contraste com o container fica entre 5,8:1 e 7,1:1, sempre acima de 4,5:1. O branco sobre qualquer container passa de 7:1.
+- O matiz de cada container é o mesmo da cor de ação da família.
+- O ícone em acento sobre o container (cartão de categoria) fica entre 3,0:1 (Wine) e 4,5:1 (Graphite), dentro dos 3:1 pedidos para elementos gráficos (WCAG 1.4.11).
+
+| Família | Container | Texto do container | L* / croma do container | Contraste |
+|---|---|---|---|---:|
+| Orange | `#7A4830` | `#FEDFD1` | 36 / 30 | 6,0 |
+| Teal | `#215E55` | `#BDEFE6` | 36 / 22 | 6,0 |
+| Violet | `#564671` | `#EDE0FF` | 33 / 28 | 6,7 |
+| Plum | `#6A4060` | `#FEDBF5` | 33 / 26 | 6,6 |
+| Emerald | `#265740` | `#C7EED9` | 33 / 24 | 6,6 |
+| Fern | `#435234` | `#DAEBCA` | 33 / 20 | 6,7 |
+| Copper | `#77493C` | `#FFDED5` | 36 / 24 | 5,9 |
+| Gold | `#69542D` | `#F7E3C3` | 37 / 26 | 5,8 |
+| Steel | `#475668` | `#D5E7FF` | 36 / 12 | 6,0 |
+| Graphite | `#444A4F` | `#DDE6F0` | 31 / 4 | 7,1 |
+| Wine | `#7D444E` | `#FFDDE1` | 36 / 26 | 5,9 |
+| Abyssal | `#245173` | `#D3E8FE` | 33 / 24 | 6,7 |
 
 Essas cores são destinadas a elementos como:
 
-- Cards de categoria.
-- Chips selecionados.
-- Containers temáticos.
-- Elementos de identificação de grupos.
-- Superfícies coloridas de baixa intensidade.
+- Cards de categoria (inclusive o cartão suave de 3 colunas; o Copper, usado em Cartas, deixou de ser vermelho forte).
+- Chips selecionados e cartões de seleção.
+- Botão secundário tonal.
+- Containers temáticos e identificação de grupos.
 
 Containers cromáticos podem ser mais vivos que cards informativos neutros, desde que mantenham hierarquia e legibilidade.
-
-As bordas cromáticas ainda precisam de uma consolidação específica para Wine e Abyssal.
 
 ## 2.6 Cores semânticas
 
@@ -233,6 +237,7 @@ Regras:
 - **Mais alto = mais perto.** Uma superfície dentro de outra sobe um degrau (base → container → container-high). O que flutua usa `elevated` com contorno e sombra (3.6).
 - **Sem preto puro em áreas grandes.** O preto absoluto aumenta o contraste com o texto a ponto de causar brilho e arrasto na rolagem em telas OLED, e impede que as sombras apareçam. Por isso fica fora do app.
 - **Sem superfície de código.** Blocos de código usam `surface.container-high`.
+- **Opção OLED (2.0.2).** Com `data-superficie="oled"` (no Android, uma preferência equivalente), só `surface.base` vira `#000000`; container, elevada e o resto ficam iguais. É opcional e desligada por padrão: economiza bateria em telas OLED, mas reforça o brilho e o arrasto descritos acima.
 
 ## 3.3 Superfícies flutuantes e modais
 
@@ -758,14 +763,14 @@ Variantes:
 
 Chips selecionáveis utilizam container tonal como padrão. Borda é opcional.
 
-**Decisão em aberto (2.0.1): estilo do selecionado.** Há duas variantes implementadas para chip, segmentado, cartão de seleção, linha de lista e item de navegação. O site de amostra mostra as duas lado a lado.
+**Estilo do selecionado por tipo (decidido em 2.0.2).** Cada tipo marca o selecionado do seu jeito, e a marca (✓, bloco ou contorno) aparece sempre, para não depender só da cor (WCAG 1.4.1):
 
-| Variante | Selecionado | Por quê |
-|---|---|---|
-| Fundo (2.0, padrão) | Fundo no container da família, texto do container, ✓ | Mais forte à distância e em telas pequenas; usado pelo Material 3 (chips de filtro, segmentado) |
-| Borda (1.3) | Fundo neutro, contorno de 2 px no acento, ✓ | Mais calmo em telas com muitas opções; o contorno passa de 3:1 contra o não selecionado |
-
-Nas duas, a marca (✓ ou indicador) continua, para não depender só da cor (WCAG 1.4.1). No código: `data-selecao="borda"` em qualquer ancestral.
+| Tipo | Selecionado |
+|---|---|
+| Chip | Fundo no container da família, texto do container, ✓ |
+| Segmented Control | Só cinza: bloco em `surface.elevated` com sombra baixa, sobre o trilho `surface.container-high`. Sem cor da família, como na 1.3 |
+| Seletor de opção em lista (tamanho do tabuleiro, opções de folha inferior) | Fundo neutro, contorno de 2 px no acento, ✓ no acento, como na 1.3 |
+| Cartão de seleção e item de navegação | Fundo no container da família; o cartão de opção também ganha contorno de 2 px no acento |
 
 ### Segmented Control
 
@@ -837,6 +842,12 @@ Navegação contextual, filtros, categorias e controles específicos da página.
 ### Tabs
 
 Subseções de uma área, normalmente entre 2 e 5 opções.
+
+### Pagination
+
+- Números sempre em `text.primary`, inclusive o da página atual.
+- A página atual muda só o fundo, para o container da família (como na 1.3), com `aria-current="page"`.
+- Setas de anterior e próxima seguem o Icon Button sem preenchimento (8.1).
 
 ### Breadcrumb
 
@@ -1458,11 +1469,12 @@ A ordem recomendada é:
 
 # 16. Pendências conhecidas
 
-Situação depois da revisão 2.0.1:
+Situação depois da revisão 2.0.2:
 
 | Item | Situação | Onde |
 |---|---|---|
-| Estilo do selecionado (fundo ou borda) | **Em aberto, decisão do responsável** | 8.2 |
+| Estilo do selecionado | Resolvido em 2.0.2: um estilo por tipo | 8.2 |
+| Containers das famílias | Revisados em 2.0.2: mais claros e suaves | 2.5 |
 | Texto desabilitado | Resolvido: 38% + película de 12% + sem cor | 3.4 |
 | Bordas e divisores | Resolvido: escala nova com `border.control` de 3:1 | 3.5 |
 | Bordas Wine e Abyssal | Resolvido | 2.5 |
@@ -1476,7 +1488,7 @@ Situação depois da revisão 2.0.1:
 | Scrim | 56% | 3.3 |
 | Breakpoints e grades | Classes de janela definidas | 9.1 |
 | Light Theme | Fora do escopo ativo | — |
-| OLED | Possibilidade futura | — |
+| OLED | Opção de base preta (2.0.2) | 3.2 |
 
 Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
 
@@ -1525,6 +1537,16 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 
 # 19. Registro de mudanças
 
+## 2.0.2 (dezembro de 2026): containers, seleção e paginação
+
+- **Containers das famílias refeitos** (2.5). Ficaram mais claros e suaves: L* 31 a 37 em vez de 14 a 20, croma de 20 a 30 em vez de até 62, texto do container em L* 91. A base é a lógica de tons dos containers do Material 3 no escuro (container no tom 30, texto no tom 90), com o tom um pouco mais alto. Orange, Teal, Copper, Gold e Wine ficaram mais claros que as demais; Steel ficou mais claro e mais cinza para se separar do Abyssal. O cartão de categoria Cartas (Copper) deixou de ser vermelho forte. Isso muda junto o botão secundário, os chips e os cartões de seleção.
+- **Opção OLED** (3.2). `data-superficie="oled"` deixa `surface.base` em `#000000`. As superfícies neutras não mudam por enquanto.
+- **Controles de seleção com um estilo por tipo** (8.2). Chip e cartão de seleção com fundo colorido; segmentado só com cinza (bloco elevado, como na 1.3); seletor de opção em lista com contorno no acento (como na 1.3). Sai a variante global `data-selecao`.
+- **Paginação** (8.4). Números sempre brancos; só o fundo da página atual muda de cor.
+- **Sem mudança:** listas, cor das barras e o resto da 2.0.1.
+
+**Tokens alterados:** `primitive.color.*.container` e `primitive.color.*.on-container` das 12 famílias. **Atributo novo:** `data-superficie="oled"`. **Removido:** `data-selecao`.
+
 ## 2.0.1 (dezembro de 2026): decisões da avaliação
 
 **Renumeração.** "Open Design 1.0" passou a se chamar Open Design 2.0. A versão anterior em uso é a 1.3.
@@ -1541,7 +1563,7 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 - Cards: os novos ficam. O informativo volta ao da 1.3 (contorno de 1 px e sombra baixa); o de seleção fica o novo (8.5).
 - Sem superfície própria para código (3.2).
 
-**Em aberto:** estilo do selecionado, com fundo ou só borda (8.2). As duas variantes estão implementadas.
+**Em aberto naquele momento:** estilo do selecionado, com fundo ou só borda (8.2). Foi resolvido em 2.0.2.
 
 **Revisado depois de pesquisa:**
 
@@ -1597,6 +1619,11 @@ Primeira versão da especificação: Dark Theme neutro, 12 famílias, tokens em 
 
 **Bordas.** A WCAG 1.4.11 pede 3:1 para os limites que identificam um controle. Material (outline) e Carbon (borda inferior do campo) usam cinzas médios fortes.
 
+**Containers tonais (2.0.2).**
+- O Material 3 gera, para cada cor, uma paleta de tons (0 a 100, o tom é a luminosidade L*). No tema escuro, o container usa o tom 30 e o texto dele o tom 90. É o padrão de container tonal escuro mais difundido, e foi a base dos valores novos.
+- O Radix tem 12 passos por cor. Os passos 3 a 5 são fundos de componente e os 11 e 12 são texto, mas no escuro os passos de fundo são muito escuros (parecidos com os containers antigos). Por isso o Radix serviu como contraponto, não como base.
+- Na 2.0.2 os valores foram calculados em CIELAB: matiz igual ao da ação, luminosidade e croma escolhidos por família, e o contraste com o texto do container conferido.
+
 **Gráficos.** O contraste das 28 cores das quatro paletas foi medido contra `#181818` e `#2A2A2A`; cinco ficavam abaixo de 3:1 no container.
 
 Fontes consultadas:
@@ -1604,5 +1631,7 @@ Fontes consultadas:
 - W3C, Understanding SC 2.4.11 e 1.4.11.
 - Fluent 2, Elevation e Color tokens (fluent2.microsoft.design).
 - Carbon, Color tokens e Disabled states (carbondesignsystem.com).
+- Material Design: esquema escuro com container no tom 30 e texto no tom 90 (FlexColorScheme, que replica os tons do Flutter; codelab de temas do Compose).
+- Radix Colors, Understanding the scale (radix-ui.com/colors).
 - Material Design, tone-based surface color (material.io/blog/tone-based-surface-color-m3) e Dark theme (m2.material.io).
 - Sara Soueidan, A guide to designing accessible, WCAG-conformant focus indicators.

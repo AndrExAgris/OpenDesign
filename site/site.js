@@ -83,10 +83,6 @@
     var stop = function () { until = 0; };
     window.addEventListener('wheel', stop, { once: true, passive: true }); window.addEventListener('touchstart', stop, { once: true, passive: true }); window.addEventListener('keydown', stop, { once: true });
   }
-  function setSelection(v) {
-    if (v === 'borda') root.setAttribute('data-selecao', 'borda'); else root.removeAttribute('data-selecao');
-    state.selecao = v; save(); markControls();
-  }
   function setFamily(id) {
     if (isV2()) { root.setAttribute('data-familia', id); state.familia = id; save(); }
     else if (window.OpenDesign) OpenDesign.definir({ primaria: id });
@@ -107,8 +103,7 @@
     $$('[data-am-densidade]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-am-densidade') === dens ? 'true' : 'false'); });
     var th = root.getAttribute('data-theme');
     $$('[data-am-tema]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-am-tema') === th ? 'true' : 'false'); });
-    var sel = root.getAttribute('data-selecao') === 'borda' ? 'borda' : 'fundo';
-    $$('[data-am-selecao]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-am-selecao') === sel ? 'true' : 'false'); });
+    var o = $('#am-oled'); if (o) o.checked = root.getAttribute('data-superficie') === 'oled';
     var t = $('#am-toque'); if (t) t.checked = root.getAttribute('data-od-toque') === 'afunda';
     fillFamilySelect();
   }
@@ -119,10 +114,10 @@
     if (b) { var d = b.getAttribute('data-am-densidade'); if (window.OpenDesign) OpenDesign.definir({ densidade: d }); else root.setAttribute('data-densidade', d); markControls(); return; }
     b = e.target.closest('[data-am-tema]'); if (b) { if (window.OpenDesign) OpenDesign.definir({ tema: b.getAttribute('data-am-tema') }); refresh(); return; }
     b = e.target.closest('[data-am-familia]'); if (b) { setFamily(b.getAttribute('data-am-familia')); return; }
-    b = e.target.closest('[data-am-selecao]'); if (b) { setSelection(b.getAttribute('data-am-selecao')); return; }
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'am-cor') setFamily(e.target.value);
+    if (e.target.id === 'am-oled') { if (e.target.checked) root.setAttribute('data-superficie', 'oled'); else root.removeAttribute('data-superficie'); state.oled = e.target.checked; save(); renderSurfaces(); }
     if (e.target.id === 'am-toque') { if (e.target.checked) root.setAttribute('data-od-toque', 'afunda'); else root.removeAttribute('data-od-toque'); state.toque = e.target.checked; save(); }
   });
 
@@ -132,7 +127,7 @@
     var a = anchor(); var hash = a ? '#' + a.el.id : location.hash;
     var dens = root.getAttribute('data-densidade');
     var fam = isV2() ? root.getAttribute('data-familia') : TO_V2[root.getAttribute('data-primaria')] || 'orange';
-    var base = location.pathname + '?embutido&densidade=' + dens + (root.getAttribute('data-selecao') === 'borda' ? '&selecao=borda' : '');
+    var base = location.pathname + '?embutido&densidade=' + dens + (root.getAttribute('data-superficie') === 'oled' ? '&superficie=oled' : '');
     var box = document.createElement('div'); box.className = 'am-lado';
     box.innerHTML = '<div class="am-lado-barra"><strong>Lado a lado</strong><span class="am-nota">A rolagem acompanha a seção aberta nos dois lados.</span><span class="empurra" style="flex:1"></span><button class="botao" type="button" data-am-fechar-lado>' + ic('x') + '<span>Fechar</span></button></div>' +
       '<div class="am-lado-paineis"><div><strong>1.3</strong><iframe title="Versão 1.3" src="' + base + '&versao=1.3' + hash + '"></iframe></div>' +
@@ -500,8 +495,7 @@
   }
   function init() {
     if (state.toque) root.setAttribute('data-od-toque', 'afunda');
-    var qs = new URLSearchParams(location.search).get('selecao');
-    if ((qs || state.selecao) === 'borda') root.setAttribute('data-selecao', 'borda');
+    if (new URLSearchParams(location.search).get('superficie') === 'oled' || state.oled) root.setAttribute('data-superficie', 'oled');
     if (isV2()) root.setAttribute('data-theme', 'escuro');
     renderIcons(); renderMatrices(); renderCategories(); renderCharts(); renderBoard(); setupPhones();
     refresh(); buildIndex(); icons(document);

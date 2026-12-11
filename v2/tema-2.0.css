@@ -202,8 +202,7 @@
 [data-od-versao="2.0"] .chip-sugestao { background: transparent; border: var(--border-width-default) dashed var(--border-default); }
 [data-od-versao="2.0"] .segmentado { border-width: 0; background: var(--surface-container-high); }
 [data-od-versao="2.0"] .segmentado button { min-height: calc(var(--altura-controle) - 6px); font: var(--type-label-lg); }
-[data-od-versao="2.0"] .segmentado button[aria-pressed="true"], [data-od-versao="2.0"] .segmentado button[aria-selected="true"],
-[data-od-versao="2.0"] .segmentado > label > input:checked + span { background: var(--container-primary-background); color: var(--container-primary-foreground); box-shadow: none; }
+
 /* Navegação (8.4): seleção tonal no container da família; abas com 48 px. */
 [data-od-versao="2.0"] .nav-item { font: var(--type-label-lg); }
 [data-od-versao="2.0"] .nav-item[aria-current="page"] { background: var(--container-primary-background); color: var(--container-primary-foreground); }
@@ -233,7 +232,7 @@
 [data-od-versao="2.0"] .linha-descricao { font: var(--type-body-md); }
 [data-od-versao="2.0"] .lista-config { border-color: transparent; }
 [data-od-versao="2.0"] .grupo-config-titulo, [data-od-versao="2.0"] .titulo-secao { font: var(--type-label-lg); }
-[data-od-versao="2.0"] .linha-config[aria-checked="true"], [data-od-versao="2.0"] .linha-config[aria-selected="true"] { background: var(--container-primary-background); }
+
 /* Sobreposições (8.6): superfície elevada, borda e sombra; scrim de 48% (pendente). */
 /* Tudo o que flutua: superfície elevada, contorno de 1 px translúcido, fio de luz no topo e sombra em duas camadas. */
 [data-od-versao="2.0"] :is(.dialogo, dialog.folha-inferior, .resultado, .flutuante, .toast, .menu) { border: var(--divider-width) solid var(--border-overlay); }
@@ -253,19 +252,16 @@
 [data-od-versao="2.0"] .resultado { animation-duration: var(--motion-special); }
 [data-od-versao="2.0"] .fab::after { content: none; }
 
-/* ============ Variante de seleção: só a borda (decisão em aberto, ver 8.2) ============
-   data-selecao="borda" em qualquer ancestral (ou no <html>) troca o selecionado tonal (container da família) pelo
-   contorno de 2 px no acento com o fundo neutro. O ícone de marca continua, para não depender só da cor. */
-[data-od-versao="2.0"] [data-selecao="borda"] .chip[aria-pressed="true"], [data-od-versao="2.0"][data-selecao="borda"] .chip[aria-pressed="true"] {
-  background: var(--surface-container-high); color: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
-[data-od-versao="2.0"] [data-selecao="borda"] .chip[aria-pressed="true"] .icone, [data-od-versao="2.0"][data-selecao="borda"] .chip[aria-pressed="true"] .icone { color: var(--accent-primary-foreground); }
-[data-od-versao="2.0"] [data-selecao="borda"] .segmentado button[aria-pressed="true"], [data-od-versao="2.0"][data-selecao="borda"] .segmentado button[aria-pressed="true"],
-[data-od-versao="2.0"] [data-selecao="borda"] .segmentado > label > input:checked + span, [data-od-versao="2.0"][data-selecao="borda"] .segmentado > label > input:checked + span {
-  background: var(--surface-base); color: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
-[data-od-versao="2.0"] [data-selecao="borda"] .cartao-opcao:is([aria-pressed="true"], [aria-checked="true"]), [data-od-versao="2.0"][data-selecao="borda"] .cartao-opcao:is([aria-pressed="true"], [aria-checked="true"]) {
-  background: var(--surface-container); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
-[data-od-versao="2.0"] [data-selecao="borda"] .linha-config:is([aria-checked="true"], [aria-selected="true"]), [data-od-versao="2.0"][data-selecao="borda"] .linha-config:is([aria-checked="true"], [aria-selected="true"]) {
-  background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
-[data-od-versao="2.0"] [data-selecao="borda"] .nav-item[aria-current="page"], [data-od-versao="2.0"][data-selecao="borda"] .nav-item[aria-current="page"] {
-  background: transparent; color: var(--text-primary); box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); }
-[data-od-versao="2.0"] [data-selecao="borda"] .nav-item[aria-current="page"] .icone, [data-od-versao="2.0"][data-selecao="borda"] .nav-item[aria-current="page"] .icone { color: var(--accent-primary-foreground); }
+/* ============ Controles de seleção (revisão 2.0.2): cada tipo tem um estilo ============
+   Chip e cartão de seleção (inclui item de navegação): fundo no container da família (regras acima).
+   Segmentado: só cinza, a opção escolhida é um bloco em surface.elevated, sem cor da família.
+   Seletor de opção em lista (tamanho do tabuleiro, opções de folha): contorno de 2 px no acento, fundo neutro. */
+[data-od-versao="2.0"] .segmentado button[aria-pressed="true"], [data-od-versao="2.0"] .segmentado button[aria-selected="true"],
+[data-od-versao="2.0"] .segmentado > label > input:checked + span { background: var(--surface-elevated); color: var(--text-primary); box-shadow: var(--shadow-low), var(--shadow-highlight); font-weight: 600; }
+[data-od-versao="2.0"] .linha-config:is([aria-checked="true"], [aria-selected="true"]),
+[data-od-versao="2.0"] .menu-item[aria-checked="true"] { background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); border-radius: var(--raio-controle); }
+[data-od-versao="2.0"] :is(.linha-config, .menu-item)[aria-checked="true"] > .icone:last-child,
+[data-od-versao="2.0"] .linha-config[aria-selected="true"] > .icone:last-child { color: var(--accent-primary-foreground); }
+/* Paginação: números sempre brancos; a página atual só muda o fundo, para o container da família. */
+[data-od-versao="2.0"] .paginacao .botao { --b-texto: var(--text-primary); }
+[data-od-versao="2.0"] .paginacao .botao[aria-current="page"] { --b-fundo: var(--container-primary-background); --b-texto: var(--text-primary); }

@@ -27,85 +27,85 @@
   --primitive-color-orange-action: #F56819;
   --primitive-color-orange-on-action: #FFFFFF;
   --primitive-color-orange-accent: #FF996B;
-  --primitive-color-orange-container: #4F1C00;
-  --primitive-color-orange-on-container: #FFCAB3;
+  --primitive-color-orange-container: #7A4830;
+  --primitive-color-orange-on-container: #FEDFD1;
   --primitive-color-orange-action-hover: #F0630F;
   --primitive-color-orange-action-pressed: #E55900;
   --primitive-color-teal-action: #20C2AF;
   --primitive-color-teal-on-action: #FFFFFF;
   --primitive-color-teal-accent: #35D2BD;
-  --primitive-color-teal-container: #003630;
-  --primitive-color-teal-on-container: #61F3DD;
+  --primitive-color-teal-container: #215E55;
+  --primitive-color-teal-on-container: #BDEFE6;
   --primitive-color-teal-action-hover: #13BDAA;
   --primitive-color-teal-action-pressed: #00B4A1;
   --primitive-color-violet-action: #8462C6;
   --primitive-color-violet-on-action: #FFFFFF;
   --primitive-color-violet-accent: #C1A5FF;
-  --primitive-color-violet-container: #3A0A6D;
-  --primitive-color-violet-on-container: #DCCFFF;
+  --primitive-color-violet-container: #564671;
+  --primitive-color-violet-on-container: #EDE0FF;
   --primitive-color-violet-action-hover: #805DC1;
   --primitive-color-violet-action-pressed: #7754B7;
   --primitive-color-plum-action: #AC579A;
   --primitive-color-plum-on-action: #FFFFFF;
   --primitive-color-plum-accent: #EE94DA;
-  --primitive-color-plum-container: #520047;
-  --primitive-color-plum-on-container: #FFC1F0;
+  --primitive-color-plum-container: #6A4060;
+  --primitive-color-plum-on-container: #FEDBF5;
   --primitive-color-plum-action-hover: #A75395;
   --primitive-color-plum-action-pressed: #9D4A8C;
   --primitive-color-emerald-action: #18865B;
   --primitive-color-emerald-on-action: #FFFFFF;
   --primitive-color-emerald-accent: #6ECEA0;
-  --primitive-color-emerald-container: #003823;
-  --primitive-color-emerald-on-container: #8FEFBF;
+  --primitive-color-emerald-container: #265740;
+  --primitive-color-emerald-on-container: #C7EED9;
   --primitive-color-emerald-action-hover: #0E8157;
   --primitive-color-emerald-action-pressed: #00784F;
   --primitive-color-fern-action: #657D50;
   --primitive-color-fern-on-action: #FFFFFF;
   --primitive-color-fern-accent: #A9C095;
-  --primitive-color-fern-container: #22340D;
-  --primitive-color-fern-on-container: #C9E1B4;
+  --primitive-color-fern-container: #435234;
+  --primitive-color-fern-on-container: #DAEBCA;
   --primitive-color-fern-action-hover: #61794C;
   --primitive-color-fern-action-pressed: #587043;
   --primitive-color-copper-action: #AC604C;
   --primitive-color-copper-on-action: #FFFFFF;
   --primitive-color-copper-accent: #F19F8A;
-  --primitive-color-copper-container: #561201;
-  --primitive-color-copper-on-container: #FFC9BB;
+  --primitive-color-copper-container: #77493C;
+  --primitive-color-copper-on-container: #FFDED5;
   --primitive-color-copper-action-hover: #A75C48;
   --primitive-color-copper-action-pressed: #9D533F;
   --primitive-color-gold-action: #B58B2B;
   --primitive-color-gold-on-action: #FFFFFF;
   --primitive-color-gold-accent: #DAB250;
-  --primitive-color-gold-container: #3B2B00;
-  --primitive-color-gold-on-container: #FBD272;
+  --primitive-color-gold-container: #69542D;
+  --primitive-color-gold-on-container: #F7E3C3;
   --primitive-color-gold-action-hover: #B08625;
   --primitive-color-gold-action-pressed: #A77D16;
   --primitive-color-steel-action: #5E7793;
   --primitive-color-steel-on-action: #FFFFFF;
   --primitive-color-steel-accent: #9EBBD9;
-  --primitive-color-steel-container: #172F47;
-  --primitive-color-steel-on-container: #BDDBFA;
+  --primitive-color-steel-container: #475668;
+  --primitive-color-steel-on-container: #D5E7FF;
   --primitive-color-steel-action-hover: #5A738E;
   --primitive-color-steel-action-pressed: #516A85;
   --primitive-color-graphite-action: #6B7681;
   --primitive-color-graphite-on-action: #FFFFFF;
   --primitive-color-graphite-accent: #ADB9C5;
-  --primitive-color-graphite-container: #252F38;
-  --primitive-color-graphite-on-container: #CCD9E5;
+  --primitive-color-graphite-container: #444A4F;
+  --primitive-color-graphite-on-container: #DDE6F0;
   --primitive-color-graphite-action-hover: #67727D;
   --primitive-color-graphite-action-pressed: #5E6974;
   --primitive-color-wine-action: #BE5169;
   --primitive-color-wine-on-action: #FFFFFF;
   --primitive-color-wine-accent: #E58A9F;
-  --primitive-color-wine-container: #3F1723;
-  --primitive-color-wine-on-container: #F2B8C5;
+  --primitive-color-wine-container: #7D444E;
+  --primitive-color-wine-on-container: #FFDDE1;
   --primitive-color-wine-action-hover: #B94C65;
   --primitive-color-wine-action-pressed: #AF435C;
   --primitive-color-abyssal-action: #3E7AA8;
   --primitive-color-abyssal-on-action: #FFFFFF;
   --primitive-color-abyssal-accent: #79B4DA;
-  --primitive-color-abyssal-container: #172E40;
-  --primitive-color-abyssal-on-container: #B9D8EF;
+  --primitive-color-abyssal-container: #245173;
+  --primitive-color-abyssal-on-container: #D3E8FE;
   --primitive-color-abyssal-action-hover: #3976A3;
   --primitive-color-abyssal-action-pressed: #306D9A;
   /* Primitivas: semânticas fixas (2.6) */
@@ -280,6 +280,8 @@
 :root[data-familia="graphite"] { --action-primary-background: var(--primitive-color-graphite-action); --action-primary-background-hover: var(--primitive-color-graphite-action-hover); --action-primary-background-pressed: var(--primitive-color-graphite-action-pressed); --action-primary-foreground: var(--primitive-color-graphite-on-action); --accent-primary-foreground: var(--primitive-color-graphite-accent); --container-primary-background: var(--primitive-color-graphite-container); --container-primary-foreground: var(--primitive-color-graphite-on-container); }
 :root[data-familia="wine"] { --action-primary-background: var(--primitive-color-wine-action); --action-primary-background-hover: var(--primitive-color-wine-action-hover); --action-primary-background-pressed: var(--primitive-color-wine-action-pressed); --action-primary-foreground: var(--primitive-color-wine-on-action); --accent-primary-foreground: var(--primitive-color-wine-accent); --container-primary-background: var(--primitive-color-wine-container); --container-primary-foreground: var(--primitive-color-wine-on-container); }
 :root[data-familia="abyssal"] { --action-primary-background: var(--primitive-color-abyssal-action); --action-primary-background-hover: var(--primitive-color-abyssal-action-hover); --action-primary-background-pressed: var(--primitive-color-abyssal-action-pressed); --action-primary-foreground: var(--primitive-color-abyssal-on-action); --accent-primary-foreground: var(--primitive-color-abyssal-accent); --container-primary-background: var(--primitive-color-abyssal-container); --container-primary-foreground: var(--primitive-color-abyssal-on-container); }
+/* Opção OLED: <html data-superficie="oled"> deixa só a base preta; container, elevada e o resto ficam iguais. */
+:root[data-superficie="oled"] { --surface-base: #000000; }
 /* Cor de categoria: data-categoria com o id da 2.0 (violet) ou o nome da 1.3 (roxo, mapeado para a família mais próxima). */
 [data-categoria="orange"], [data-categoria="laranja"] { --category-background: var(--primitive-color-orange-container); --category-foreground: var(--primitive-color-orange-on-container); --category-accent: var(--primitive-color-orange-accent); --category-action: var(--primitive-color-orange-action); }
 [data-categoria="teal"], [data-categoria="teal"] { --category-background: var(--primitive-color-teal-container); --category-foreground: var(--primitive-color-teal-on-container); --category-accent: var(--primitive-color-teal-accent); --category-action: var(--primitive-color-teal-action); }
