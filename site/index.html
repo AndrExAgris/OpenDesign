@@ -165,6 +165,7 @@
         <h3>Botões</h3>
         <p class="so-atual">Primário (preenchido, relevo), secundário (cinza com borda), terciário (só texto), destrutivo. Hover e pressionado são uma camada de 8% na cor do texto; ao pressionar, só o relevo some.</p>
         <p class="so-v2">Primário preenchido com hover e pressionado explícitos; secundário tonal (container da família) como padrão e contornado como alternativa; terciário em acento; destrutivo em erro. Sem relevo.</p>
+        <p class="am-nota so-v2i">Regras de uso: no máximo um primário por tela ou área <span class="am-regra" title="U2: uma ação principal por tela ou área.">U2</span>; rótulo com verbo e objeto, nunca "OK" ou "Sim" <span class="am-regra" title="U3: fale a língua de quem usa.">U3</span>; carregando mantém a largura e não aceita toque repetido <span class="am-regra" title="U20: espera do tamanho certo.">U20</span>; área de toque de 48 dp ou 44 px <span class="am-regra" title="U18: alvos fáceis de acertar.">U18</span>.</p>
         <div class="am-estados" data-am-matriz="botoes"></div>
       </div>
 
@@ -382,9 +383,10 @@
         <h3>Formulário</h3>
         <form class="am-caixa pilha" style="max-width: 560px" onsubmit="return false">
           <div class="campo"><label for="f-nome">Nome da conta</label><input class="entrada" id="f-nome" value="Conta corrente"></div>
-          <div class="am-grade-2" style="gap: var(--e-3)"><div class="campo"><label for="f-saldo">Saldo inicial</label><input class="entrada" id="f-saldo" value="R$ 1.234,56" inputmode="decimal"></div><div class="campo"><label for="f-data">Desde</label><input class="entrada" id="f-data" value="01/12/2026"></div></div>
+          <div class="am-grade-2" style="gap: var(--e-3)"><div class="campo"><label for="f-saldo">Saldo inicial<span class="so-v2i texto-2" style="font-weight:400"> (opcional)</span></label><input class="entrada" id="f-saldo" value="R$ 1.234,56" inputmode="decimal"></div><div class="campo"><label for="f-data">Desde</label><input class="entrada" id="f-data" value="01/12/2026"></div></div>
           <div class="campo"><span class="rotulo">Tipo</span><div class="segmentado segmentado-largo" role="radiogroup"><label><input type="radio" name="f-tipo" checked><span>Corrente</span></label><label><input type="radio" name="f-tipo"><span>Poupança</span></label><label><input type="radio" name="f-tipo"><span>Cartão</span></label></div></div>
-          <div class="campo" data-estado="erro"><label for="f-banco">Banco</label><input class="entrada" id="f-banco" aria-invalid="true" value=""><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Escolha o banco para importar o extrato.</span></div>
+          <div class="campo so-atual" data-estado="erro"><label for="f-banco">Banco</label><input class="entrada" id="f-banco" aria-invalid="true" value=""><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Escolha o banco para importar o extrato.</span></div>
+          <div class="campo so-v2i" data-estado="erro"><label for="f-banco2">Banco <span class="am-regra" title="U6: lista em vez de texto livre evita erro de digitação. U23: opcionais marcados, rótulo acima, erro com a saída.">U6 U23</span></label><select class="selecao" id="f-banco2" aria-invalid="true"><option value="">Escolha o banco</option><option>Banco do Brasil</option><option>Caixa</option><option>Itaú</option><option>Nubank</option></select><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Escolha o banco para importar o extrato.</span></div>
           <label class="escolha"><input type="checkbox" checked>Incluir no saldo total</label>
           <div class="grupo-acoes" style="justify-content:flex-end"><button class="botao botao-terciario" type="button">Cancelar</button><button class="botao botao-primario" type="button" aria-busy="true"><span>Salvar conta</span></button></div>
         </form>
@@ -395,7 +397,7 @@
         <div class="am-caixa-fundo pilha">
           <div class="busca"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" value="sudo" aria-label="Pesquisa"></div>
           <div class="chips"><button class="chip" aria-pressed="true" type="button">Todos</button><button class="chip" aria-pressed="false" type="button">Lógica</button><button class="chip" aria-pressed="false" type="button">Números</button><button class="chip" aria-pressed="false" type="button">Para 2</button></div>
-          <span class="am-nota">2 resultados para "sudo"</span>
+          <span class="am-nota">2 resultados para "sudo" <span class="am-regra" title="U25: busca mostra o termo e a contagem, com resultados enquanto digita.">U25</span></span>
           <ul class="lista-itens">
             <li class="linha-item"><button class="linha-item-abrir" type="button"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria: var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="linha-item-texto"><span class="linha-item-titulo">Sudoku</span><span class="linha-item-descricao">Lógica · números de 1 a 9</span></span></button></li>
             <li class="linha-item"><button class="linha-item-abrir" type="button"><span class="quadro-icone" data-categoria="indigo" style="--cor-categoria: var(--indigo)"><svg class="icone" data-i="math"></svg></span><span class="linha-item-texto"><span class="linha-item-titulo">Sudoku Killer</span><span class="linha-item-descricao">Números · somas nas gaiolas</span></span></button></li>
@@ -423,17 +425,18 @@
       <div class="am-secao" id="painel">
         <h3>Painel (dashboard)</h3>
         <div class="am-desktop">
-          <div class="barra-superior"><div class="contexto"><h1>Visão geral</h1></div><div class="busca" style="width:240px"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" placeholder="Buscar" aria-label="Buscar"></div><button class="botao botao-primario" type="button"><svg class="icone" data-i="plus"></svg><span>Adicionar servidor</span></button></div>
+          <div class="barra-superior"><div class="contexto"><h1>Visão geral</h1><span class="so-v2i texto-2" style="font-size:12px">Atualizado às 14:05 · últimas 6 horas <span class="am-regra" title="P2: número com contexto; período e hora da atualização visíveis.">P2</span></span></div><div class="busca" style="width:240px"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" placeholder="Buscar" aria-label="Buscar"></div><button class="botao botao-primario" type="button"><svg class="icone" data-i="plus"></svg><span>Adicionar servidor</span></button></div>
           <div class="am-painel-dash">
             <nav><span class="nav-grupo">Filtros</span><a class="nav-item" href="#painel" aria-current="page"><svg class="icone" data-i="server"></svg>Todos</a><a class="nav-item" href="#painel"><svg class="icone" data-i="alert-triangle"></svg>Com alerta</a><a class="nav-item" href="#painel"><svg class="icone" data-i="circle-x"></svg>Parados</a></nav>
             <div>
+              <div class="aviso so-v2i" data-tipo="aviso"><svg class="icone" data-i="alert-triangle"></svg><div><p class="aviso-titulo">srv-app-02 está lento <span class="am-regra" title="P1: o que exige atenção vem primeiro.">P1</span></p><p>CPU acima de 80% há 15 minutos. <a href="#painel">Ver métricas</a></p></div></div>
               <div class="am-metricas">
                 <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="server"></svg>Servidores</span><span class="metrica-valor">12</span><span class="metrica-variacao">2 novos</span></div>
                 <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="activity"></svg>Disponibilidade</span><span class="metrica-valor">99,2<small>%</small></span><span class="metrica-variacao" data-tipo="sucesso"><svg class="icone icone-p" data-i="trending-up"></svg>0,3 p.p.</span></div>
                 <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="bell"></svg>Alertas</span><span class="metrica-valor">3</span><span class="metrica-variacao" data-tipo="erro"><svg class="icone icone-p" data-i="alert-triangle"></svg>1 crítico</span></div>
               </div>
-              <div class="aviso" data-tipo="aviso"><svg class="icone" data-i="alert-triangle"></svg><div><p class="aviso-titulo">srv-app-02 está lento</p><p>CPU acima de 80% há 15 minutos. <a href="#painel">Ver métricas</a></p></div></div>
-              <div class="am-caixa"><svg class="am-grafico" data-am-grafico="linhas" viewBox="0 0 720 180" role="img" aria-label="CPU"></svg></div>
+              <div class="aviso so-atual" data-tipo="aviso"><svg class="icone" data-i="alert-triangle"></svg><div><p class="aviso-titulo">srv-app-02 está lento</p><p>CPU acima de 80% há 15 minutos. <a href="#painel">Ver métricas</a></p></div></div>
+              <div class="am-caixa"><svg class="am-grafico" data-am-grafico="linhas" viewBox="0 0 720 180" role="img" aria-label="CPU"></svg><div class="am-legenda so-v2i"><span><i style="background:var(--am-serie-1)"></i>srv-app-02</span><span><i style="background:var(--am-serie-2)"></i>srv-app-01</span><span><i style="background:var(--am-serie-3)"></i>srv-bd-01 (tracejada)</span><span class="am-regra" title="P3: todo gráfico com legenda; o último rótulo do eixo não é mais cortado.">P3</span></div></div>
             </div>
           </div>
         </div>
@@ -441,7 +444,7 @@
 
       <div class="am-secao" id="confirmacao">
         <h3>Confirmação</h3>
-        <p>Ação destrutiva pede confirmação conforme o risco; a reversível vira snackbar com Desfazer.</p>
+        <p>Ação destrutiva pede confirmação conforme o risco; a reversível vira snackbar com Desfazer. <span class="am-regra" title="U4: prefira desfazer a confirmar; confirme só o irreversível, dizendo o que se perde.">U4</span> <span class="am-regra" title="U16: confirmar à direita, cancelar à esquerda; em diálogo destrutivo o foco começa em Cancelar.">U16</span></p>
         <div class="am-grade-2">
           <div class="am-palco"><div class="dialogo"><h2>Apagar todo o progresso?</h2><p>Partidas, recordes e preferências deste aparelho serão apagados. Exporte uma cópia antes se quiser guardar.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Apagar progresso</button></div></div></div>
           <div class="am-palco"><div class="toast"><svg class="icone" data-i="circle-check"></svg><span class="toast-texto">Transação excluída.</span><button class="botao botao-terciario" type="button">Desfazer</button></div></div>
@@ -465,12 +468,29 @@
       </div>
 
       <div class="am-secao" id="estados-tela">
-        <h3>Estados de tela: vazio, erro e carregando</h3>
+        <h3>Estados de tela: vazio, erro e carregando <span class="am-regra" title="U21: vazio, sem resultado e erro com mensagens e ações próprias. U20: indicador conforme o tempo de espera.">U21 U20</span></h3>
         <div class="am-grade-3">
           <div class="am-caixa-fundo"><div class="vazio-simples"><svg class="icone" data-i="inbox"></svg><strong>Nenhuma transação ainda</strong><span>Adicione a primeira para ver o saldo do mês.</span><button class="botao botao-primario" type="button"><svg class="icone" data-i="plus"></svg><span>Nova transação</span></button></div></div>
           <div class="am-caixa-fundo"><div class="vazio-simples"><svg class="icone" data-i="cloud-off" style="color: var(--erro-texto); opacity:1"></svg><strong>Não foi possível carregar</strong><span>Sem conexão com o servidor. Verifique a internet e tente de novo.</span><button class="botao" type="button"><svg class="icone" data-i="refresh"></svg><span>Tentar de novo</span></button></div></div>
           <div class="am-caixa-fundo"><div class="carregando carregando-tela" style="min-height:220px"><div class="pilha" style="align-items:center"><span class="roda" aria-hidden="true"></span><span>Carregando notícias…</span></div></div></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== PRINCÍPIOS (só 2.0) -->
+    <section class="am-capitulo so-v2i" id="principios">
+      <h2>Princípios de produto</h2>
+      <p class="am-intro">Regras de usabilidade da seção 21 da especificação. Cada mudança feita por causa delas no site tem um selo com o código da regra (<span class="am-regra">U4</span>); passe o mouse no selo para ler a regra. Na 1.3 nada disso aparece, para comparar.</p>
+      <div class="am-secao" id="principios-resumo">
+        <h3>As regras em uma página</h3>
+        <div class="am-principios">
+          <div><h4>Estado, controle e linguagem</h4><ul><li>U1 resposta em até 100 ms</li><li>U2 um primário por tela</li><li>U3 rótulos com verbo e objeto</li><li>U4 desfazer em vez de confirmar</li><li>U5 convenções (lei de Jakob)</li><li>U6 evitar o erro</li><li>U7 mostrar, não pedir para lembrar</li><li>U8 atalhos · U9 revelação progressiva</li><li>U10 erro com saída · U11 ajuda no lugar</li></ul></div>
+          <div><h4>Layout</h4><ul><li>U12 hierarquia de relance</li><li>U13 agrupar pelo espaço</li><li>U14 alinhar e não cortar texto</li><li>U15 principal ao alcance do polegar, perigosa longe</li><li>U16 ordem das ações em diálogos</li><li>U17 densidade conforme o uso</li><li>U18 alvos de 48 dp</li></ul></div>
+          <div><h4>Interação</h4><ul><li>U19 resposta proporcional</li><li>U20 espera: nada, esqueleto ou progresso</li><li>U21 estados vazios que levam adiante</li><li>U22 primeiro uso sem barreira</li><li>U23 formulários curtos e claros</li><li>U24 navegação previsível</li><li>U25 busca visível e tolerante</li><li>U26 configurações · U27 não interromper</li></ul></div>
+          <div><h4>Acessibilidade e ética</h4><ul><li>U28 alternativa a todo gesto</li><li>U29 estrutura para leitor de tela</li><li>U30 tempo e movimento</li><li>U31 texto em 200%</li><li>U32 nenhum padrão enganoso</li></ul></div>
+          <div><h4>Por tipo de produto</h4><ul><li>J jogos: vivos, resposta a cada toque, partida em 2 toques</li><li>F ferramentas: sóbrias, função na primeira tela</li><li>P painéis: alerta primeiro, número com contexto</li><li>E editorial: leitura confortável, escaneável</li><li>D dinheiro: sinal explícito, errar não custa caro</li><li>T documentação: busca, código copiável</li></ul></div>
+        </div>
+        <p class="am-nota" style="margin-top:var(--e-3)">Os conflitos com decisões já tomadas (confete nos jogos, toque que afunda, duração do snackbar e outros) não foram aplicados: estão na seção 21.9 do documento.</p>
       </div>
     </section>
 
@@ -487,26 +507,28 @@
             <div data-am-tela="inicio" class="am-ativa">
               <header class="barra-superior barra-centro"><div class="contexto"><h1>Minijogos</h1></div><button class="botao botao-terciario botao-icone" aria-label="Buscar" type="button"><svg class="icone" data-i="search"></svg></button></header>
               <div class="tela-conteudo">
+                <button class="am-continuar so-v2i" type="button" data-am-ir="partida"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="am-continuar-texto"><strong>Continuar Sudoku</strong><small>Médio · 04:12 · recorde 3:41</small></span><span class="am-continuar-play" aria-hidden="true"><svg class="icone" data-i="player-play"></svg></span><span class="am-regra am-regra-canto" style="top:-8px" title="J4: do ícone à partida em dois toques. J2: a tela inicial mostra sinais de vida (partida em andamento, recorde).">J4 J2</span></button>
                 <div class="secao-tela"><h2 class="titulo-secao">Jogados por último</h2>
                   <div class="atalhos-recentes">
                     <button class="atalho" data-am-ir="preparo" type="button"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="atalho-nome">Sudoku</span></button>
                     <button class="atalho" type="button"><span class="quadro-icone" data-categoria="teal" style="--cor-categoria:var(--teal)"><svg class="icone" data-i="abc"></svg></span><span class="atalho-nome">Termo</span></button>
-                    <button class="atalho" type="button"><span class="quadro-icone" data-categoria="bronze" style="--cor-categoria:var(--bronze)"><svg class="icone" data-i="cards"></svg></span><span class="atalho-nome">Paciência</span></button>
-                    <button class="atalho" type="button"><span class="quadro-icone" data-categoria="lima" style="--cor-categoria:var(--lima)"><svg class="icone" data-i="world"></svg></span><span class="atalho-nome">Bandeiras</span></button>
+                    <button class="atalho" type="button"><span class="quadro-icone" data-categoria="bronze" style="--cor-categoria:var(--bronze)"><svg class="icone" data-i="cards"></svg></span><span class="atalho-nome">Paci­ência</span></button>
+                    <button class="atalho" type="button"><span class="quadro-icone" data-categoria="lima" style="--cor-categoria:var(--lima)"><svg class="icone" data-i="world"></svg></span><span class="atalho-nome">Bandei­ras</span></button>
                   </div></div>
-                <div class="secao-tela"><h2 class="titulo-secao">Categorias</h2>
+                <div class="secao-tela"><h2 class="titulo-secao">Categorias <span class="am-regra" title="U14: nomes inteiros em até 2 linhas, quebrando a palavra em vez de cortar.">U14</span></h2>
                   <ul class="grade-atalhos">
                     <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" data-am-ir="categoria" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="puzzle"></svg></span><span class="cartao-atalho-nome">Lógica</span></button></li>
                     <li><button class="cartao-atalho" data-categoria="indigo" style="--cor-categoria:var(--indigo)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="math"></svg></span><span class="cartao-atalho-nome">Números</span></button></li>
                     <li><button class="cartao-atalho" data-categoria="teal" style="--cor-categoria:var(--teal)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="abc"></svg></span><span class="cartao-atalho-nome">Palavras</span></button></li>
-                    <li><button class="cartao-atalho" data-categoria="fucsia" style="--cor-categoria:var(--fucsia)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="brain"></svg></span><span class="cartao-atalho-nome">Conhecimento e memória</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="fucsia" style="--cor-categoria:var(--fucsia)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="brain"></svg></span><span class="cartao-atalho-nome">Conheci­mento e memória</span></button></li>
                     <li><button class="cartao-atalho" data-categoria="malva" style="--cor-categoria:var(--malva)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="users"></svg></span><span class="cartao-atalho-nome">Em grupo</span></button></li>
                     <li><button class="cartao-atalho" data-categoria="lima" style="--cor-categoria:var(--lima)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="world"></svg></span><span class="cartao-atalho-nome">Geografia</span></button></li>
                     <li><button class="cartao-atalho" data-categoria="bronze" style="--cor-categoria:var(--bronze)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="cards"></svg></span><span class="cartao-atalho-nome">Cartas</span></button></li>
                     <li><button class="cartao-atalho" data-categoria="laranja" style="--cor-categoria:var(--laranja)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="chess-knight"></svg></span><span class="cartao-atalho-nome">Tabuleiro e dados</span></button></li>
                     <li><button class="cartao-atalho" data-categoria="oliva" style="--cor-categoria:var(--oliva)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="arrows-move"></svg></span><span class="cartao-atalho-nome">Mover e encaixar</span></button></li>
                   </ul></div>
-                <button class="botao botao-primario" type="button" style="width:100%"><svg class="icone" data-i="layout-grid"></svg><span>Todos os jogos</span></button>
+                <button class="botao botao-primario so-atual" type="button" style="width:100%"><svg class="icone" data-i="layout-grid"></svg><span>Todos os jogos</span></button>
+                <button class="botao so-v2i" type="button" style="width:100%"><svg class="icone" data-i="layout-grid"></svg><span>Todos os jogos</span><span class="am-regra" title="U2: uma ação principal por tela. A principal aqui é escolher um jogo; "Todos os jogos" vira secundário.">U2</span></button>
               </div>
             </div>
             <div data-am-tela="categoria">
@@ -538,7 +560,7 @@
               </div></div>
             </div>
             <div data-am-tela="partida" data-sem-nav>
-              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="preparo" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Sudoku</h1></div><button class="botao botao-terciario botao-icone" aria-label="Recomeçar" type="button"><svg class="icone" data-i="refresh"></svg></button></header>
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="preparo" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Sudoku</h1></div><button class="botao botao-terciario botao-icone" aria-label="Recomeçar" type="button" data-am-snack="Partida recomeçada."><svg class="icone" data-i="refresh"></svg></button></header>
               <div class="tela-conteudo am-sem-margem"><div class="tela-atividade" style="padding-top: var(--e-2)">
                 <div class="faixa-atividade"><span>Médio</span><span class="leitura-pequena">04:12</span><button class="botao botao-terciario botao-icone" aria-label="Como jogar" type="button"><svg class="icone" data-i="help"></svg></button></div>
                 <div class="area-principal" style="padding-inline: var(--grade-margem-compacta)"><div class="am-tabuleiro" id="am-tabuleiro"></div></div>
@@ -567,11 +589,12 @@
                   <label class="linha-config"><svg class="icone" data-i="device-mobile-vibration"></svg><span class="linha-texto"><span class="linha-titulo">Vibração</span><span class="linha-descricao">Ao tocar, errar e vencer</span></span><input class="interruptor" type="checkbox" role="switch" checked></label></div></section>
                 <section class="grupo-config"><h2 class="grupo-config-titulo">Progresso</h2><div class="lista-config">
                   <button class="linha-config" type="button"><svg class="icone" data-i="trophy"></svg><span class="linha-texto"><span class="linha-titulo">Recordes</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button>
-                  <button class="linha-config linha-config-perigo" type="button"><svg class="icone" data-i="trash"></svg><span class="linha-texto"><span class="linha-titulo">Apagar todo o progresso</span></span></button></div></section>
+                  <button class="linha-config linha-config-perigo" type="button" data-am-confirmar><svg class="icone" data-i="trash"></svg><span class="linha-texto"><span class="linha-titulo">Apagar todo o progresso</span><span class="linha-descricao so-v2i">Não dá para desfazer; pede confirmação</span></span><span class="am-regra" title="U4: ação irreversível pede confirmação com a consequência concreta.">U4</span></button></div></section>
                 <section class="grupo-config"><h2 class="grupo-config-titulo">Sobre</h2><div class="lista-config">
                   <div class="linha-config"><svg class="icone" data-i="info-circle"></svg><span class="linha-texto"><span class="linha-titulo">Versão</span></span><span class="linha-valor">0.24.1</span></div>
                   <button class="linha-config" type="button" data-am-ir="creditos"><svg class="icone" data-i="license"></svg><span class="linha-texto"><span class="linha-titulo">Créditos e licenças</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
               </div>
+              <div class="so-v2i"><div class="resultado-fundo" hidden data-am-popup data-tipo="neutro"><div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="am-apagar-t"><h2 id="am-apagar-t">Apagar todo o progresso?</h2><p>Partidas, recordes e preferências deste aparelho serão apagados. Isso não pode ser desfeito.</p><div class="grupo-acoes"><button class="botao" type="button" data-am-fechar-popup autofocus>Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button" data-am-fechar-popup>Apagar progresso</button></div></div></div></div>
             </div>
             <div data-am-tela="creditos">
               <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="mais" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Sobre o app</h1></div></header>
@@ -590,6 +613,7 @@
               <a href="#apps" data-am-ir="mais"><span class="marca-icone"><svg class="icone" data-i="dots"></svg></span>Mais</a>
             </nav>
           </div><div class="am-barra-sistema"></div></div></div>
+          <ul class="am-regras-lista so-v2i"><li><span class="am-regra">J4 J2</span><span>"Continuar Sudoku" no topo da tela inicial: volta à partida em um toque e mostra o recorde.</span></li><li><span class="am-regra">J2</span><span>Cartões de jogo entram com um movimento curto ao abrir a tela (some com "reduzir animações").</span></li><li><span class="am-regra">U14</span><span>Nomes de categoria inteiros em até 2 linhas ("Conhecimento e memória" não é mais cortado).</span></li><li><span class="am-regra">U2</span><span>"Todos os jogos" deixou de ser primário: a ação principal da tela é escolher um jogo.</span></li><li><span class="am-regra">U4 J6</span><span>Na partida, Recomeçar executa e mostra Desfazer.</span></li><li><span class="am-regra">U4</span><span>Em Mais, "Apagar todo o progresso" abre a confirmação com a consequência; o foco começa em Cancelar (U16).</span></li></ul>
           <div class="am-telas" data-am-botoes></div>
         </div>
 
@@ -605,14 +629,14 @@
                   <button class="atalho" data-am-ir="ferramenta" type="button"><span class="quadro-icone" data-categoria="bronze" style="--cor-categoria:var(--bronze);--tamanho:52px"><svg class="icone" data-i="ruler-measure"></svg></span><span class="atalho-nome">Nível de bolha</span></button>
                   <button class="atalho" type="button"><span class="quadro-icone" data-categoria="lima" style="--cor-categoria:var(--lima);--tamanho:52px"><svg class="icone" data-i="battery-3"></svg></span><span class="atalho-nome">Bateria</span></button>
                   <button class="atalho" type="button"><span class="quadro-icone" data-categoria="malva" style="--cor-categoria:var(--malva);--tamanho:52px"><svg class="icone" data-i="microphone"></svg></span><span class="atalho-nome">Afinador</span></button>
-                  <button class="atalho" type="button"><span class="quadro-icone" data-categoria="laranja" style="--cor-categoria:var(--laranja);--tamanho:52px"><svg class="icone" data-i="calculator"></svg></span><span class="atalho-nome">Porcentagem</span></button>
+                  <button class="atalho" type="button"><span class="quadro-icone" data-categoria="laranja" style="--cor-categoria:var(--laranja);--tamanho:52px"><svg class="icone" data-i="calculator"></svg></span><span class="atalho-nome">Porcen­tagem</span></button>
                 </div></div>
                 <ul class="grade-atalhos" data-colunas="2">
                   <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="bronze" style="--cor-categoria:var(--bronze)" data-am-ir="grupo" type="button"><span class="quadro-icone"><svg class="icone" data-i="ruler-measure"></svg></span><span class="cartao-atalho-nome">Medição</span><span class="cartao-atalho-descricao">Nível, régua, transferidor, luxímetro</span></button></li>
                   <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="lima" style="--cor-categoria:var(--lima)" type="button"><span class="quadro-icone"><svg class="icone" data-i="battery-3"></svg></span><span class="cartao-atalho-nome">Bateria</span><span class="cartao-atalho-descricao">Saúde, corrente, histórico</span></button></li>
                   <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="indigo" style="--cor-categoria:var(--indigo)" type="button"><span class="quadro-icone"><svg class="icone" data-i="wifi"></svg></span><span class="cartao-atalho-nome">Internet</span><span class="cartao-atalho-descricao">Velocidade, ping, redes</span></button></li>
                   <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="malva" style="--cor-categoria:var(--malva)" type="button"><span class="quadro-icone"><svg class="icone" data-i="microphone"></svg></span><span class="cartao-atalho-nome">Som</span><span class="cartao-atalho-descricao">Decibelímetro, afinador</span></button></li>
-                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="teal" style="--cor-categoria:var(--teal)" aria-disabled="true" type="button"><span class="quadro-icone"><svg class="icone" data-i="nfc"></svg></span><span class="cartao-atalho-nome">NFC</span><span class="cartao-atalho-descricao"><span class="etiqueta">Indisponível</span></span></button></li>
+                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="teal" style="--cor-categoria:var(--teal)" aria-disabled="true" type="button"><span class="quadro-icone"><svg class="icone" data-i="nfc"></svg></span><span class="cartao-atalho-nome">NFC</span><span class="cartao-atalho-descricao so-atual"><span class="etiqueta">Indisponível</span></span><span class="cartao-atalho-descricao so-v2i">Este aparelho não tem NFC</span><span class="am-regra am-regra-canto" title="F5: o item indisponível diz o motivo.">F5</span></button></li>
                   <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="fucsia" style="--cor-categoria:var(--fucsia)" type="button"><span class="quadro-icone"><svg class="icone" data-i="activity"></svg></span><span class="cartao-atalho-nome">Movimento</span><span class="cartao-atalho-descricao">Acelerômetro, vibrômetro</span></button></li>
                 </ul>
               </div>
@@ -640,8 +664,8 @@
                   <div class="metrica"><span class="metrica-rotulo">Eixo X</span><span class="metrica-valor">+0,8<small>°</small></span></div>
                   <div class="metrica"><span class="metrica-rotulo">Eixo Y</span><span class="metrica-valor">−0,4<small>°</small></span></div>
                 </div>
-                <div class="grupo-acoes"><button class="botao botao-primario" type="button" style="flex:1"><svg class="icone" data-i="target"></svg><span>Zerar aqui</span></button><button class="botao" type="button" style="flex:1"><svg class="icone" data-i="lock"></svg><span>Travar</span></button></div>
-                <p class="am-nota" style="margin:0">Apoie o celular deitado na superfície. Zerar desconta a inclinação da capa.</p>
+                <div class="grupo-acoes"><button class="botao botao-primario" type="button" style="flex:1" data-am-snack="Zerado: +0,8° e −0,4° descontados."><svg class="icone" data-i="target"></svg><span>Zerar aqui</span></button><button class="botao" type="button" style="flex:1"><svg class="icone" data-i="lock"></svg><span>Travar</span></button></div>
+                <p class="am-nota" style="margin:0">Apoie o celular deitado na superfície. Zerar desconta a inclinação da capa. <span class="so-v2i">Zerar mostra Desfazer.</span> <span class="am-regra" title="F4: ações de um toque, reversíveis (snackbar com Desfazer).">F4</span></p>
               </div>
             </div>
             <div data-am-tela="mais">
@@ -660,6 +684,7 @@
               <a href="#apps" data-am-ir="mais"><span class="marca-icone"><svg class="icone" data-i="dots"></svg></span>Mais</a>
             </nav>
           </div><div class="am-barra-sistema"></div></div></div>
+          <ul class="am-regras-lista so-v2i"><li><span class="am-regra">F5</span><span>NFC indisponível diz o motivo: "Este aparelho não tem NFC".</span></li><li><span class="am-regra">F4</span><span>No nível de bolha, Zerar mostra Desfazer.</span></li><li><span class="am-regra">U14</span><span>Nomes dos recentes inteiros ("Nível de bolha", "Porcentagem").</span></li></ul>
           <div class="am-telas" data-am-botoes></div>
         </div>
 
@@ -676,7 +701,7 @@
                   <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="arrow-up-right"></svg>Saídas</span><span class="metrica-valor" style="font-size:18px;line-height:24px">R$ 2.281,10</span></div>
                 </div>
                 <div class="painel"><span class="ui-subtitulo">Gastos por categoria</span><svg class="am-grafico" data-am-grafico="barras" viewBox="0 0 360 170" role="img" aria-label="Gastos por categoria"></svg></div>
-                <section class="grupo-config"><h2 class="grupo-config-titulo">Últimas transações</h2><div class="lista-config am-transacao">
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Últimas transações <span class="am-regra" title="D3: o botão de nova transação não cobre o fim da lista (espaço livre no fim da rolagem).">D3</span></h2><div class="lista-config am-transacao">
                   <button class="linha-config" data-am-ir="detalhe" type="button"><svg class="icone" data-i="shopping-cart"></svg><span class="linha-texto"><span class="linha-titulo">Mercado</span><span class="linha-descricao">Hoje, 14:30 · Cartão</span></span><span class="linha-valor">−R$ 312,45</span></button>
                   <button class="linha-config" type="button"><svg class="icone" data-i="cash"></svg><span class="linha-texto"><span class="linha-titulo">Salário</span><span class="linha-descricao">05/12/2026 · Conta corrente</span></span><span class="linha-valor am-entrada">+R$ 6.500,00</span></button></div></section>
               </div>
@@ -703,7 +728,8 @@
                 <div class="campo"><label for="fin-cat">Categoria</label><select class="selecao" id="fin-cat"><option>Mercado</option><option>Lazer</option></select></div>
                 <div class="campo"><label for="fin-obs">Observações</label><textarea class="area-texto" id="fin-obs">Compras da semana</textarea></div>
                 <label class="escolha"><input type="checkbox" checked>Repetir todo mês</label>
-                <button class="botao botao-destrutivo" type="button" data-am-confirmar><svg class="icone" data-i="trash"></svg><span>Excluir transação</span></button>
+                <button class="botao botao-destrutivo so-atual" type="button" data-am-confirmar><svg class="icone" data-i="trash"></svg><span>Excluir transação</span></button>
+                <button class="botao botao-destrutivo so-v2i" type="button" data-am-ir="transacoes" data-am-snack="Mercado excluída." data-am-volta="detalhe"><svg class="icone" data-i="trash"></svg><span>Excluir transação</span><span class="am-regra" title="U4 e D2: excluir um lançamento é reversível; executa na hora e mostra Desfazer, sem diálogo.">U4 D2</span></button>
               </div>
               <div class="resultado-fundo" hidden data-am-popup data-tipo="neutro"><div class="dialogo" role="dialog" aria-modal="true"><h2>Excluir Mercado?</h2><p>A transação de R$ 312,45 sai do saldo de dezembro.</p><div class="grupo-acoes"><button class="botao" type="button" data-am-fechar-popup>Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button" data-am-fechar-popup data-am-ir="transacoes">Excluir</button></div></div></div>
             </div>
@@ -725,6 +751,7 @@
               <a href="#apps" data-am-ir="config"><span class="marca-icone"><svg class="icone" data-i="settings"></svg></span>Ajustes</a>
             </nav>
           </div><div class="am-barra-sistema"></div></div></div>
+          <ul class="am-regras-lista so-v2i"><li><span class="am-regra">D3</span><span>A lista tem espaço livre no fim: o FAB não cobre mais a última transação.</span></li><li><span class="am-regra">U4 D2</span><span>Excluir transação executa na hora, volta à lista e mostra Desfazer (antes: diálogo).</span></li></ul>
           <div class="am-telas" data-am-botoes></div>
         </div>
 
@@ -735,7 +762,7 @@
             <div data-am-tela="inicio" class="am-ativa">
               <header class="barra-superior"><div class="contexto"><h1>Leitor</h1></div><button class="botao botao-terciario botao-icone" aria-label="Buscar" type="button"><svg class="icone" data-i="search"></svg></button></header>
               <div class="tela-conteudo" style="padding-top:0">
-                <div class="abas rolagem-x" role="tablist" style="margin-inline: calc(var(--grade-margem-compacta) * -1); padding-inline: var(--e-2)"><button class="aba" role="tab" aria-selected="true">Destaques</button><button class="aba" role="tab" aria-selected="false">Brasil</button><button class="aba" role="tab" aria-selected="false">Ciência</button><button class="aba" role="tab" aria-selected="false">Esporte</button></div>
+                <span class="am-regra am-regra-canto" style="top:2px" title="E5: abas roláveis esmaecem na borda para mostrar que há mais.">E5</span><div class="abas rolagem-x" role="tablist" style="margin-inline: calc(var(--grade-margem-compacta) * -1); padding-inline: var(--e-2)"><button class="aba" role="tab" aria-selected="true">Destaques</button><button class="aba" role="tab" aria-selected="false">Brasil</button><button class="aba" role="tab" aria-selected="false">Ciência</button><button class="aba" role="tab" aria-selected="false">Esporte</button></div>
                 <article class="am-noticia" data-am-ir="artigo" style="cursor:pointer"><div class="am-capa"><svg class="icone" data-i="cloud-rain"></svg></div><span class="etiqueta" data-cor="secundaria" style="align-self:flex-start">Clima</span><h3>Chuva volta ao Sul com frente fria no fim de semana</h3><p>Temperaturas caem até 8 °C em Santa Catarina a partir de sábado.</p><span class="am-meta"><span>10/12/2026 14:30</span><span>·</span><span>6 min de leitura</span></span></article>
                 <article class="am-noticia"><span class="etiqueta" data-cor="secundaria" style="align-self:flex-start">Ciência</span><h3>Telescópio registra a galáxia mais distante já observada</h3><span class="am-meta"><span>10/12/2026 11:05</span><span>·</span><span>4 min</span></span></article>
                 <article class="am-noticia"><span class="etiqueta" data-cor="secundaria" style="align-self:flex-start">Economia</span><h3>Inflação de novembro fica em 0,32%</h3><span class="am-meta"><span>10/12/2026 09:00</span><span>·</span><span>3 min</span></span></article>
@@ -744,7 +771,7 @@
             <div data-am-tela="artigo" data-sem-nav>
               <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="inicio" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"></div><button class="botao botao-terciario botao-icone" aria-label="Salvar" type="button"><svg class="icone" data-i="bookmark"></svg></button><button class="botao botao-terciario botao-icone" aria-label="Compartilhar" type="button"><svg class="icone" data-i="share"></svg></button></header>
               <div class="tela-conteudo">
-                <div class="am-artigo"><span class="etiqueta" data-cor="secundaria">Clima</span><h2 style="margin-top:var(--e-2)">Chuva volta ao Sul com frente fria no fim de semana</h2><p class="am-meta" style="margin:var(--e-2) 0 var(--e-4)">Por Redação · 10/12/2026 14:30</p>
+                <div class="am-artigo"><span class="etiqueta" data-cor="secundaria">Clima</span><h2 style="margin-top:var(--e-2)">Chuva volta ao Sul com frente fria no fim de semana</h2><p class="am-meta so-atual" style="margin:var(--e-2) 0 var(--e-4)">Por Redação · 10/12/2026 14:30</p><p class="am-meta so-v2i" style="margin:var(--e-2) 0 var(--e-4);flex-wrap:wrap"><span>Por Redação · 10/12/2026 14:30</span><span>Atualizado às 16:10 · 6 min de leitura</span><span class="am-regra" title="E3: metadados que ajudam a decidir (atualização e tempo de leitura).">E3</span></p>
                   <p>Uma frente fria avança pelo litoral a partir de sábado e traz chuva forte para o Rio Grande do Sul e Santa Catarina, com acumulados que podem passar de 80 mm em 24 horas.</p>
                   <p>As temperaturas caem até 8 °C na serra catarinense. No domingo, o tempo firma no oeste, mas a umidade continua alta no litoral.</p></div>
               </div>
@@ -769,6 +796,7 @@
               <a href="#apps" data-am-ir="config"><span class="marca-icone"><svg class="icone" data-i="settings"></svg></span>Ajustes</a>
             </nav>
           </div><div class="am-barra-sistema"></div></div></div>
+          <ul class="am-regras-lista so-v2i"><li><span class="am-regra">E5</span><span>Abas roláveis esmaecem na borda, mostrando que há mais assuntos.</span></li><li><span class="am-regra">E3</span><span>O artigo mostra a hora da atualização e o tempo de leitura.</span></li></ul>
           <div class="am-telas" data-am-botoes></div>
         </div>
       </div>

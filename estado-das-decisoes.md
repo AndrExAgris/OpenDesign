@@ -49,6 +49,7 @@ A especificação nova se chama 2.0; a versão em uso continua sendo a 1.3. Aval
 - Aceito: texto branco sobre Laranja, Verde-petróleo e Dourado, registrado como exceção de contraste.
 - Sem superfície de código.
 - Revisado depois de pesquisa: foco, texto desabilitado, sombras, superfícies e barras, bordas de controle, setas, scrim, estados combinados, movimento, densidades e breakpoints. Detalhes em `docs/open-design-2.0.md`, seções 19 e 20.
+- Revisão 2.0.4: seção 21, princípios de produto e usabilidade (regras gerais U1 a U32 e por tipo de produto), aplicada no site 2.0 com selos; conflitos com decisões existentes em 21.9, à espera de decisão.
 - Revisão 2.0.2: containers das famílias mais claros e suaves (base nos containers do Material 3 escuro); opção de base OLED; seleção com um estilo por tipo (chip e cartão com fundo, segmentado só cinza, seletor de opção com contorno no acento); paginação com números sempre brancos.
 
 ## Decisões pendentes (1.3): onde os projetos divergem

@@ -239,3 +239,50 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
 .am-variantes h4 { margin: 0; font: 600 15px/22px var(--font-interface); }
 .am-variantes > div > * { flex-shrink: 0; }
 [data-od-versao="2.0"] .entrada.f-foco { border-color: var(--border-emphasis); }
+
+/* ============ Regras de produto e usabilidade (seção 21; só na 2.0) ============ */
+/* so-v2i: só na 2.0, mantendo o display natural do elemento. */
+:root:not([data-od-versao="2.0"]) .so-v2i { display: none !important; }
+.am-regra { display: none; }
+[data-od-versao="2.0"] .am-regra { display: inline-flex; align-items: center; gap: 2px; flex: none; padding: 0 6px; border-radius: 999px; font: 600 10px/16px var(--font-interface); letter-spacing: 0.02em; color: var(--info-texto); background: color-mix(in oklab, var(--info) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--info) 50%, transparent); vertical-align: middle; white-space: nowrap; cursor: help; }
+[data-od-versao="2.0"] .am-regra::before { content: "§"; opacity: .8; }
+.am-regra-canto { position: absolute; top: 6px; right: 6px; z-index: 4; }
+.am-regras-lista { margin: var(--e-3) 0 0; padding: var(--e-3); border-radius: var(--raio-painel); background: color-mix(in oklab, var(--info) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--info) 30%, transparent); list-style: none; display: grid; gap: 6px; font: 400 12.5px/18px var(--font-interface); color: var(--texto-2); text-align: left; }
+.am-regras-lista strong { color: var(--texto); font-weight: 600; }
+.am-regras-lista li { display: flex; gap: 6px; align-items: baseline; }
+.am-principios { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--e-3); }
+.am-principios > div { padding: var(--e-4); border-radius: var(--raio-painel); background: var(--superficie); box-shadow: inset 0 0 0 1px var(--borda-sutil, var(--borda)); }
+.am-principios h4 { margin: 0 0 var(--e-2); font: var(--type-title-sm, 600 16px/24px var(--font-interface)); }
+.am-principios ul { margin: 0; padding-left: 18px; color: var(--texto-2); font: 400 13px/19px var(--font-interface); }
+
+/* U14: nomes inteiros, em até 2 linhas, quebrando a palavra longa em vez de cortar. */
+[data-od-versao="2.0"] .cartao-atalho-nome, [data-od-versao="2.0"] .atalho-nome { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; word-break: normal; }
+[data-od-versao="2.0"] .atalho { min-width: 0; }
+
+/* J4, J2: continuar partida no topo e entrada curta dos cartões de jogo. */
+.am-continuar { display: flex; align-items: center; gap: var(--e-3); width: 100%; padding: var(--e-3); border: 0; border-radius: var(--raio-painel); background: var(--primaria-fundo); color: var(--primaria-fundo-texto, var(--texto)); text-align: left; cursor: pointer; font: inherit; position: relative; }
+.am-continuar .quadro-icone { --tamanho: 48px; }
+.am-continuar-texto { display: grid; flex: 1; min-width: 0; }
+.am-continuar-texto strong { font: 600 16px/22px var(--font-interface); }
+.am-continuar-texto small { font: 400 13px/18px var(--font-interface); opacity: .85; }
+.am-continuar-play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--primaria); color: var(--primaria-sobre, #fff); flex: none; }
+@keyframes am-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+[data-od-versao="2.0"] [data-am-app="jogos"] .am-ativa :is(.grade-atalhos li, .atalhos-recentes .atalho, .am-continuar) { animation: am-entra var(--motion-slow, 220ms) var(--motion-easing-enter, ease-out) both; }
+[data-od-versao="2.0"] [data-am-app="jogos"] .am-ativa .grade-atalhos li:nth-child(n+4) { animation-delay: 40ms; }
+[data-od-versao="2.0"] [data-am-app="jogos"] .am-ativa .grade-atalhos li:nth-child(n+7) { animation-delay: 80ms; }
+@media (prefers-reduced-motion: reduce) { [data-od-versao="2.0"] [data-am-app="jogos"] .am-ativa * { animation: none !important; } }
+[data-movimento="reduzido"][data-od-versao="2.0"] [data-am-app="jogos"] .am-ativa * { animation: none !important; }
+
+/* D3: o FAB não cobre o fim da lista. */
+[data-od-versao="2.0"] [data-am-app="financas"] [data-am-tela="inicio"] .tela-conteudo { padding-bottom: 96px; }
+
+/* E5: abas roláveis mostram que há mais. */
+[data-od-versao="2.0"] .am-tela .abas.rolagem-x { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+
+/* U4, U27: snackbar dentro do celular, com Desfazer. */
+.am-snack { position: absolute; left: 12px; right: 12px; bottom: 84px; z-index: 6; }
+.tela-app:has(> [data-sem-nav].am-ativa) > .am-snack { bottom: 20px; }
+[data-od-versao="2.0"] .cartao-atalho, [data-od-versao="2.0"] .am-tela .tela-conteudo { position: relative; }
+/* U14: na 2.0 os nomes longos quebram no hífen opcional (&shy;); a 1.3 ignora o hífen e fica como era. */
+:root:not([data-od-versao="2.0"]) :is(.cartao-atalho-nome, .atalho-nome) { hyphens: none; -webkit-hyphens: none; }
+[data-od-versao="2.0"] :is(.cartao-atalho-nome, .atalho-nome) { hyphens: manual; -webkit-hyphens: manual; }

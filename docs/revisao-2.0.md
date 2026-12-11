@@ -4,6 +4,8 @@
 **Escopo:** especificação (`docs/open-design-2.0.md`), tokens (`v2/tokens-2.0.*` e o gerador), tema (`v2/tema-2.0.css`) e site de amostra (`site/`).
 **Situação:** nada daqui foi aplicado. A ideia é trabalhar os pontos aos poucos.
 
+**Atualização (2.0.4):** com as regras de produto (seção 21 da especificação), o site 2.0 passou a cobrir parte de K1 (espaço livre sob o FAB), K2 (nomes inteiros com hífen), K8 (abas esmaecem na borda) e X1 (legenda e rótulo do gráfico do painel). Na especificação, os itens continuam abertos até virarem regra de componente.
+
 ## Como ler
 
 - Cada item tem um código (C3, S1, E1…), para ser citado depois.

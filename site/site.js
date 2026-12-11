@@ -173,7 +173,7 @@
     var html = '';
     $$('.am-capitulo').forEach(function (c) {
       var h = $('h2', c); if (!h) return;
-      html += '<a class="am-nivel-1" href="#' + c.id + '">' + h.textContent + '</a>';
+      html += '<a class="am-nivel-1' + (c.classList.contains('so-v2i') ? ' so-v2i' : '') + '" href="#' + c.id + '">' + h.textContent + '</a>';
       $$('.am-secao', c).forEach(function (s) { var h3 = $('h3', s); if (h3 && s.id) html += '<a class="am-nivel-2" href="#' + s.id + '">' + h3.firstChild.textContent.trim() + '</a>'; });
     });
     nav.innerHTML = html;
@@ -391,7 +391,7 @@
     var series = [[22, 25, 31, 28, 45, 62, 80, 87, 84, 70], [40, 42, 41, 44, 43, 45, 47, 46, 48, 47], [10, 12, 9, 15, 20, 18, 24, 22, 19, 17]];
     var bottom = h - 22, top = 10, left = 40, right = w - 8, s = '';
     [0, 50, 100].forEach(function (g) { var y = bottom - g / 100 * (bottom - top); s += '<line x1="' + left + '" x2="' + right + '" y1="' + y + '" y2="' + y + '" stroke="var(--borda)" stroke-width="1"/><text x="' + (left - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + g + '%</text>'; });
-    ['08:00', '10:00', '12:00', '14:00'].forEach(function (t, i) { s += '<text x="' + (left + i * (right - left) / 3) + '" y="' + (h - 6) + '" text-anchor="middle">' + t + '</text>'; });
+    ['08:00', '10:00', '12:00', '14:00'].forEach(function (t, i) { var anchor = (isV2() && i === 3) ? 'end' : 'middle'; /* 2.0: o último rótulo alinha pelo fim e não sai do gráfico */ s += '<text x="' + (left + i * (right - left) / 3) + '" y="' + (h - 6) + '" text-anchor="' + anchor + '">' + t + '</text>'; });
     series.forEach(function (d, k) {
       var pts = d.map(function (v, i) { return (left + i * (right - left) / (d.length - 1)).toFixed(1) + ',' + (bottom - v / 100 * (bottom - top)).toFixed(1); });
       s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--am-serie-' + (k + 1) + ')" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"' + (k === 2 ? ' stroke-dasharray="5 4"' : '') + '/>';
@@ -440,6 +440,20 @@
     $$('[data-am-botoes] .chip', app).forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-am-ir') === id ? 'true' : 'false'); });
     state.telas = state.telas || {}; state.telas[app.getAttribute('data-am-app')] = id; save();
   }
+  /* U4 e U27: ação reversível executa na hora e mostra Desfazer; com ação, 10 s e pausa com o mouse ou o foco. */
+  function phoneSnack(app, text, back) {
+    var host = $('.tela-app', app); if (!host) return;
+    $$('.am-snack', host).forEach(function (o) { o.remove(); });
+    var t = document.createElement('div');
+    t.className = 'toast am-snack'; t.setAttribute('role', 'status');
+    if (back) t.setAttribute('data-volta', back);
+    t.innerHTML = '<svg class="icone" data-i="circle-check"></svg><span class="toast-texto">' + text + '</span><button class="botao botao-terciario" type="button" data-am-desfazer>Desfazer</button>';
+    host.appendChild(t); icons(t);
+    var timer, start = function () { timer = setTimeout(function () { t.remove(); }, 10000); }, stop = function () { clearTimeout(timer); };
+    t.addEventListener('mouseenter', stop); t.addEventListener('mouseleave', start);
+    t.addEventListener('focusin', stop); t.addEventListener('focusout', start);
+    start();
+  }
   function setupPhones() {
     $$('[data-am-app]').forEach(function (app) {
       var bar = $('[data-am-botoes]', app);
@@ -453,6 +467,10 @@
     var go = e.target.closest('[data-am-ir]');
     var close = e.target.closest('[data-am-fechar-popup]');
     if (close) { var p = close.closest('[data-am-popup]'); if (p) p.hidden = true; }
+    var undo = e.target.closest('[data-am-desfazer]');
+    if (undo) { var sn = undo.closest('.am-snack'), back = sn && sn.getAttribute('data-volta'); if (sn) sn.remove(); if (back) showScreen(app, back); return; }
+    var snackBtn = isV2() && e.target.closest('[data-am-snack]');
+    if (snackBtn) phoneSnack(app, snackBtn.getAttribute('data-am-snack'), snackBtn.getAttribute('data-am-volta'));
     if (go) { e.preventDefault(); showScreen(app, go.getAttribute('data-am-ir')); if (window.OpenDesign) OpenDesign.vibrar('toque'); return; }
     var open = e.target.closest('[data-am-resultado], [data-am-confirmar]');
     if (open) { var scr = open.closest('[data-am-tela]'), pop = scr && $('[data-am-popup]', scr); if (pop) { pop.hidden = false; icons(pop); } }
@@ -482,6 +500,7 @@
   /* ---------- Montagem ---------- */
   function refresh() {
     renderColors(); renderSurfaces(); renderPalettes(); renderType(); renderGeometry(); markControls();
+    renderCharts(); $$('.am-snack').forEach(function (t) { t.remove(); });
   }
   function init() {
     if (state.toque) root.setAttribute('data-od-toque', 'afunda');

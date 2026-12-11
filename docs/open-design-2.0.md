@@ -1,9 +1,9 @@
 # Open Design 2.0
 ## Especificação geral do Design System
 
-**Versão:** 2.0, revisão 2.0.3 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
+**Versão:** 2.0, revisão 2.0.4 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
 
-**Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19 e as notas de pesquisa na seção 20.
+**Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19, as notas de pesquisa na seção 20 e as regras de produto e usabilidade na seção 21.
 
 **Objetivo:** Estabelecer uma linguagem visual e funcional compartilhada entre os projetos Web e Android, mantendo consistência, acessibilidade, personalização e flexibilidade para diferentes tipos de aplicação.
 
@@ -1478,6 +1478,7 @@ Situação depois da revisão 2.0.3 (a revisão geral, com o que ainda falta, es
 | Breakpoints e grades | Classes de janela definidas | 9.1 |
 | Light Theme | Fora do escopo ativo | — |
 | OLED | Opção de base preta (2.0.2), confirmada | 3.2 |
+| Regras de produto e usabilidade | Criadas em 2.0.4; conflitos em aberto | 21.9 |
 
 Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
 
@@ -1525,6 +1526,12 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 ---
 
 # 19. Registro de mudanças
+
+## 2.0.4 (dezembro de 2026): princípios de produto e usabilidade
+
+- **Seção 21 nova.** Regras de design de produto: gerais (U1 a U32: estado e controle, layout, interação, acessibilidade além do contraste e padrões enganosos proibidos) e por tipo de produto (jogos, ferramentas, painéis, editorial, dinheiro e dados pessoais, documentação). Cada regra tem o que fazer, o que não fazer, o motivo, a fonte e como verificar.
+- **Conflitos com decisões existentes** listados em 21.9, sem alterar as decisões.
+- **Site de amostra (só na 2.0):** as regras foram aplicadas nos componentes, nos padrões e nos quatro apps simulados, com um selo do código da regra em cada mudança.
 
 ## 2.0.3 (dezembro de 2026)
 
@@ -1632,3 +1639,534 @@ Fontes consultadas:
 - Radix Colors, Understanding the scale (radix-ui.com/colors).
 - Material Design, tone-based surface color (material.io/blog/tone-based-surface-color-m3) e Dark theme (m2.material.io).
 - Sara Soueidan, A guide to designing accessible, WCAG-conformant focus indicators.
+
+---
+
+# 21. Princípios de produto e usabilidade
+
+Incluída na revisão 2.0.4. As seções 1 a 13 dizem como o sistema **parece**. Esta diz como um app ou site feito com ele deve **funcionar** para ser fácil e agradável de usar. As regras vêm de pesquisa e de guias consolidados (fontes em 21.11), adaptadas aos produtos do Open Design.
+
+## 21.1 Como usar estas regras
+
+- Cada regra tem um código: **U** para as gerais, que valem para tudo, e uma letra por tipo de produto: **J** (jogos), **F** (ferramentas), **P** (painéis), **E** (editorial), **D** (dinheiro e dados pessoais) e **T** (documentação técnica).
+- Cada regra traz o que fazer, o que não fazer, o motivo, a fonte e **como verificar**. A verificação é um teste que dá para fazer olhando a tela ou o código, sem opinião.
+- Um produto segue as regras gerais mais as do seu tipo. Um app pode ter mais de um tipo; por exemplo, o Minijogos é jogo, mas a tela de configurações segue as regras gerais.
+- Quando uma regra contradiz uma decisão já tomada, a decisão vale até ser revista. Os conflitos conhecidos estão em 21.9.
+- Os números (100 ms, 48 dp, 3 a 5 destinos…) vêm das fontes ou são valores do Open Design; quando são nossos, a regra diz.
+
+## 21.2 Base: heurísticas, leis e Gestalt
+
+As regras gerais de 21.3 a 21.6 aplicam estas ideias. O resumo serve para justificar decisões novas que as regras não cobrem.
+
+| Princípio | Ideia | Onde aparece |
+|---|---|---|
+| 10 heurísticas de Nielsen | Estado visível, linguagem do usuário, controle e liberdade, consistência, prevenção de erros, reconhecer em vez de lembrar, eficiência, minimalismo, recuperação de erros, ajuda | U1 a U11 |
+| Lei de Fitts | Quanto maior e mais perto o alvo, mais rápido e certeiro o toque | U15, U18 |
+| Lei de Hick | Mais opções, decisão mais lenta | U2, U9, U17 |
+| Lei de Jakob | As pessoas esperam que o seu app funcione como os outros que já usam | U5, U24 |
+| Lei de Miller | A memória de curto prazo é limitada; agrupe em blocos. Não é regra de "no máximo 7 itens" | U13, U23 |
+| Lei de Tesler | Toda tarefa tem uma complexidade que não some; o produto deve absorvê-la, não o usuário | U6, U7 |
+| Limiar de Doherty | Resposta abaixo de cerca de 400 ms mantém o ritmo de trabalho | U1, U19 |
+| Tempos de resposta (Nielsen) | 0,1 s parece imediato; 1 s mantém o raciocínio; 10 s é o limite da atenção | U1, U20 |
+| Gestalt: proximidade, semelhança, região comum | O que está perto, parece igual ou divide uma moldura é lido como grupo | U13, U14 |
+
+## 21.3 Regras gerais: estado, controle e linguagem
+
+**U1. Mostre o que está acontecendo.**
+- Fazer: toda ação muda algo na tela em até 100 ms (estado pressionado, valor novo, item movido). Se o resultado demora mais de 1 s, mostre um indicador; acima de 10 s, mostre o progresso e uma forma de cancelar (U20).
+- Não fazer: ação sem resposta visível; botão que só muda depois que o servidor responde.
+- Por quê: abaixo de 0,1 s a pessoa sente que causou o efeito; acima de 1 s ela começa a esperar e a duvidar se tocou.
+- Fonte: heurística 1 de Nielsen; tempos de resposta (NN/g); limiar de Doherty.
+- Verificar: tocar em cada controle e conferir que algo muda no mesmo quadro; simular rede lenta e conferir o indicador.
+
+**U2. Uma ação principal por tela ou por área.**
+- Fazer: no máximo um botão primário (preenchido) visível por tela, ou por painel independente. As outras ações usam secundário, terciário ou menu.
+- Não fazer: dois ou mais botões preenchidos competindo; destacar uma ação que não é a mais provável.
+- Por quê: o destaque diz "comece aqui". Com dois destaques, a pessoa precisa decidir antes de agir (lei de Hick).
+- Fonte: hierarquia de botões do Material e do Carbon; lei de Hick.
+- Verificar: contar botões primários visíveis em cada tela. Mais de um precisa de justificativa escrita.
+
+**U3. Fale a língua de quem usa.**
+- Fazer: rótulos com verbo e objeto ("Excluir transação", "Salvar conta"); botões de diálogo dizem o resultado ("Apagar progresso", não "Sim"); termos do dia a dia.
+- Não fazer: "OK", "Sim/Não", "Enviar" genérico; jargão técnico em produto que não é técnico; mensagens com códigos.
+- Por quê: o rótulo específico permite decidir sem ler o resto do diálogo.
+- Fonte: heurística 2 de Nielsen; NN/g, Confirmation dialogs.
+- Verificar: nenhum botão de ação com "OK", "Sim", "Não" ou "Clique aqui".
+
+**U4. Prefira desfazer a confirmar.**
+- Fazer:
+  - Ação reversível (excluir item que pode voltar, arquivar, recomeçar partida que pode ser retomada): executa na hora e mostra snackbar com **Desfazer**.
+  - Ação irreversível ou cara (apagar todo o progresso, excluir conta, pagar): diálogo de confirmação com a consequência concreta ("Partidas e recordes deste aparelho serão apagados") e o botão com o verbo.
+  - Voltar e Escape sempre funcionam; sair de uma edição não perde o que foi digitado (rascunho) ou pergunta antes.
+- Não fazer: confirmar tudo (a pessoa passa a confirmar sem ler); ação irreversível com um toque; diálogo "Tem certeza?" sem dizer o que se perde.
+- Por quê: confirmações frequentes viram reflexo e deixam de proteger. Desfazer protege sem interromper.
+- Fonte: heurística 3 de Nielsen; NN/g, Confirmation dialogs.
+- Verificar: para cada ação destrutiva, anotar se é reversível. Reversível precisa de Desfazer; irreversível, de diálogo com consequência. Nenhuma pode ter as duas faltando.
+
+**U5. Siga as convenções.**
+- Fazer:
+  - Voltar no canto superior esquerdo.
+  - Lupa para busca, engrenagem para configurações, sino para notificações.
+  - Barra inferior com 3 a 5 destinos e rótulo em todos.
+  - Gestos do sistema (voltar do Android) sempre funcionando.
+  - Um mesmo componente se comporta igual em todas as telas.
+- Não fazer: ícone conhecido com outro significado; gesto próprio que briga com o do sistema; reinventar um controle que já existe.
+- Por quê: a pessoa passa a maior parte do tempo em outros apps e traz de lá o que espera (lei de Jakob).
+- Fonte: heurística 4 de Nielsen; lei de Jakob; Material, navegação e predictive back.
+- Verificar: os ícones da tela estão na tabela de ícones do projeto com um só significado; o voltar do sistema faz o mesmo que a seta da barra.
+
+**U6. Evite o erro antes de ter de explicá-lo.**
+- Fazer:
+  - Use o controle que impede valor inválido: lista em vez de texto livre, data com seletor ou máscara, teclado certo (`inputmode`), mínimo e máximo no campo.
+  - Comece com valores padrão sensatos.
+  - Separe ações perigosas das frequentes (U15).
+- Não fazer: deixar digitar e reclamar depois; padrão vazio quando há uma escolha óbvia.
+- Por quê: erro evitado não custa nada; erro explicado custa leitura, correção e confiança.
+- Fonte: heurística 5 de Nielsen; lei de Tesler.
+- Verificar: cada campo de texto livre tem motivo para não ser outro controle; campos de número, data, e-mail e telefone abrem o teclado certo.
+
+**U7. Mostre em vez de pedir para lembrar.**
+- Fazer: rótulos sempre visíveis (acima do campo); valor atual na linha de configuração ("Escuro, Laranja, Padrão"); itens recentes e favoritos no início; opções visíveis em vez de comandos decorados.
+- Não fazer: placeholder como único rótulo; informação necessária num passo anterior que some; ícone sem texto quando a função não é universal.
+- Por quê: reconhecer é muito mais fácil que lembrar.
+- Fonte: heurística 6 de Nielsen; Baymard, rótulos de formulário.
+- Verificar: nenhuma informação de uma tela é exigida na seguinte sem estar visível nela.
+
+**U8. Atalhos para quem já sabe, sem atrapalhar quem está começando.**
+- Fazer: atalhos de teclado nas ferramentas de desktop (mostrados no menu e na dica), "Continuar" e "Recentes", toque longo para ações secundárias, lembrar a última escolha.
+- Não fazer: função disponível só por atalho ou gesto escondido.
+- Fonte: heurística 7 de Nielsen.
+- Verificar: todo atalho tem caminho visível equivalente.
+
+**U9. Só o que importa agora; o resto, um passo adiante.**
+- Fazer: a tela mostra o que a maioria usa; opções avançadas ficam em "Mais opções", numa seção recolhida ou numa tela seguinte (revelação progressiva).
+- Não fazer: todas as opções de uma vez; esconder o que a maioria precisa.
+- Por quê: o que aparece primeiro é lido como o mais importante, e menos opções aceleram a decisão.
+- Fonte: heurística 8 de Nielsen; NN/g, Progressive disclosure; lei de Hick.
+- Verificar: cada elemento da primeira tela responde a "a maioria usa isto aqui?".
+
+**U10. Erro diz o que houve e como resolver.**
+- Fazer: mensagem junto do campo ou do lugar do problema, em linguagem simples, com a saída ("Falta o domínio depois do @ (ex.: nome@exemplo.com)"); manter o que foi digitado; erro de carregamento com "Tentar de novo".
+- Não fazer: "Erro", "Dados inválidos", códigos; culpar a pessoa; apagar o formulário.
+- Fonte: heurística 9 de Nielsen; Baymard, inline validation; GOV.UK, error message.
+- Verificar: toda mensagem de erro tem causa e ação; nenhuma apaga entrada.
+
+**U11. Ajuda no lugar em que se precisa dela.**
+- Fazer: "Como jogar" na tela do jogo; texto de apoio sob o campo que costuma gerar dúvida; dica no botão de ícone com mouse.
+- Não fazer: manual separado como única ajuda; tutorial obrigatório antes de usar.
+- Fonte: heurística 10 de Nielsen.
+- Verificar: as telas com mais erros ou abandono (no uso real) têm ajuda contextual.
+
+## 21.4 Regras gerais: layout e disposição
+
+**U12. Hierarquia que se lê de relance.**
+- Fazer: título da tela, depois o conteúdo principal, depois as ações secundárias. Títulos e intertítulos informativos, com a palavra-chave no começo.
+- Não fazer: blocos de texto sem títulos; tudo no mesmo peso; títulos genéricos ("Informações").
+- Por quê: as pessoas leem a tela em saltos, de título em título (padrão em camadas), ou em F quando não há títulos, e aí pulam o resto.
+- Fonte: NN/g, padrões de leitura (F e "layer cake").
+- Verificar: lendo só os títulos e os números em destaque, dá para entender a tela.
+
+**U13. Agrupe pelo espaço.**
+- Fazer: espaço dentro de um grupo menor que o espaço entre grupos. Na escala 4.4: 4 a 8 px entre itens do mesmo grupo, 16 a 24 px entre grupos, 24 a 32 px entre seções. Grupo com título curto quando houver mais de um.
+- Não fazer: espaçamento igual entre tudo; divisor como único separador quando o espaço resolve.
+- Por quê: o que está perto é lido como relacionado (Gestalt). Doze campos em três blocos de quatro parecem menos trabalho que doze soltos.
+- Fonte: NN/g, Gestalt proximity; lei de Miller.
+- Verificar: medir os espaços; o de dentro do grupo é menor que o de fora em todo grupo.
+
+**U14. Alinhe a uma borda e não corte texto.**
+- Fazer:
+  - Conteúdo alinhado à esquerda numa margem comum; números alinhados à direita em colunas.
+  - Centralizar só telas de foco único (jogo, resultado, estado vazio).
+  - Rótulos e nomes inteiros: até 2 linhas com quebra de palavra; se ainda assim não couber, reticências e o texto completo na dica e no nome acessível.
+- Não fazer: listas ou formulários centralizados; nome cortado no meio sem reticências; diminuir a fonte para caber.
+- Fonte: Gestalt (continuidade); seção 9.2; WCAG 1.4.10 (reflow sem perda de conteúdo).
+- Verificar: nenhum texto termina cortado sem "…"; testar com a fonte do sistema em 130%.
+
+**U15. A ação principal ao alcance do polegar; a perigosa, longe dela.**
+- Fazer:
+  - No celular, a ação principal da tela fica na metade de baixo: rodapé fixo, FAB ou botão largo no fim da tela.
+  - Conteúdo importante e alvos frequentes no meio da tela.
+  - Ações destrutivas e raras longe das frequentes: no fim da lista, num menu ou no topo, nunca vizinhas da ação principal.
+- Não fazer: ação principal só no canto superior; "Excluir" ao lado de "Salvar"; alvos pequenos nas bordas e cantos.
+- Por quê: Hoober observou mais de 1.300 pessoas usando o celular: a pegada muda o tempo todo, o centro da tela é o mais preciso e os cantos os menos. A distância e o tamanho do alvo decidem o tempo e o erro do toque (Fitts).
+- Fonte: Steven Hoober, How do users really hold mobile devices?; lei de Fitts.
+- Verificar: em cada tela de celular, a ação principal está abaixo da metade; nenhuma ação destrutiva está a menos de 8 px de uma ação frequente.
+
+**U16. Ordem das ações em diálogos e rodapés.**
+- Fazer:
+  - Diálogos: ação que confirma à direita, a que cancela à esquerda, alinhadas à direita.
+  - No celular, rodapé com o botão principal largo; o secundário ao lado ou acima.
+  - Em diálogo destrutivo, o foco inicial vai para o botão seguro (Cancelar), e Enter não executa a destruição.
+- Não fazer: inverter a ordem entre telas; botão destrutivo como padrão do teclado.
+- Fonte: Material, Dialogs; lei de Jakob.
+- Verificar: todos os diálogos com a mesma ordem; abrir um diálogo destrutivo e apertar Enter não destrói nada.
+
+**U17. Densidade conforme o uso.**
+- Fazer:
+  - Celular: uma coluna, um assunto por tela.
+  - Ferramentas de desktop e painéis: densidade compacta permitida (com mouse, 4.5).
+  - Telas de foco (jogo, leitura, medição): poucos elementos, grandes.
+- Não fazer: painel de desktop espremido no celular; tela de celular com várias tarefas.
+- Fonte: lei de Hick; GOV.UK, "one thing per page"; seção 4.5.
+- Verificar: cada tela de celular tem uma tarefa principal que cabe numa frase.
+
+**U18. Alvos fáceis de acertar.**
+- Fazer: área de toque mínima de 48 dp no Android e 44 px na Web com toque (24 px é só o mínimo AA); 8 px entre alvos vizinhos; a área clicável cobre a linha ou o cartão inteiro.
+- Não fazer: só o texto ou o ícone clicável dentro de uma linha; alvos colados.
+- Fonte: lei de Fitts; WCAG 2.5.8; seção 4.5.
+- Verificar: inspecionar a área clicável de cada controle.
+
+## 21.5 Regras gerais: interação e comportamento
+
+**U19. Resposta proporcional ao que aconteceu.**
+- Fazer: estado pressionado em todo toque; mudança pequena para ação pequena (alternar); mensagem curta para conclusão ("Alterações salvas"); destaque maior só para conquista (resultado de partida).
+- Não fazer: comemorar ação rotineira; sucesso silencioso em ação importante; resposta só por animação, sem texto.
+- Fonte: heurística 1 de Nielsen; limiar de Doherty.
+- Verificar: toda ação que conclui algo tem retorno visível; nenhuma rotina tem animação de comemoração.
+
+**U20. Espera do tamanho certo.**
+- Fazer:
+  - Menos de 1 s: não mostre indicador; troque o conteúdo direto.
+  - 1 a 10 s: esqueleto quando o formato do conteúdo é conhecido, roda quando é uma ação (salvar, enviar); o botão mantém a largura e não aceita toque repetido.
+  - Mais de 10 s: progresso com porcentagem ou etapas, e Cancelar.
+  - Ao atualizar, mantenha o conteúdo antigo visível.
+- Não fazer: roda girando por 30 s sem informação; tela em branco enquanto carrega; indicador que pisca em operação instantânea.
+- Fonte: NN/g, Progress indicators e Skeleton screens; tempos de resposta.
+- Verificar: simular atraso de 0,5, 3 e 15 s e conferir os três comportamentos.
+
+**U21. Estado vazio que ensina e leva adiante.**
+- Fazer: diga o que vai aparecer ali e ofereça a ação que começa ("Nenhuma transação ainda. Adicione a primeira para ver o saldo do mês." + botão). Separe os casos:
+  - Primeiro uso: ensinar e convidar.
+  - Busca ou filtro sem resultado: mostrar o termo e oferecer "Limpar filtros".
+  - Erro: dizer a causa e oferecer "Tentar de novo".
+- Não fazer: tela vazia; "Nenhum dado"; a mesma mensagem para vazio, sem resultado e erro.
+- Fonte: NN/g, Empty states; Material, Empty states; Carbon, Empty states.
+- Verificar: cada lista e busca do produto tem os três estados desenhados.
+
+**U22. Primeiro uso sem barreira.**
+- Fazer: abrir direto na função principal; ensinar no contexto, na primeira vez que a função aparece; pedir permissão (câmera, localização, notificações) só quando a pessoa usa a função, dizendo para quê; tudo opcional pode ser feito depois.
+- Não fazer: carrossel de boas-vindas obrigatório; pedir todas as permissões ao abrir; cadastro antes de mostrar valor.
+- Fonte: Material, Onboarding (início direto no app); Android, pedir permissões em contexto.
+- Verificar: do ícone à primeira ação útil, no máximo uma tela intermediária; nenhuma permissão pedida ao abrir.
+
+**U23. Formulários curtos e claros.**
+- Fazer:
+  - Rótulo acima do campo, sempre visível.
+  - Uma coluna no celular; campos do tamanho da resposta esperada.
+  - Marcar os opcionais com "(opcional)", não os obrigatórios.
+  - Validar ao sair do campo, nunca enquanto a pessoa ainda digita; tirar o erro assim que for corrigido.
+  - Em formulário longo, resumo dos erros no topo com links para cada campo, e foco no primeiro erro.
+  - Formulário longo no celular dividido em passos curtos.
+- Não fazer: placeholder no lugar do rótulo; erro antes de terminar de digitar; pedir o que dá para deduzir (cidade pelo CEP).
+- Fonte: Baymard, posição do rótulo, rótulos internos e validação em linha; GOV.UK, question pages e error summary.
+- Verificar: nenhum campo sem rótulo visível; digitar devagar não mostra erro; enviar com erro leva o foco ao primeiro.
+
+**U24. Navegação previsível.**
+- Fazer:
+  - Barra inferior com 3 a 5 destinos de primeiro nível, sempre com ícone e rótulo, destino atual marcado.
+  - Voltar (seta e gesto do sistema) volta um passo e restaura posição de rolagem, filtros e abas.
+  - Telas de foco (partida, detalhe, edição) sem barra inferior e com voltar.
+- Não fazer: mais de 5 destinos na barra; destino que muda de lugar; voltar que sai do app de dentro de uma tela interna.
+- Fonte: Material, Navigation bar; Android, predictive back; lei de Jakob.
+- Verificar: navegar três níveis e voltar; a tela inicial aparece como foi deixada.
+
+**U25. Busca visível e tolerante.**
+- Fazer: quando a busca é uma tarefa central, campo aberto visível (não só a lupa), largo o bastante para a consulta típica; resultados enquanto digita; tolerância a acento e a erro de digitação; mostrar o termo e o número de resultados; sem resultado, sugerir alternativas.
+- Não fazer: busca escondida atrás de um ícone num produto em que se busca muito; exigir grafia exata.
+- Fonte: NN/g, Search: visible and simple; NN/g, Magnifying-glass icon.
+- Verificar: buscar sem acento e com uma letra trocada encontra o item.
+
+**U26. Configurações que quase ninguém precisa mexer.**
+- Fazer: padrões bons; valor atual escrito na linha; efeito imediato (interruptor) sem botão Salvar; grupos por assunto; Aparência sempre primeiro (decisão da 1.3) e ações perigosas no fim, separadas.
+- Não fazer: tela de configurações como depósito de decisões não tomadas; Salvar obrigatório para trocar um interruptor.
+- Fonte: heurísticas 6 e 8 de Nielsen; decisão de configurações da 1.3.
+- Verificar: cada opção tem um padrão que serve à maioria; nenhuma linha sem valor atual visível.
+
+**U27. Não interrompa sem motivo.**
+- Fazer: diálogo só para decisão que bloqueia; o resto em snackbar, aviso na página ou indicador. Snackbar (valor do Open Design): pelo menos 5 s; com ação (Desfazer), pelo menos 10 s, pausando enquanto tem foco ou o mouse em cima.
+- Não fazer: pop-up ao abrir; pedido de avaliação no meio de uma tarefa; snackbar com ação que some antes de dar tempo.
+- Fonte: heurística 8 de Nielsen; WCAG 2.2.1 (tempo ajustável).
+- Verificar: nenhum diálogo abre sem ação da pessoa, exceto erro que bloqueia.
+
+## 21.6 Regras gerais: acessibilidade além do contraste
+
+**U28. Todo gesto tem alternativa simples.**
+- Fazer: arrastar, deslizar e pinçar sempre com alternativa de toque simples (botões de mais e menos, tocar para escolher e tocar para soltar, menu).
+- Não fazer: reordenar só arrastando; fechar folha só deslizando.
+- Fonte: WCAG 2.5.1 e 2.5.7.
+- Verificar: completar cada tarefa sem nenhum gesto além do toque simples.
+
+**U29. Estrutura que o leitor de tela entende.**
+- Fazer: títulos de verdade (h1, h2) na ordem; ordem de foco igual à ordem visual; nome acessível em todo controle; estado anunciado (selecionado, expandido, desabilitado); mensagens de status em região viva (snackbar, "salvo", contagem de resultados).
+- Não fazer: div clicável sem papel; foco perdido ao fechar diálogo (deve voltar ao acionador).
+- Fonte: WCAG 1.3.1, 2.4.3, 4.1.2 e 4.1.3.
+- Verificar: navegar a tela só com teclado e com TalkBack.
+
+**U30. Tempo e movimento sob controle.**
+- Fazer: nada essencial some sozinho antes do tempo de ler; animação que dura mais de 5 s pode ser pausada; com movimento reduzido, só esmaecer (6.2).
+- Não fazer: carrossel que gira sozinho sem pausa; animação em loop no fundo.
+- Fonte: WCAG 2.2.1, 2.2.2 e 2.3.3.
+- Verificar: ativar movimento reduzido e percorrer o produto.
+
+**U31. Funciona com texto maior e em tela estreita.**
+- Fazer: layouts que crescem com a fonte do sistema até 200%; nada cortado em 320 px de largura.
+- Não fazer: altura fixa em contêiner de texto; texto em imagem.
+- Fonte: WCAG 1.4.4 e 1.4.10.
+- Verificar: fonte do Android em 200% e janela de 320 px.
+
+## 21.7 Padrões enganosos (dark patterns): proibidos
+
+**U32. Nenhum padrão enganoso.** Um padrão enganoso faz a pessoa agir contra o próprio interesse. Além de antiético, alguns são ilegais: a LGPD exige consentimento "livre, informado e inequívoco" (art. 5º, XII). O Open Design não admite nenhum deles, mesmo como teste.
+
+| Padrão | Exemplo | O que fazer no lugar |
+|---|---|---|
+| Constrangimento (confirmshaming) | "Não, prefiro continuar perdendo" | Recusa neutra: "Agora não" |
+| Saída difícil (roach motel) | Criar conta em 1 tela, excluir só por e-mail | Sair, cancelar e excluir tão fácil quanto entrar |
+| Opção pré-marcada | Caixa de "receber ofertas" já marcada | Tudo que não é essencial começa desmarcado |
+| Escolha visual enviesada | "Aceitar" preenchido e "Recusar" quase invisível | As duas opções de uma escolha com o mesmo peso visual |
+| Urgência ou escassez falsa | Cronômetro que reinicia, "só restam 2" inventado | Só prazos e quantidades reais |
+| Anúncio disfarçado | Anúncio com cara de conteúdo ou de botão | Publicidade identificada ("Publicidade") e separada |
+| Insistência (nagging) | Pedir a mesma coisa toda vez que abre | Perguntar uma vez e respeitar a resposta |
+| Pergunta capciosa | Dupla negação no consentimento | Uma pergunta, em afirmação, com "Sim/Não" claros |
+| Ação forçada | Exigir cadastro ou compartilhamento para usar o básico | Pedir só o necessário para a função usada |
+| Custo escondido | Preço que aumenta no último passo | Custo total desde o início |
+| Jogos: espera ou compra para jogar | Vidas que acabam e voltam com o tempo ou com pagamento; recompensa diária que pune quem falta | Jogar quando quiser, quanto quiser |
+
+- Fonte: catálogo deceptive.design (Harry Brignull); Mozilla, Deceptive design patterns; Zagal, Björk e Lewis, Dark patterns in the design of games (2013); LGPD.
+- Verificar: revisar cada pedido de consentimento, oferta, cancelamento e anúncio contra a tabela.
+
+## 21.8 Regras por tipo de produto
+
+### Jogos e entretenimento (J)
+
+O objetivo é que o jogo pareça vivo e responda a tudo, sem cansar e sem enganar. A resposta extra a cada ação ("juice", na expressão de Jonasson e Purho) torna as ações satisfatórias, mas em excesso atrapalha entender o que importa no jogo.
+
+**J1. Cada toque tem resposta.**
+- Fazer: toda jogada responde em até 100 ms com mudança visual e, se ativados, som curto e vibração; jogada certa e errada têm respostas diferentes (cor, ícone, som, tremor curto).
+- Não fazer: toque sem resposta; a mesma resposta para acerto e erro; efeito tão forte que esconde o estado do jogo.
+- Fonte: game feel e "Juice it or lose it" (Jonasson e Purho); U1.
+- Verificar: tocar em cada elemento jogável e conferir a resposta; desligar som e vibração e conferir que o visual sozinho distingue acerto de erro.
+
+**J2. Nada parado.**
+- Fazer: a tela inicial mostra sinais de vida: partida em andamento para continuar, recorde, progresso, os jogados por último; entrada curta dos elementos ao abrir uma tela (até `motion.slow`); ilustrações ou ícones de jogo com cor.
+- Não fazer: tela inicial igual a uma lista de configurações; animação em loop infinito no fundo; movimento que ignora "reduzir animações".
+- Fonte: game feel; Celia Hodent, emoção no design de jogos; U30.
+- Verificar: a tela inicial tem pelo menos um elemento que muda com o uso (continuar, recorde, recentes).
+
+**J3. Comemore na medida, sem punir a derrota.**
+- Fazer: vitória e recorde com destaque curto (até 1,5 s) e o número que importa; derrota neutra, com "Tentar de novo" em um toque e algo aprendido (tempo, erros).
+- Não fazer: comemoração que bloqueia o próximo passo; derrota com mensagem humilhante; comemorar o rotineiro.
+- Fonte: U19; Game Accessibility Guidelines (dificuldade e repetição).
+- Verificar: da tela de resultado, uma nova partida sai em um toque.
+
+**J4. Do ícone à partida em dois toques.**
+- Fazer: "Continuar" no topo da tela inicial quando houver partida em andamento; jogados por último; tela antes do jogo com as últimas opções já escolhidas.
+- Não fazer: obrigar a passar por categoria, opções e confirmação a cada partida.
+- Fonte: U7 e U8 (reconhecer, atalhos).
+- Verificar: contar toques do abrir o app até jogar o último jogo: no máximo 2.
+
+**J5. Aprender jogando.**
+- Fazer: regras em uma tela curta, abertas por "Como jogar" na tela antes do jogo e na partida; primeira partida pode ter dicas no contexto.
+- Não fazer: tutorial longo obrigatório; regras só fora do app.
+- Fonte: U11, U22.
+- Verificar: "Como jogar" alcançável em um toque da partida.
+
+**J6. Sair e voltar sem perder.**
+- Fazer: estado salvo sozinho a cada jogada; voltar do sistema na partida volta à tela anterior com a partida guardada para continuar; recomeçar é reversível (Desfazer) ou pede confirmação.
+- Não fazer: perder a partida ao trocar de app ou ao receber uma ligação.
+- Fonte: U4, U24.
+- Verificar: sair no meio da partida, fechar o app e reabrir: "Continuar" retoma.
+
+**J7. Cada um joga do seu jeito.**
+- Fazer: níveis de dificuldade, trocáveis entre partidas; desfazer e dicas nos quebra-cabeças; som, música e vibração em controles separados; erro mostrado também por forma ou ícone, não só por cor.
+- Não fazer: dificuldade única; erro só em vermelho.
+- Fonte: Game Accessibility Guidelines (nível básico: escolha de dificuldade, salvar configurações, não depender só de cor).
+- Verificar: jogar com simulação de daltonismo e com som desligado.
+
+### Ferramentas e utilitários (F)
+
+O objetivo é parecer um instrumento: sóbrio, rápido e confiável.
+
+**F1. A função na primeira tela.**
+- Fazer: abrir nas ferramentas recentes ou direto na última usada; leitura ao vivo assim que a ferramenta abre, quando não há custo (bateria, permissão).
+- Não fazer: tela de boas-vindas; botão "Iniciar" para algo que poderia já estar medindo.
+- Fonte: U22; U7.
+- Verificar: abrir o app e chegar a uma leitura em no máximo 2 toques.
+
+**F2. Sóbrio.**
+- Fazer: a cor da família só na ação principal, no selecionado e no estado; ícones de traço; movimento só funcional (`motion.fast` e `motion.normal`).
+- Não fazer: comemorações, confete, sons decorativos; muitas cores de destaque na mesma tela.
+- Fonte: heurística 8 de Nielsen; seção 6.1.
+- Verificar: nenhuma animação além de transições de estado.
+
+**F3. Números que se leem de longe.**
+- Fazer: valor em destaque com numerais tabulares, unidade e casas decimais fixas; estado em palavra e ícone ("Nivelado") além do número.
+- Não fazer: número que pula de largura a cada atualização; precisão maior que a do sensor.
+- Fonte: seção 5.1 (numerais tabulares); Few (precisão adequada).
+- Verificar: o valor muda e nada ao redor se mexe.
+
+**F4. Ações de um toque, reversíveis.**
+- Fazer: zerar, travar, copiar valor com um toque e Desfazer quando apagar algo.
+- Fonte: U4, U8.
+- Verificar: cada ação que altera a medição tem Desfazer.
+
+**F5. Explique o que não funciona.**
+- Fazer: ferramenta indisponível diz o motivo ("Este aparelho não tem NFC") e o que fazer, se houver; as que nunca vão funcionar ficam ocultas por padrão, com opção de mostrar.
+- Não fazer: item apagado sem motivo; ferramenta que abre e não faz nada.
+- Fonte: seção 3.4 (desabilitado); heurística 9 de Nielsen.
+- Verificar: todo item indisponível tem o motivo escrito.
+
+### Painéis e gerenciamento (P)
+
+O objetivo é responder "está tudo bem?" em poucos segundos e levar ao detalhe.
+
+**P1. O que exige atenção vem primeiro.**
+- Fazer: alertas e exceções no topo; depois os indicadores; depois tendências e detalhes. Tudo o essencial numa tela, sem rolar.
+- Não fazer: o alerta abaixo de gráficos; painel que precisa rolar para saber se há problema.
+- Fonte: Stephen Few, Information Dashboard Design e Why most dashboards fail.
+- Verificar: com a tela aberta por 5 s, dá para dizer se há problema e onde.
+
+**P2. Número sempre com contexto.**
+- Fazer: cada indicador com comparação, tendência ou meta ("99,2%, +0,3 p.p."); período e hora da última atualização visíveis ("Atualizado às 14:05").
+- Não fazer: número solto; dado sem saber de quando é.
+- Fonte: Few (contexto inadequado é um dos 13 erros).
+- Verificar: todo número grande tem uma segunda linha de contexto; a tela diz quando os dados foram atualizados.
+
+**P3. Pouca tinta, cor com significado.**
+- Fazer: grade, bordas e fundos discretos; cor semântica só para estado; paleta categórica só para séries; legenda ou rótulo direto em todo gráfico.
+- Não fazer: 3D, sombras e gradientes em gráficos; cor decorativa; série sem legenda.
+- Fonte: Few (razão entre tinta de dado e tinta total); seção 10.6.
+- Verificar: tirar cada elemento não-dado do gráfico; se nada se perde, ele sai.
+
+**P4. Precisão adequada.**
+- Fazer: arredondar para o que muda decisões (99,2%, não 99,2134%); unidades e formatos brasileiros.
+- Fonte: Few (detalhe ou precisão excessiva).
+- Verificar: nenhum número com mais casas do que a decisão exige.
+
+**P5. Do resumo ao detalhe em um clique.**
+- Fazer: cada alerta e indicador leva ao detalhe ("Ver métricas"); filtros na lateral com o estado atual visível (9.1); tabelas com ordenação e seleção para ação em lote.
+- Não fazer: número que não leva a lugar nenhum; filtro aplicado sem indicação.
+- Fonte: U7; Carbon e Atlassian (padrões de tabela de dados).
+- Verificar: clicar em cada número e alerta.
+
+### Conteúdo e editorial (E)
+
+O objetivo é ler com conforto e encontrar rápido.
+
+**E1. Texto confortável.**
+- Fazer: 45 a 90 caracteres por linha (cerca de 66); corpo de 16 px ou mais (18 px em leitura longa); serifa opcional (5.1); tamanho do texto ajustável no app.
+- Não fazer: linha de borda a borda no desktop; texto cinza-claro sobre fundo cinza.
+- Fonte: seção 5.4; WCAG 1.4.12.
+- Verificar: medir caracteres por linha no desktop e no celular.
+
+**E2. Escaneável.**
+- Fazer: título informativo, linha fina ou resumo, intertítulos a cada poucos parágrafos, listas para sequências.
+- Fonte: NN/g, padrões de leitura ("layer cake").
+- Verificar: ler só os intertítulos dá o resumo do texto.
+
+**E3. Metadados que ajudam a decidir.**
+- Fazer: data e hora, tempo de leitura, autor ou fonte e "Atualizado" quando houver correção.
+- Verificar: todo cartão de conteúdo tem data.
+
+**E4. Leitura sem interrupção.**
+- Fazer: salvar para ler depois, inclusive sem internet; conteúdo carregado não muda de lugar.
+- Não fazer: pop-up no meio do texto; vídeo com som automático; anúncio que empurra o texto.
+- Fonte: U27, U30; tabela de padrões enganosos (anúncio disfarçado).
+- Verificar: rolar o artigo do início ao fim sem nenhuma interrupção.
+
+**E5. Abas e listas que mostram que há mais.**
+- Fazer: abas roláveis com esmaecimento na borda quando há mais; a aba atual visível ao abrir.
+- Não fazer: aba cortada no meio da palavra sem indicação.
+- Fonte: U14; heurística 1 de Nielsen.
+- Verificar: abas mais largas que a tela têm sinal de continuação.
+
+### Dinheiro e dados pessoais (D)
+
+Para apps de finanças, saúde, documentos: confiança acima de tudo.
+
+**D1. Valores sem ambiguidade.**
+- Fazer: sinal explícito (−R$ 312,45, +R$ 6.500,00) além da cor; formato brasileiro; opção de esconder valores em público.
+- Não fazer: entrada e saída diferenciadas só por cor.
+- Fonte: WCAG 1.4.1; seção 12.2.
+- Verificar: tela em tons de cinza ainda distingue entradas de saídas.
+
+**D2. Errar não custa caro.**
+- Fazer: excluir lançamento com Desfazer; confirmação com resumo só no que não volta (pagamento, transferência, excluir conta).
+- Fonte: U4.
+- Verificar: nenhum dado financeiro some sem Desfazer ou confirmação.
+
+**D3. Lançar é rápido.**
+- Fazer: botão de novo lançamento sempre ao alcance (FAB ou rodapé), teclado numérico, últimas categorias sugeridas; o botão não cobre o fim da lista (espaço livre no fim da rolagem).
+- Fonte: U15, U6.
+- Verificar: rolar até o fim de cada lista; o último item fica totalmente visível acima do FAB.
+
+### Documentação e sites técnicos (T)
+
+**T1.** Busca visível no topo; sumário lateral no desktop; título e âncora em cada seção (U25, U12).
+
+**T2.** Código copiável com um botão e o resultado esperado; comandos de terminal sem o "$" na cópia.
+
+**T3.** Data da última atualização e versão a que o texto se refere.
+
+## 21.9 Conflitos com decisões já tomadas
+
+Estas regras não foram aplicadas onde contradizem uma decisão. Cada conflito precisa de uma decisão do responsável.
+
+| # | Regra | Decisão existente | Conflito |
+|---|---|---|---|
+| 1 | J2, J3 (jogos vivos, comemoração curta) | 6.1: "Sucesso e erro: mudanças visuais claras, sem confetes ou explosões"; evitar mola e quique | O Minijogos já usa confete na vitória. Jogos pedem mais vida que o 6.1 permite. Proposta: exceção para jogos, só na tela de resultado e respeitando "reduzir animações" |
+| 2 | J1 (cada toque tem resposta) | "Toque que afunda" está pendente; no padrão nada se move ao pressionar | Em jogos, afundar levemente o elemento tocado é a resposta mais comum |
+| 3 | U27 (tempo do snackbar) | Duração do snackbar está em aberto (revisão, K4) | A regra propõe 5 s e 10 s com ação |
+| 4 | U6, F5 (explicar o indisponível) | Desabilitado sem foco (7.2); a dúvida E1 da revisão está aberta | Explicar o motivo exige que o item possa ser alcançado |
+| 5 | U2 (uma ação principal) | Tela antes do jogo do Minijogos: "Continuar partida" e "Jogar" grandes | Com partida em andamento, qual é a principal? |
+| 6 | P3 (pouca tinta) | A linha cinza do painel fica por enquanto (2.0.3) | Pode ser a grade ou o divisor; não foi mexida |
+| 7 | Contraste de texto | Texto branco sobre Laranja, Verde-petróleo e Dourado aceito | Já decidido; registrado só para constar |
+
+## 21.10 Lista de verificação para projetos novos
+
+Antes de publicar uma versão, conferir:
+
+1. Um botão primário por tela (U2).
+2. Rótulos com verbo e objeto; nenhum "OK" ou "Sim" (U3).
+3. Toda ação destrutiva com Desfazer ou confirmação com consequência (U4).
+4. Voltar do sistema funciona em todas as telas (U5, U24).
+5. Campos com rótulo visível, teclado certo e validação ao sair (U6, U23).
+6. Ação principal na metade de baixo no celular; destrutiva longe dela (U15).
+7. Nenhum texto cortado sem reticências; fonte em 200% sem quebrar (U14, U31).
+8. Área de toque de 48 dp ou 44 px (U18).
+9. Atraso de 3 s mostra indicador; de 15 s, progresso e Cancelar (U20).
+10. Toda lista com estado vazio, sem resultado e erro (U21).
+11. Nenhuma permissão ao abrir (U22).
+12. Nenhum padrão enganoso da tabela 21.7 (U32).
+13. Navegável só por teclado e com TalkBack (U29).
+14. Regras do tipo de produto (21.8) conferidas.
+
+## 21.11 Fontes
+
+- Nielsen, 10 usability heuristics for user interface design: https://www.nngroup.com/articles/ten-usability-heuristics/
+- Nielsen, Response times: the 3 important limits: https://www.nngroup.com/alertbox/response-times.html
+- Laws of UX (Jon Yablonski): https://lawsofux.com/
+- Steven Hoober, How do users really hold mobile devices? (UXmatters, 2013): https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php
+- NN/g, Gestalt proximity: https://www.nngroup.com/articles/gestalt-proximity/
+- NN/g, F-shaped pattern e Text scanning patterns: https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/ e https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/
+- NN/g, Progressive disclosure: https://www.nngroup.com/articles/progressive-disclosure/
+- NN/g, Confirmation dialogs: https://www.nngroup.com/articles/confirmation-dialog/
+- NN/g, Progress indicators e Skeleton screens: https://www.nngroup.com/articles/progress-indicators/ e https://www.nngroup.com/articles/skeleton-screens/
+- NN/g, Empty states: https://www.nngroup.com/articles/empty-state-interface-design/
+- NN/g, Search: visible and simple e Magnifying-glass icon: https://www.nngroup.com/articles/search-visible-and-simple/ e https://www.nngroup.com/articles/magnifying-glass-icon/
+- Baymard, rótulos acima dos campos, rótulos internos e validação em linha: https://baymard.com/blog/mobile-form-usability-label-position, https://baymard.com/blog/mobile-forms-avoid-inline-labels e https://baymard.com/blog/inline-form-validation
+- GOV.UK Design System, Question pages e Error summary: https://design-system.service.gov.uk/patterns/question-pages/ e https://design-system.service.gov.uk/components/error-summary/
+- Material Design, Dialogs, Empty states e Onboarding: https://m2.material.io/components/dialogs, https://m2.material.io/design/communication/empty-states.html e https://m1.material.io/growth-communications/onboarding.html
+- Carbon, Empty states: https://carbondesignsystem.com/patterns/empty-states-pattern/
+- Android, Predictive back: https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back
+- Android, Request runtime permissions: https://developer.android.com/training/permissions/requesting
+- WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- Harry Brignull, deceptive.design: https://www.deceptive.design/
+- Mozilla, Deceptive design patterns: https://blog.mozilla.org/en/internet-culture/mozilla-explains/deceptive-design-patterns/
+- Zagal, Björk e Lewis, Dark patterns in the design of games (Foundations of Digital Games, 2013).
+- Jonasson e Purho, Juice it or lose it (palestra, 2012); Game feel: https://en.wikipedia.org/wiki/Game_feel
+- Game Accessibility Guidelines: https://gameaccessibilityguidelines.com/
+- Stephen Few, Information Dashboard Design e Why most dashboards fail: https://blogs.ischool.berkeley.edu/i247s13/files/2013/02/WhyMostDashboardsFail.pdf
+- LGPD, Lei 13.709/2018, art. 5º, XII.
+
+Ressalva: as buscas confirmaram as ideias centrais de cada fonte, mas nem sempre o texto completo. Os números de Hoober e as faixas de tempo de carregamento por tipo de indicador vêm de resumos secundários e foram usados como referência, não como norma.

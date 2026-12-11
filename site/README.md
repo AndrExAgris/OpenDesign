@@ -31,3 +31,5 @@ Endereço direto: `?versao=2.0&familia=violet&densidade=compacta#botoes`.
 - `icones.js`: os ícones Tabler usados, gerados a partir de `icones/tabler/outline`.
 
 Os estados hover, pressionado e foco das matrizes são simulados com as classes `f-hover`, `f-press` e `f-foco`, para aparecerem parados lado a lado.
+
+Na 2.0, as mudanças feitas por causa das regras de produto e usabilidade (seção 21 da especificação) têm um selo com o código da regra (§ U4, § J2…); passar o mouse mostra a regra. Embaixo de cada celular há a lista do que mudou. Na 1.3 nada disso aparece.
