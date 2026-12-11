@@ -15,4 +15,4 @@ A especificação está em `docs/open-design-2.0.md`. Esta pasta implementa as e
 - `data-familia`: orange, teal, violet, plum, emerald, fern, copper, gold, steel, graphite, wine ou abyssal.
 - `data-categoria`: aceita o id da 2.0 ou o nome da versão atual (roxo → violet), para os cartões de categoria.
 
-As decisões da avaliação e as revisões feitas depois da pesquisa estão nas seções 19 e 20 da especificação. As exceções de contraste (Laranja 3,05, Verde-petróleo 2,23 e Dourado 3,14 com texto branco) foram aceitas e continuam medidas e mostradas no site. A única decisão em aberto é o estilo do selecionado (fundo ou borda).
+As decisões da avaliação e as revisões feitas depois da pesquisa estão nas seções 19 e 20 da especificação.

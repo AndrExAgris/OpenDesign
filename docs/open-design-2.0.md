@@ -1,7 +1,7 @@
 # Open Design 2.0
 ## Especificação geral do Design System
 
-**Versão:** 2.0, revisão 2.0.2 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 2.0" até ser renumerado.
+**Versão:** 2.0, revisão 2.0.3 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
 
 **Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19 e as notas de pesquisa na seção 20.
 
@@ -115,15 +115,6 @@ Valores aprovados para o Dark Theme:
 
 O texto branco é uma decisão visual intencional e deve ser mantido por consistência.
 
-**Exceção de acessibilidade:** Orange, Teal e Gold não atingem o contraste mínimo WCAG AA de 4,5:1 para texto comum com branco. Os valores aproximados são:
-
-- Orange: 3,05:1.
-- Teal: 2,23:1.
-- Gold: 3,14:1.
-
-**Decisão (2.0.1): exceção de contraste aceita.** O texto branco sobre Orange, Teal e Gold fica como está, por decisão de identidade. As combinações continuam sem conformidade AA e não podem ser apresentadas como conformes. Teal fica abaixo até de 3:1, o mínimo para texto grande (24 px, ou 18,66 px em negrito). Em textos pequenos ou informações essenciais, use a alternativa acessível: texto do container sobre o container (botão tonal) ou acento sobre a superfície.
-
-As demais cores de ação apresentam contraste aproximado superior a 4,5:1 com texto branco.
 
 ## 2.4 Cores de texto de acento
 
@@ -150,8 +141,8 @@ Wine e Abyssal receberam acentos próprios para ampliar a utilidade dessas famí
 
 Revisados em 2.0.2. Os containers da 2.0 original eram escuros (L* 14 a 20) e muito saturados (croma de até 62 no Violet), o que deixava as telas pesadas e cansativas. Os novos seguem a lógica dos containers do Material 3 no tema escuro, em que o container fica no tom 30 e o texto do container no tom 90 da mesma paleta (o tom do Material é a luminosidade L*). Ajustes em relação ao Material:
 
-- Tom um pouco mais alto, L* 31 a 37, para ficarem leves sobre `surface.base`. Orange, Teal, Copper, Gold, Wine e Steel ficam em 36 ou 37; os demais em 33 (Graphite em 31).
-- Croma moderado e parecido entre as famílias (20 a 30), para nenhuma gritar mais que as outras. O Material deixa o croma da paleta. As escalas do Radix foram consideradas, mas os passos de fundo delas no escuro (3 a 5) são tão escuros quanto os valores antigos.
+- Tom um pouco mais alto, L* 31 a 37, para ficarem leves sobre `surface.base`. Teal, Copper, Gold, Wine e Steel ficam em 36 ou 37; os demais em 33 (Graphite em 31). Orange usa o container da 1.3 (`#823B15`, L* 34, croma 46): com o croma moderado ele ficava marrom.
+- Croma moderado e parecido entre as famílias (20 a 30, exceto Orange), para nenhuma gritar mais que as outras. O Material deixa o croma da paleta. As escalas do Radix foram consideradas, mas os passos de fundo delas no escuro (3 a 5) são tão escuros quanto os valores antigos.
 - Steel com croma 12, bem mais cinza, para se separar do Abyssal; Graphite com croma 4.
 - Texto do container em L* 91, com o mesmo matiz e croma baixo. O contraste com o container fica entre 5,8:1 e 7,1:1, sempre acima de 4,5:1. O branco sobre qualquer container passa de 7:1.
 - O matiz de cada container é o mesmo da cor de ação da família.
@@ -159,7 +150,7 @@ Revisados em 2.0.2. Os containers da 2.0 original eram escuros (L* 14 a 20) e mu
 
 | Família | Container | Texto do container | L* / croma do container | Contraste |
 |---|---|---|---|---:|
-| Orange | `#7A4830` | `#FEDFD1` | 36 / 30 | 6,0 |
+| Orange | `#823B15` | `#FEDFD1` | 34 / 46 | 6,5 |
 | Teal | `#215E55` | `#BDEFE6` | 36 / 22 | 6,0 |
 | Violet | `#564671` | `#EDE0FF` | 33 / 28 | 6,7 |
 | Plum | `#6A4060` | `#FEDBF5` | 33 / 26 | 6,6 |
@@ -1211,7 +1202,6 @@ Referências:
 - Estados de foco devem ser perceptíveis.
 - Não usar apenas cor para comunicar estados.
 
-As exceções conhecidas das cores Orange, Teal e Gold com texto branco devem permanecer documentadas.
 
 ## 11.2 Alvos interativos
 
@@ -1328,7 +1318,7 @@ A arquitetura deve permitir que outros temas sejam mapeados futuramente sem exig
 
 O modo claro existente não deve ser removido, mas está fora do escopo ativo de evolução.
 
-Um modo OLED dedicado pode ser considerado futuramente, sem ser obrigatório nesta versão.
+Há uma opção OLED: só `surface.base` vira preto absoluto (3.2).
 
 ---
 
@@ -1469,7 +1459,7 @@ A ordem recomendada é:
 
 # 16. Pendências conhecidas
 
-Situação depois da revisão 2.0.2:
+Situação depois da revisão 2.0.3 (a revisão geral, com o que ainda falta, está em `docs/revisao-2.0.md`):
 
 | Item | Situação | Onde |
 |---|---|---|
@@ -1479,7 +1469,6 @@ Situação depois da revisão 2.0.2:
 | Bordas e divisores | Resolvido: escala nova com `border.control` de 3:1 | 3.5 |
 | Bordas Wine e Abyssal | Resolvido | 2.5 |
 | Contraste geral | Recalculado (tabelas 3.4 e 3.5) | 3.4, 3.5 |
-| Exceções Orange, Teal e Gold | Aceitas e registradas | 2.3 |
 | Paletas de gráficos | Aprovadas; revisadas para fundo escuro | 10.5 |
 | Tipografia | Aprovada | 5 |
 | Densidades | Regras de toque definidas | 4.5 |
@@ -1488,7 +1477,7 @@ Situação depois da revisão 2.0.2:
 | Scrim | 56% | 3.3 |
 | Breakpoints e grades | Classes de janela definidas | 9.1 |
 | Light Theme | Fora do escopo ativo | — |
-| OLED | Opção de base preta (2.0.2) | 3.2 |
+| OLED | Opção de base preta (2.0.2), confirmada | 3.2 |
 
 Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
 
@@ -1536,6 +1525,14 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 ---
 
 # 19. Registro de mudanças
+
+## 2.0.3 (dezembro de 2026)
+
+- Container do Orange volta ao da 1.3 (`#823B15`); o valor da 2.0.2 (`#7A4830`) ficava marrom/bege.
+- O texto branco sobre Orange, Teal e Gold é decisão aceita; o aviso de exceção saiu do documento e do site.
+- Base OLED confirmada como opção.
+- A revisar: a linha cinza que atravessa o painel do exemplo de dashboard (ver `docs/revisao-2.0.md`).
+- Revisão geral registrada em `docs/revisao-2.0.md` (nada aplicado ainda).
 
 ## 2.0.2 (dezembro de 2026): containers, seleção e paginação
 

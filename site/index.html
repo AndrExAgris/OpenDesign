@@ -73,14 +73,9 @@
       <div class="am-secao" id="cores">
         <h3>Famílias de cor</h3>
         <p class="so-atual">Dez famílias de destaque. Cada uma tem a cor cheia (preenchimento), <code>-texto</code> (texto e ícones, 4,5:1 nas superfícies), <code>-fundo</code> (seleção tingida) e <code>-sobre</code> (texto sobre a cor cheia). O contraste ao lado é de <code>-sobre</code> sobre a cor cheia.</p>
-        <p class="so-v2">Doze famílias. Cada uma tem a cor de ação (com texto branco, decisão intencional), hover e pressionado, o acento (texto e ícones) e o container (seleção, chips e cartões de categoria) com o seu texto. O contraste ao lado é do branco sobre a cor de ação.</p>
+        <p class="so-v2">Doze famílias. Cada uma tem a cor de ação (com texto branco), hover e pressionado, o acento (texto e ícones) e o container (seleção, chips e cartões de categoria) com o seu texto.</p>
         <div class="am-familias" id="am-familias"></div>
-        <div class="am-caixa am-excecao so-v2" style="margin-top: var(--e-4)" id="excecoes">
-          <h4 class="am-sub" style="margin-top:0">Exceções de contraste aceitas</h4>
-          <p style="margin:0 0 var(--e-3)">Laranja, Verde-petróleo e Dourado com texto branco <strong>não</strong> atingem 4,5:1 (WCAG AA para texto comum) e não podem ser apresentados como conformes. A decisão foi aceita e registrada: o texto branco fica mesmo abaixo de 4,5:1 (o Verde-petróleo fica abaixo até dos 3:1 exigidos para texto grande). Em texto pequeno ou informação essencial, usar a alternativa abaixo. Abaixo, o mesmo botão nas três, com o contraste medido aqui na página.</p>
-          <div class="am-linha" id="am-excecoes"></div>
-          <p class="am-nota" style="margin-top: var(--e-3)">Alternativa acessível nas três: texto do container sobre o container (botão secundário tonal) ou acento sobre a superfície.</p>
-        </div>
+
       </div>
 
       <div class="am-secao" id="superficies">
@@ -787,7 +782,7 @@
         <h3>Situação dos itens da seção 16</h3>
         <div class="tabela-envolucro"><table class="tabela"><thead><tr><th>Item</th><th>Situação</th><th>Valor</th><th>Onde ver</th></tr></thead><tbody>
           <tr><td>Controles de seleção</td><td>Decidido (2.0.2)</td><td>chip e cartão com fundo; segmentado só cinza; seletor de opção com contorno</td><td><a href="#selecao-variantes">Seleção</a></td></tr>
-          <tr><td>Containers das famílias</td><td><span class="am-novo">Revisado (2.0.2)</span></td><td>mais claros e suaves (L* 31 a 37), base no Material 3</td><td><a href="#cores">Famílias</a></td></tr>
+          <tr><td>Containers das famílias</td><td><span class="am-novo">Revisado (2.0.2)</span></td><td>mais claros e suaves (L* 31 a 37), base no Material 3; Laranja com o container da 1.3</td><td><a href="#cores">Famílias</a></td></tr>
           <tr><td>Paginação</td><td>Decidido (2.0.2)</td><td>números brancos; só o fundo da página atual muda</td><td><a href="#navegacao">Navegação</a></td></tr>
           <tr><td>Base OLED</td><td>Opção (2.0.2)</td><td>surface.base #000000 com data-superficie="oled"</td><td>chave no topo</td></tr>
           <tr><td>Foco</td><td><span class="am-novo">Revisado</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas</td><td><a href="#texto-bordas">Foco</a></td></tr>
@@ -802,7 +797,7 @@
           <tr><td>Movimento</td><td><span class="am-novo">Revisado</span></td><td>120/160/220/300 ms, saída mais curta, só esmaecer com movimento reduzido</td><td>—</td></tr>
           <tr><td>Breakpoints e grades</td><td><span class="am-novo">Revisado</span></td><td>600, 840, 1200 e 1600 px; 4, 8 e 12 colunas</td><td>—</td></tr>
           <tr><td>Densidades</td><td><span class="am-novo">Revisado</span></td><td>tabela 4.5; compacta só com mouse; alvo de toque ≥ 44 px</td><td>controle Densidade</td></tr>
-          <tr><td>Famílias, exceções de contraste, bordas Vinho e Azul abissal</td><td>Decidido</td><td>cores novas; texto branco aceito como exceção</td><td><a href="#cores">Famílias</a></td></tr>
+          <tr><td>Famílias e bordas Vinho e Azul abissal</td><td>Decidido</td><td>cores novas, sempre com texto branco</td><td><a href="#cores">Famílias</a></td></tr>
           <tr><td>Tipografia, espaços, raios, semânticas, ícones</td><td>Decidido</td><td>os da 2.0</td><td><a href="#fundamentos">Fundamentos</a></td></tr>
           <tr><td>Cartões</td><td>Decidido</td><td>os da 2.0; informativo vem da 1.3</td><td><a href="#cartoes">Cartões</a></td></tr>
           <tr><td>Superfície de código</td><td>Decidido</td><td>não existe; bloco de código usa container-high</td><td>—</td></tr>
@@ -815,7 +810,7 @@
           <tr><td>Superfícies</td><td>Grafite levemente azulado (#181A1D, #292C30, #373B40)</td><td>Cinza neutro (#181818, #2A2A2A, #343434, #404040)</td></tr>
           <tr><td>Barras</td><td>Superfície própria</td><td>Superfície própria (container), com divisor de 1 px</td></tr>
           <tr><td>Fonte</td><td>Geist; corpo de 14 px</td><td>Inter; corpo de 16 px</td></tr>
-          <tr><td>Famílias</td><td>10, com texto escuro sobre as claras</td><td>12, sempre com texto branco (3 exceções aceitas)</td></tr>
+          <tr><td>Famílias</td><td>10, com texto escuro sobre as claras</td><td>12, sempre com texto branco</td></tr>
           <tr><td>Foco</td><td>Halo de 3 px na cor principal, colado</td><td>Anel branco de 2 px, afastado 2 px</td></tr>
           <tr><td>Bordas</td><td>1 px</td><td>2 px (divisores 1 px); campos com borda de 3:1</td></tr>
           <tr><td>Botão secundário</td><td>Cinza com borda e relevo</td><td>Tonal, no container da família</td></tr>

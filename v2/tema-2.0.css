@@ -233,7 +233,7 @@
 [data-od-versao="2.0"] .lista-config { border-color: transparent; }
 [data-od-versao="2.0"] .grupo-config-titulo, [data-od-versao="2.0"] .titulo-secao { font: var(--type-label-lg); }
 
-/* Sobreposições (8.6): superfície elevada, borda e sombra; scrim de 48% (pendente). */
+/* Sobreposições (8.6): superfície elevada, contorno translúcido e sombra; scrim de 56% (3.3). */
 /* Tudo o que flutua: superfície elevada, contorno de 1 px translúcido, fio de luz no topo e sombra em duas camadas. */
 [data-od-versao="2.0"] :is(.dialogo, dialog.folha-inferior, .resultado, .flutuante, .toast, .menu) { border: var(--divider-width) solid var(--border-overlay); }
 [data-od-versao="2.0"] .toast { font: var(--type-body-md); box-shadow: var(--shadow-medium), var(--shadow-highlight); }

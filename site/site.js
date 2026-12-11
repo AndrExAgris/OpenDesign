@@ -17,7 +17,6 @@
   var V2 = [['orange', 'Laranja'], ['teal', 'Verde-petróleo'], ['violet', 'Violeta'], ['plum', 'Ameixa'], ['emerald', 'Esmeralda'], ['fern', 'Samambaia'], ['copper', 'Cobre'], ['gold', 'Dourado'], ['steel', 'Aço'], ['graphite', 'Grafite'], ['wine', 'Vinho'], ['abyssal', 'Azul abissal']];
   var TO_V2 = { laranja: 'orange', teal: 'teal', roxo: 'violet', indigo: 'abyssal', malva: 'plum', lima: 'emerald', fucsia: 'wine', oliva: 'fern', bronze: 'copper', grafite: 'graphite' };
   var TO_CURRENT = { orange: 'laranja', teal: 'teal', violet: 'roxo', plum: 'malva', emerald: 'lima', fern: 'oliva', copper: 'bronze', gold: 'laranja', steel: 'indigo', graphite: 'grafite', wine: 'fucsia', abyssal: 'indigo' };
-  var EXCEPTIONS = ['orange', 'teal', 'gold'];
 
   /* ---------- Cor computada e contraste ---------- */
   var canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
@@ -94,7 +93,7 @@
     var sel = $('#am-cor'); if (!sel) return;
     var list = isV2() ? V2 : CURRENT;
     var cur = isV2() ? root.getAttribute('data-familia') : root.getAttribute('data-primaria');
-    sel.innerHTML = list.map(function (f) { return '<option value="' + f[0] + '"' + (f[0] === cur ? ' selected' : '') + '>' + f[1] + (isV2() && EXCEPTIONS.indexOf(f[0]) >= 0 ? ' (exceção AA)' : '') + '</option>'; }).join('');
+    sel.innerHTML = list.map(function (f) { return '<option value="' + f[0] + '"' + (f[0] === cur ? ' selected' : '') + '>' + f[1] + '' + '</option>'; }).join('');
   }
   function markControls() {
     var v = isV2() ? '2.0' : '1.3';
@@ -201,16 +200,14 @@
         var act = rgbOf('var(' + p + '-action)'), white = [255, 255, 255];
         var acc = rgbOf('var(' + p + '-accent)'), cont = rgbOf('var(' + p + '-container)'), onc = rgbOf('var(' + p + '-on-container)');
         var base = rgbOf('var(--surface-base)');
-        var exc = EXCEPTIONS.indexOf(id) >= 0;
-        html += '<div class="am-familia"' + (exc ? ' style="box-shadow: inset 0 0 0 2px var(--aviso)"' : '') + '>' +
+        html += '<div class="am-familia">' +
           '<div class="am-familia-acao" style="background:var(' + p + '-action);color:var(' + p + '-on-action)"><strong>' + f[1] + '</strong><span>' + id + ' · ação ' + hex(act) + '</span></div>' +
           '<div class="am-familia-tons">' +
           '<div style="background:var(' + p + '-action-hover);color:#fff"><small>hover</small>' + hex(rgbOf('var(' + p + '-action-hover)')) + '</div>' +
           '<div style="background:var(' + p + '-action-pressed);color:#fff"><small>pressionado</small>' + hex(rgbOf('var(' + p + '-action-pressed)')) + '</div>' +
           '<div style="background:var(--surface-base);color:var(' + p + '-accent)"><small>acento</small>' + hex(acc) + '</div></div>' +
           '<div class="am-familia-tons" style="grid-template-columns:1fr"><div style="background:var(' + p + '-container);color:var(' + p + '-on-container)"><small>container / texto do container</small>' + hex(cont) + ' / ' + hex(onc) + '</div></div>' +
-          '<div class="am-familia-rodape">' + contrastTag(ratio(white, act), 'branco: ') + contrastTag(ratio(acc, base), 'acento: ') + '</div>' +
-          (exc ? '<div class="am-familia-rodape"><span class="am-contraste" data-nivel="grande">Exceção de contraste aceita (texto branco)</span></div>' : '') +
+          '<div class="am-familia-rodape"><span class="am-contraste">acento sobre a base</span>' + contrastTag(ratio(acc, base)) + '</div>' +
           '</div>';
       });
     } else {
@@ -226,13 +223,6 @@
       });
     }
     box.innerHTML = html;
-    var ex = $('#am-excecoes');
-    if (ex) ex.innerHTML = EXCEPTIONS.map(function (id) {
-      var p = '--primitive-color-' + id, r = ratio([255, 255, 255], rgbOf('var(' + p + '-action)'));
-      var name = V2.filter(function (f) { return f[0] === id; })[0][1];
-      return '<div class="pilha" style="--espaco:6px;align-items:flex-start"><button class="botao botao-primario" type="button" style="--b-fundo:var(' + p + '-action);--b-texto:#fff">' + name + '</button>' + contrastTag(r) +
-        '<button class="botao" type="button" style="--b-fundo:var(' + p + '-container);--b-texto:var(' + p + '-on-container)">Alternativa tonal</button>' + contrastTag(ratio(rgbOf('var(' + p + '-on-container)'), rgbOf('var(' + p + '-container)'))) + '</div>';
-    }).join('');
     var cfg = $('#am-amostras-cfg');
     if (cfg) {
       var list = isV2() ? V2 : CURRENT, cur = isV2() ? root.getAttribute('data-familia') : root.getAttribute('data-primaria');

@@ -7,7 +7,7 @@ V2 = Path(__file__).resolve().parent.parent
 
 # Seções 2.2 a 2.5 e 7.4 (containers da revisão 2.0.2: tom L* 31 a 37, croma moderado, texto do container em L* 91). id, nome, ação, texto sobre a ação, acento, container, texto do container, hover, pressed
 FAMILIAS = [
-    ("orange", "Laranja", "#F56819", "#FFFFFF", "#FF996B", "#7A4830", "#FEDFD1", "#F0630F", "#E55900"),
+    ("orange", "Laranja", "#F56819", "#FFFFFF", "#FF996B", "#823B15", "#FEDFD1", "#F0630F", "#E55900"),
     ("teal", "Verde-petróleo", "#20C2AF", "#FFFFFF", "#35D2BD", "#215E55", "#BDEFE6", "#13BDAA", "#00B4A1"),
     ("violet", "Violeta", "#8462C6", "#FFFFFF", "#C1A5FF", "#564671", "#EDE0FF", "#805DC1", "#7754B7"),
     ("plum", "Ameixa", "#AC579A", "#FFFFFF", "#EE94DA", "#6A4060", "#FEDBF5", "#A75395", "#9D4A8C"),
