@@ -1,16 +1,20 @@
 # Site de amostra
 
-O Open Design inteiro em uso: fundamentos, todos os componentes em todos os estados, padrões compostos e quatro apps em moldura de celular (Minijogos, Ferramentas, Contas e Leitor).
+O Open Design inteiro em uso: fundamentos, todos os componentes em todos os estados, padrões compostos e apps em moldura de celular (Minijogos, Ferramentas, Contas e Leitor; na 2.0 também Rotas). Na 2.0 há ainda o capítulo "Componentes para apps" (seção 22 da especificação).
 
 ## Como abrir
 
-Na raiz do repositório:
+**Para ver ou mandar para outras pessoas:** `open-design-site.html`. É um arquivo só, com CSS, JavaScript, ícones e fontes embutidos. Abre com dois cliques em qualquer navegador, sem servidor e sem internet, e tudo funciona, inclusive o lado a lado.
+
+Ele é gerado a partir dos arquivos desta pasta. Depois de qualquer mudança em `site/`, `v2/`, `tokens.css`, `components/bundle.css` ou nas fontes, rode na raiz:
 
 ```sh
-python3 -m http.server 8000
+python3 scripts/gerar-site-unico.py
 ```
 
-Depois abra http://localhost:8000/site/. Abrir o arquivo direto (file://) também funciona, mas o modo lado a lado precisa do servidor.
+O script também atualiza `icones.js` (por `scripts/gerar-icones-site.py`) com os ícones que o site passou a usar.
+
+**Para editar:** abra `index.html` direto ou sirva a raiz com `python3 -m http.server 8000` e abra http://localhost:8000/site/.
 
 ## Controles do topo
 
@@ -28,7 +32,9 @@ Endereço direto: `?versao=2.0&familia=violet&densidade=compacta#botoes`.
 - `index.html`: o conteúdo.
 - `site.css`: o que é só do site (prefixo `am-`). Usa apenas variáveis do sistema, então troca junto com a versão.
 - `site.js`: controles, conteúdo gerado (famílias com contraste medido na página, tipos, matrizes de estados, gráficos) e navegação dos celulares.
-- `icones.js`: os ícones Tabler usados, gerados a partir de `icones/tabler/outline`.
+- `componentes.js`: os exemplos que funcionam do capítulo "Componentes para apps" e o app Rotas (só 2.0).
+- `open-design-site.html`: gerado; não edite à mão.
+- `icones.js`: os ícones Tabler usados, gerados a partir de `icones/tabler/outline` por `scripts/gerar-icones-site.py`.
 
 Os estados hover, pressionado e foco das matrizes são simulados com as classes `f-hover`, `f-press` e `f-foco`, para aparecerem parados lado a lado.
 

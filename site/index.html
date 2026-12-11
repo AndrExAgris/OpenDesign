@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../components/bundle.css">
 <link rel="stylesheet" href="../v2/tokens-2.0.css">
 <link rel="stylesheet" href="../v2/tema-2.0.css">
+<link rel="stylesheet" href="../v2/componentes-2.0.css">
 <link rel="stylesheet" href="site.css">
 <script src="../scripts/open-design.js"></script>
 <script>
@@ -23,6 +24,7 @@
 </script>
 <script src="icones.js" defer></script>
 <script src="site.js" defer></script>
+<script src="componentes.js" defer></script>
 </head>
 <body>
 <header class="am-topo">
@@ -270,6 +272,7 @@
         <p>Informativo (neutro), categoria (com a cor da categoria), seleção (estado persistente) e conteúdo (capa, metadados). <span class="so-atual">A categoria tem duas variantes vindas dos apps; o padrão está em decisão.</span><span class="so-v2">Na 2.0 a categoria usa o container da família, o ícone em acento e o título no texto do container.</span></p>
         <div class="am-estados" data-am-matriz="cartoes"></div>
         <h4 class="am-sub">Categoria: suave, 3 colunas (Minijogos)</h4>
+        <p class="am-nota so-v2i">Passe o mouse para ver o hover; clique e segure para ver o toque. O foco aparece com Tab.</p>
         <ul class="grade-atalhos" id="am-cats-suave"></ul>
         <h4 class="am-sub">Categoria: quadro, 2 colunas (Assistente de Tabuleiro e Ferramentas)</h4>
         <ul class="grade-atalhos" data-colunas="2" id="am-cats-quadro"></ul>
@@ -477,6 +480,209 @@
       </div>
     </section>
 
+    <!-- ====================================================== COMPONENTES PARA APPS (só 2.0) -->
+    <section class="am-capitulo so-v2i" id="kit">
+      <h2>Componentes para apps</h2>
+      <p class="am-intro">O que vários apps vão reaproveitar (seção 22 da especificação). Cada componente traz para quem serve, os estados lado a lado e um exemplo que funciona. Os selos § dizem qual regra de produto cada detalhe segue.</p>
+
+      <div class="am-secao" id="kit-unidade">
+        <h3>Número com unidade <span class="am-regra" title="U6: aceita vírgula ou ponto e mostra o teclado numérico; evita o erro antes de explicar.">U6</span><span class="am-regra" title="U23: rótulo fora do campo e unidade sempre visível.">U23</span><span class="am-regra" title="F3: resultado grande, com unidade e sem casas sobrando.">F3</span></h3>
+        <p>Campo numérico com a unidade ao lado, à direita e sempre visível. Aceita vírgula ou ponto, abre o teclado numérico e alinha os números à direita. Quando a unidade pode mudar, ela vira uma lista no próprio campo. <span class="am-usado">Serve a: apoio ao trabalho (materiais, área), Ferramentas, finanças, rotas.</span></p>
+        <div class="am-kit-estados">
+          <figure><figcaption>Vazio</figcaption><label class="am-oculto" for="ku-1">Largura</label><div class="unit-field"><input id="ku-1" inputmode="decimal" placeholder="0,00"><span class="unit">m</span></div></figure>
+          <figure><figcaption>Preenchido</figcaption><div class="unit-field"><input inputmode="decimal" value="3,40" aria-label="Largura"><span class="unit">m</span></div></figure>
+          <figure><figcaption>Foco</figcaption><div class="unit-field" style="outline:var(--border-width-focus) solid var(--border-focus);outline-offset:var(--focus-ring-offset)"><input inputmode="decimal" value="3,4" aria-label="Largura"><span class="unit">m</span></div></figure>
+          <figure><figcaption>Unidade trocável</figcaption><div class="unit-field"><input inputmode="decimal" value="340" aria-label="Largura"><select class="unit" aria-label="Unidade"><option>cm</option><option>m</option><option>mm</option></select></div></figure>
+          <figure><figcaption>Erro</figcaption><div class="campo" data-estado="erro" style="margin:0"><div class="unit-field" data-state="error"><input inputmode="decimal" value="80" aria-invalid="true" aria-label="Largura"><span class="unit">m</span></div><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Use até 50 m.</span></div></figure>
+          <figure><figcaption>Calculado</figcaption><div class="unit-field" data-state="readonly"><input value="23,12" readonly aria-label="Área"><span class="unit">m²</span></div></figure>
+          <figure><figcaption>Desabilitado</figcaption><div class="unit-field" data-state="disabled"><input value="2,70" disabled aria-label="Altura"><span class="unit">m</span></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: área de um cômodo</h4>
+        <div class="am-kit-exemplo" id="kx-area">
+          <div class="campo"><label for="kx-larg">Largura</label><div class="unit-field"><input id="kx-larg" inputmode="decimal" value="3,40"><span class="unit">m</span></div></div>
+          <div class="campo"><label for="kx-comp">Comprimento</label><div class="unit-field"><input id="kx-comp" inputmode="decimal" value="6,80"><select class="unit" id="kx-comp-u" aria-label="Unidade do comprimento"><option value="1">m</option><option value="0.01">cm</option></select></div><span class="mensagem mensagem-erro" hidden id="kx-area-erro"><svg class="icone" data-i="alert-circle"></svg><span></span></span></div>
+          <div class="result-line" aria-live="polite"><span>Área</span><strong id="kx-area-res">23,12 m²</strong></div>
+          <span class="am-nota">Digite "3,4" ou "3.4": os dois valem. O resultado muda enquanto você digita.</span>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-quantidade">
+        <h3>Quantidade com − e + <span class="am-regra" title="U18: botões de 48 dp, longe um do outro o bastante para não errar.">U18</span><span class="am-regra" title="F4: um toque muda e outro desfaz; sem confirmação.">F4</span><span class="am-regra" title="U10 e F5: no limite, o botão some do foco e o texto diz por quê.">F5</span></h3>
+        <p>Para contar inteiros pequenos: estoque, placar, porções, jogadores. Os botões têm 48 dp; o número também pode ser digitado. No limite, o botão fica desabilitado e o motivo aparece embaixo. Segurar o botão repete o passo. <span class="am-usado">Serve a: estoque, Assistente de Tabuleiro (placares, contadores), Minijogos (jogadores), receitas, pedidos.</span></p>
+        <div class="am-kit-estados">
+          <figure><figcaption>Normal</figcaption><div class="stepper"><button type="button" aria-label="Menos um"><svg class="icone" data-i="minus"></svg></button><input value="3" inputmode="numeric" aria-label="Quantidade"><button type="button" aria-label="Mais um"><svg class="icone" data-i="plus"></svg></button></div></figure>
+          <figure><figcaption>Hover no +</figcaption><div class="stepper"><button type="button" aria-label="Menos um"><svg class="icone" data-i="minus"></svg></button><input value="3" aria-label="Quantidade"><button type="button" aria-label="Mais um" style="background:var(--state-hover)"><svg class="icone" data-i="plus"></svg></button></div></figure>
+          <figure><figcaption>No mínimo</figcaption><div class="stepper"><button type="button" aria-label="Menos um" disabled><svg class="icone" data-i="minus"></svg></button><input value="0" aria-label="Quantidade"><button type="button" aria-label="Mais um"><svg class="icone" data-i="plus"></svg></button></div><small class="am-nota">Mínimo: 0</small></figure>
+          <figure><figcaption>No máximo</figcaption><div class="stepper"><button type="button" aria-label="Menos um"><svg class="icone" data-i="minus"></svg></button><input value="6" aria-label="Jogadores"><button type="button" aria-label="Mais um" disabled><svg class="icone" data-i="plus"></svg></button></div><small class="am-nota">Até 6 jogadores</small></figure>
+          <figure><figcaption>Compacto (em lista)</figcaption><div class="stepper stepper-compact"><button type="button" aria-label="Menos um"><svg class="icone" data-i="minus"></svg></button><input value="12" aria-label="Quantidade"><button type="button" aria-label="Mais um"><svg class="icone" data-i="plus"></svg></button></div></figure>
+          <figure><figcaption>Desabilitado</figcaption><div class="stepper" data-state="disabled"><button type="button" aria-label="Menos um" disabled><svg class="icone" data-i="minus"></svg></button><input value="3" disabled aria-label="Quantidade"><button type="button" aria-label="Mais um" disabled><svg class="icone" data-i="plus"></svg></button></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: estoque com mínimo</h4>
+        <ul class="action-list am-kit-exemplo" id="kx-estoque" style="max-width:460px"></ul>
+      </div>
+
+      <div class="am-secao" id="kit-data">
+        <h3>Data e hora <span class="am-regra" title="U5: DD/MM/AAAA, semana começando na segunda e relógio de 24 horas (convenções do Brasil).">U5</span><span class="am-regra" title="U8: atalhos Hoje e Amanhã para o caso comum; o calendário para o resto.">U8</span><span class="am-regra" title="U6: datas fora do limite ficam riscadas e não podem ser escolhidas.">U6</span></h3>
+        <p>Campo de data que aceita digitação (DD/MM/AAAA) e abre um calendário pelo botão. A semana começa na segunda, o dia de hoje tem contorno, o escolhido é preenchido e o que não pode ser escolhido fica riscado. A hora usa 24 h. <span class="am-usado">Serve a: finanças (lançamentos), estoque (validade), rotas (agendar entrega), agenda e lembretes, apoio ao trabalho (prazo).</span></p>
+        <div class="am-kit-estados">
+          <figure><figcaption>Vazio</figcaption><div class="date-field"><input placeholder="DD/MM/AAAA" inputmode="numeric" aria-label="Data"><button type="button" aria-label="Abrir calendário"><svg class="icone" data-i="calendar"></svg></button></div></figure>
+          <figure><figcaption>Preenchido</figcaption><div class="date-field"><input value="11/12/2026" inputmode="numeric" aria-label="Data"><button type="button" aria-label="Abrir calendário"><svg class="icone" data-i="calendar"></svg></button></div></figure>
+          <figure><figcaption>Data que não existe</figcaption><div class="campo" data-estado="erro" style="margin:0"><div class="date-field" data-state="error"><input value="31/02/2027" aria-invalid="true" aria-label="Data"><button type="button" aria-label="Abrir calendário"><svg class="icone" data-i="calendar"></svg></button></div><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Fevereiro de 2027 tem 28 dias.</span></div></figure>
+          <figure><figcaption>Fora do limite</figcaption><div class="campo" data-estado="erro" style="margin:0"><div class="date-field" data-state="error"><input value="02/12/2026" aria-invalid="true" aria-label="Data da entrega"><button type="button" aria-label="Abrir calendário"><svg class="icone" data-i="calendar"></svg></button></div><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>A entrega precisa ser de hoje em diante.</span></div></figure>
+          <figure><figcaption>Desabilitado</figcaption><div class="date-field" data-state="disabled"><input value="11/12/2026" disabled aria-label="Data"><button type="button" aria-label="Abrir calendário" disabled><svg class="icone" data-i="calendar"></svg></button></div></figure>
+          <figure><figcaption>Hora (24 h)</figcaption><div class="time-field" role="group" aria-label="Hora"><input value="14" inputmode="numeric" aria-label="Horas">:<input value="30" inputmode="numeric" aria-label="Minutos"></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: agendar uma entrega (de hoje até 60 dias; domingos fechados)</h4>
+        <div class="am-kit-exemplo am-kit-lado" id="kx-data">
+          <div class="pilha">
+            <div class="campo" style="margin:0"><label for="kx-data-in">Data da entrega</label><div class="date-field"><input id="kx-data-in" inputmode="numeric" placeholder="DD/MM/AAAA" value="14/12/2026"><button type="button" aria-label="Abrir calendário" aria-expanded="true" aria-controls="kx-cal"><svg class="icone" data-i="calendar"></svg></button></div><span class="mensagem mensagem-erro" hidden id="kx-data-erro"><svg class="icone" data-i="alert-circle"></svg><span></span></span><span class="ajuda" id="kx-data-ajuda">Segunda-feira, 14 de dezembro</span></div>
+            <div class="campo" style="margin:0"><span class="rotulo">Horário</span><div class="time-field" role="group" aria-label="Horário"><input value="09" inputmode="numeric" maxlength="2" aria-label="Horas">:<input value="00" inputmode="numeric" maxlength="2" aria-label="Minutos"></div></div>
+          </div>
+          <div class="calendar" id="kx-cal"></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-foto">
+        <h3>Foto, arquivo e câmera <span class="am-regra" title="U20: envio com barra de progresso e Cancelar.">U20</span><span class="am-regra" title="U10: o erro diz o limite e oferece outra saída.">U10</span><span class="am-regra" title="U4: remover executa e mostra Desfazer.">U4</span><span class="am-regra" title="U28: arrastar o arquivo é atalho; os botões fazem o mesmo.">U28</span></h3>
+        <p>Área para adicionar foto ou arquivo com dois caminhos claros: tirar foto ou escolher um arquivo. Arrastar é atalho, não o único jeito. Depois de escolher, o item mostra miniatura, nome, tamanho e progresso. <span class="am-usado">Serve a: apoio ao trabalho (fotos da obra, nota fiscal), estoque (foto do item), finanças (recibo), Ferramentas (leitura de texto e código).</span></p>
+        <div class="am-kit-estados am-kit-estados-largo">
+          <figure><figcaption>Vazio</figcaption><div class="file-drop"><svg class="icone" data-i="photo-plus"></svg><strong>Adicionar foto</strong><span>JPG ou PNG até 10 MB</span><div class="grupo-acoes"><button class="botao" type="button"><svg class="icone" data-i="camera"></svg><span>Tirar foto</span></button><button class="botao botao-terciario" type="button">Escolher arquivo</button></div></div></figure>
+          <figure><figcaption>Arrastando por cima</figcaption><div class="file-drop" data-state="over"><svg class="icone" data-i="upload"></svg><strong>Solte para adicionar</strong><span>1 arquivo</span></div></figure>
+          <figure><figcaption>Enviando</figcaption><div class="file-item"><span class="thumb"><svg class="icone" data-i="photo"></svg></span><span class="meta"><strong>parede-sala.jpg</strong><small>2,4 MB · 62%</small><progress class="progresso" value="62" max="100" aria-label="Envio"></progress></span><button class="botao botao-terciario" type="button">Cancelar</button></div></figure>
+          <figure><figcaption>Concluído</figcaption><div class="file-item"><span class="thumb" style="background-image:linear-gradient(135deg,#6b4f3a,#c49a6c)"></span><span class="meta"><strong>parede-sala.jpg</strong><small>2,4 MB · adicionada às 14:32</small></span><button class="botao botao-terciario botao-icone" type="button" aria-label="Remover parede-sala.jpg"><svg class="icone" data-i="trash"></svg></button></div></figure>
+          <figure><figcaption>Erro</figcaption><div class="file-item" data-state="error"><span class="thumb"><svg class="icone" data-i="alert-triangle"></svg></span><span class="meta"><strong>video-obra.mp4</strong><small>Tem 48 MB; o limite é 10 MB. Envie uma foto ou um vídeo menor.</small></span><button class="botao botao-terciario" type="button">Trocar</button></div></figure>
+          <figure><figcaption>Câmera (visor)</figcaption><div class="camera-view" style="max-width:220px"><span class="hint">Enquadre a nota fiscal</span><span class="frame"></span><div class="controls"><button type="button" aria-label="Cancelar"><svg class="icone" data-i="x"></svg></button><button class="shutter" type="button" aria-label="Tirar foto"></button><button type="button" aria-label="Flash desligado"><svg class="icone" data-i="bolt-off"></svg></button></div></div></figure>
+          <figure><figcaption>Sem permissão da câmera</figcaption><div class="file-drop"><svg class="icone" data-i="camera-off"></svg><strong>A câmera está bloqueada</strong><span>Você ainda pode escolher uma foto da galeria.</span><div class="grupo-acoes"><button class="botao" type="button">Escolher arquivo</button><button class="botao botao-terciario" type="button">Permitir câmera</button></div></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: escolha uma imagem do seu computador (fica só no navegador, nada é enviado)</h4>
+        <div class="am-kit-exemplo" id="kx-foto" style="max-width:460px">
+          <div class="file-drop" id="kx-drop"><svg class="icone" data-i="photo-plus"></svg><strong>Adicionar foto</strong><span>JPG ou PNG até 10 MB. Também pode arrastar até aqui.</span><div class="grupo-acoes"><button class="botao" type="button" id="kx-cam"><svg class="icone" data-i="camera"></svg><span>Tirar foto</span></button><label class="botao botao-terciario" for="kx-file">Escolher arquivo</label></div><input type="file" id="kx-file" accept="image/png,image/jpeg,image/webp" class="am-oculto"></div>
+          <div class="pilha" id="kx-arquivos" style="margin-top:var(--space-3)"></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-filtros">
+        <h3>Filtros e ordenação <span class="am-regra" title="U1: a contagem de resultados muda na hora.">U1</span><span class="am-regra" title="U21: filtro sem resultado diz por quê e oferece Limpar filtros.">U21</span><span class="am-regra" title="U9: os filtros mais usados à vista; o resto em Filtros.">U9</span></h3>
+        <p>Chips para os filtros mais usados, contagem de resultados e ordenação ao lado. O filtro ativo fica marcado, e outro toque tira. Sem resultado, a tela diz qual filtro esvaziou a lista e oferece Limpar filtros. <span class="am-usado">Serve a: estoque, finanças, Ferramentas (mais de 150 itens), Minijogos (categorias), qualquer lista longa.</span></p>
+        <div class="am-kit-exemplo" id="kx-filtros" style="max-width:520px">
+          <div class="busca" style="margin-bottom:var(--space-3)"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" placeholder="Buscar item" aria-label="Buscar item" id="kx-f-busca"></div>
+          <div class="filter-bar" role="group" aria-label="Filtros">
+            <button class="chip" type="button" aria-pressed="false" data-kf="baixo"><svg class="icone" data-i="alert-triangle"></svg>Abaixo do mínimo</button>
+            <button class="chip" type="button" aria-pressed="false" data-kf="cat:Ferragens">Ferragens</button>
+            <button class="chip" type="button" aria-pressed="false" data-kf="cat:Elétrica">Elétrica</button>
+            <button class="chip" type="button" aria-pressed="false" data-kf="cat:Pintura">Pintura</button>
+          </div>
+          <div class="filter-summary"><span id="kx-f-conta" aria-live="polite">8 itens</span><label class="sr-only" for="kx-f-ordem">Ordenar</label><select class="selecao" id="kx-f-ordem"><option value="nome">Nome (A a Z)</option><option value="qtd">Menor quantidade</option><option value="qtd-">Maior quantidade</option></select></div>
+          <ul class="action-list" id="kx-f-lista"></ul>
+          <div id="kx-f-vazio" hidden class="vazio-simples" style="padding:var(--space-6) 0"><svg class="icone" data-i="filter-off"></svg><strong>Nenhum item</strong><span id="kx-f-vazio-txt"></span><button class="botao" type="button" id="kx-f-limpar">Limpar filtros</button></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-lista">
+        <h3>Lista com ações: deslizar, reordenar, selecionar <span class="am-regra" title="U28: deslizar e arrastar são atalhos; o menu ⋮ e as setas do teclado fazem o mesmo.">U28</span><span class="am-regra" title="U4: excluir executa e mostra Desfazer.">U4</span><span class="am-regra" title="U15: a ação perigosa fica do lado oposto e pede um gesto mais longo.">U15</span></h3>
+        <p>Deslizar para a direita arquiva e para a esquerda exclui, depois de passar de 40% da largura. Antes disso, só aparece o que vai acontecer. A alça ⠿ reordena com o dedo, o mouse ou as setas do teclado. "Selecionar" troca as alças por caixas e mostra a barra de ações. Tudo isso também está no menu ⋮ de cada linha. <span class="am-usado">Serve a: rotas (ordem das paradas), estoque, listas de tarefas e compras, Assistente de Tabuleiro (jogadores e placares), finanças.</span></p>
+        <div class="am-kit-estados am-kit-estados-largo">
+          <figure><figcaption>Deslizando (arquivar)</figcaption><ul class="action-list"><li class="action-row" data-dir="left"><div class="behind"><span class="left"><svg class="icone" data-i="archive"></svg>Arquivar</span><span></span></div><div class="front" style="transform:translateX(96px)"><span class="handle"><svg class="icone" data-i="grip-vertical"></svg></span><span class="meta"><strong>Comprar cimento</strong><small>Obra Rua 7</small></span></div></li></ul></figure>
+          <figure><figcaption>Deslizando (excluir)</figcaption><ul class="action-list"><li class="action-row" data-dir="right"><div class="behind"><span></span><span class="right">Excluir<svg class="icone" data-i="trash"></svg></span></div><div class="front" style="transform:translateX(-96px)"><span class="handle"><svg class="icone" data-i="grip-vertical"></svg></span><span class="meta"><strong>Comprar cimento</strong><small>Obra Rua 7</small></span></div></li></ul></figure>
+          <figure><figcaption>Arrastando</figcaption><ul class="action-list" style="overflow:visible"><li class="action-row" data-dragging><div class="front"><span class="handle" style="cursor:grabbing"><svg class="icone" data-i="grip-vertical"></svg></span><span class="meta"><strong>Rebocar parede</strong><small>Passo 2</small></span></div></li></ul></figure>
+          <figure><figcaption>Selecionado</figcaption><ul class="action-list" data-selecting><li class="action-row" aria-selected="true"><div class="front"><span class="check"><input type="checkbox" checked aria-label="Selecionar"></span><span class="meta"><strong>Rebocar parede</strong><small>Passo 2</small></span></div></li></ul></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: tarefas da obra</h4>
+        <div class="am-kit-exemplo" id="kx-lista" style="max-width:460px">
+          <div class="selection-bar" id="kx-l-barra" hidden><button class="botao botao-terciario botao-icone" type="button" aria-label="Sair da seleção" id="kx-l-sair"><svg class="icone" data-i="x"></svg></button><strong id="kx-l-conta">0 selecionadas</strong><button class="botao botao-terciario botao-icone" type="button" aria-label="Arquivar selecionadas" id="kx-l-arq"><svg class="icone" data-i="archive"></svg></button><button class="botao botao-terciario botao-icone" type="button" aria-label="Excluir selecionadas" id="kx-l-exc"><svg class="icone" data-i="trash"></svg></button></div>
+          <div class="filter-summary" id="kx-l-topo" style="margin-top:0"><span id="kx-l-total">5 tarefas</span><button class="botao botao-terciario" type="button" id="kx-l-sel">Selecionar</button></div>
+          <ul class="action-list" id="kx-l-ul" aria-label="Tarefas"></ul>
+          <p class="am-nota" style="margin-top:var(--space-2)">Teclado: Tab até a alça ⠿ e setas ↑ ↓ para mover.</p>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-assistente">
+        <h3>Assistente passo a passo <span class="am-regra" title="U23: uma pergunta por passo e a revisão no fim, com Editar em cada item.">U23</span><span class="am-regra" title="U10: resumo de erros no topo, com link para o campo (GOV.UK).">U10</span><span class="am-regra" title="U16: Voltar à esquerda, Continuar (primário) à direita.">U16</span><span class="am-regra" title="J6/F: sair no meio guarda o rascunho.">U4</span></h3>
+        <p>Para tarefas com mais de 5 campos que se dividem em grupos: cadastro, orçamento, configurar uma rota. No topo aparecem o passo atual ("2 de 4") e a barra. No rodapé ficam Voltar e Continuar. O último passo é a revisão, com Editar em cada grupo. Sair no meio guarda o rascunho. <span class="am-usado">Serve a: apoio ao trabalho (orçamento), rotas (nova rota), primeira utilização, importar dados, finanças (meta).</span></p>
+        <div class="am-kit-estados am-kit-estados-largo">
+          <figure><figcaption>Erro no passo</figcaption><div class="wizard" style="padding:var(--space-4)"><div class="error-summary" role="alert"><strong>Falta 1 informação</strong><ul><li><a href="#kit-assistente">Informe o comprimento</a></li></ul></div><div class="campo" data-estado="erro" style="margin:0"><label>Comprimento</label><div class="unit-field" data-state="error"><input inputmode="decimal" aria-invalid="true" aria-label="Comprimento"><span class="unit">m</span></div><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Informe o comprimento.</span></div></div></figure>
+          <figure><figcaption>Concluído</figcaption><div class="wizard" style="padding:var(--space-4)"><div class="vazio-simples" style="padding:var(--space-3) 0"><svg class="icone" data-i="circle-check" style="color:var(--feedback-success-foreground)"></svg><strong>Orçamento salvo</strong><span>26 caixas de piso para a Sala.</span><button class="botao" type="button">Compartilhar</button></div></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: orçamento de piso</h4>
+        <div class="wizard am-kit-exemplo" id="kx-wiz" style="--steps:4"></div>
+      </div>
+
+      <div class="am-secao" id="kit-permissao">
+        <h3>Permissão explicada antes do pedido <span class="am-regra" title="U22: o app funciona sem a permissão; ela é pedida quando a função é usada, não ao abrir.">U22</span><span class="am-regra" title="U32: nada de insistir nem esconder o Agora não.">U32</span><span class="am-regra" title="U10 e F5: negada para sempre, o app diz onde ativar e oferece o caminho manual.">F5</span></h3>
+        <p>Antes do pedido do sistema, o app diz para que precisa, o que não faz com a permissão e o que acontece sem ela. Isso só aparece quando a pessoa toca na função, nunca ao abrir o app. "Agora não" tem o mesmo peso visual de um botão secundário, e o app continua funcionando pelo caminho manual. <span class="am-usado">Serve a: rotas (localização), Ferramentas (câmera, microfone, sensores, NFC), foto e arquivo, lembretes (notificações).</span></p>
+        <div class="am-kit-lado">
+          <div class="am-kit-exemplo" id="kx-perm" style="max-width:360px"></div>
+          <div class="pilha" style="max-width:360px">
+            <span class="am-nota">Os 5 estados, na ordem em que acontecem:</span>
+            <div class="segmentado segmentado-coluna" role="group" aria-label="Estado da permissão" id="kx-perm-estados">
+              <button type="button" data-kp="antes" aria-pressed="true">1. Explicação</button><button type="button" data-kp="sistema">2. Pedido do sistema</button><button type="button" data-kp="ok">3. Permitida</button><button type="button" data-kp="negada">4. Negada</button><button type="button" data-kp="sempre">5. Negada para sempre</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-conexao">
+        <h3>Sem internet, sincronização e atualizar <span class="am-regra" title="U1: o estado da conexão e a hora dos dados sempre à vista.">U1</span><span class="am-regra" title="P2: dado antigo diz de quando é.">P2</span><span class="am-regra" title="U28: puxar para atualizar tem o botão Atualizar como alternativa.">U28</span><span class="am-regra" title="U10: erro de rede com Tentar de novo.">U10</span></h3>
+        <p>Sem internet, o app avisa uma vez, numa faixa discreta, e mostra de quando são os dados. Não bloqueia a tela e não repete o aviso a cada toque. A sincronização tem quatro estados curtos. Puxar a lista para baixo atualiza, e o botão Atualizar faz o mesmo. <span class="am-usado">Serve a: rotas (mapa e cálculo), Leitor, painéis de monitoramento, Ferramentas (as que usam internet), qualquer app com backup na nuvem.</span></p>
+        <div class="am-kit-estados am-kit-estados-largo">
+          <figure><figcaption>Sem internet</figcaption><div class="connection-banner" role="status"><svg class="icone" data-i="wifi-off"></svg><span>Sem internet. Dados de hoje, 14:05.</span><button class="botao botao-terciario" type="button">Tentar de novo</button></div></figure>
+          <figure><figcaption>Voltou</figcaption><div class="connection-banner" data-state="online" role="status"><svg class="icone" data-i="wifi"></svg><span>Conectado de novo. Dados atualizados.</span></div></figure>
+          <figure><figcaption>Sincronização</figcaption><div class="pilha" style="gap:0"><span class="sync-status"><svg class="icone" data-i="device-mobile"></svg>Salvo no aparelho</span><span class="sync-status" data-state="busy"><svg class="icone" data-i="refresh"></svg>Sincronizando…</span><span class="sync-status" data-state="ok"><svg class="icone" data-i="cloud-check"></svg>Sincronizado às 14:05</span><span class="sync-status" data-state="error"><svg class="icone" data-i="cloud-off"></svg>Não sincronizou <button class="botao botao-terciario" type="button">Tentar de novo</button></span></div></figure>
+          <figure><figcaption>Erro de rede (tela)</figcaption><div class="vazio-simples" style="padding:var(--space-4) 0"><svg class="icone" data-i="cloud-off"></svg><strong>Não deu para carregar</strong><span>Confira a internet. Nada do que você fez foi perdido.</span><button class="botao" type="button">Tentar de novo</button></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: puxe a lista para baixo, ou use o botão</h4>
+        <div class="am-kit-lado am-kit-exemplo" id="kx-con">
+          <div class="pilha" style="max-width:380px;width:100%">
+            <div class="connection-banner" id="kx-con-banner" hidden role="status"><svg class="icone" data-i="wifi-off"></svg><span>Sem internet. Dados de hoje, <b id="kx-con-hora1">14:05</b>.</span><button class="botao botao-terciario" type="button" id="kx-con-tentar">Tentar de novo</button></div>
+            <div class="filter-summary" style="margin:0"><span class="sync-status" data-state="ok" id="kx-con-sync"><svg class="icone" data-i="cloud-check"></svg>Atualizado às <b id="kx-con-hora2">14:05</b></span><button class="botao botao-terciario" type="button" id="kx-con-atualizar"><svg class="icone" data-i="refresh"></svg><span>Atualizar</span></button></div>
+            <div class="pull-area" id="kx-pull"><span class="pull-indicator"><svg class="icone" data-i="refresh"></svg></span><div class="pull-content"><ul class="action-list"><li class="action-row"><div class="front"><span class="meta"><strong>Pedido 1042</strong><small>Saiu para entrega</small></span></div></li><li class="action-row"><div class="front"><span class="meta"><strong>Pedido 1041</strong><small>Entregue às 13:20</small></span></div></li><li class="action-row"><div class="front"><span class="meta"><strong>Pedido 1039</strong><small>Entregue às 11:02</small></span></div></li></ul></div></div>
+          </div>
+          <label class="escolha"><input type="checkbox" class="interruptor" id="kx-con-off"><span>Simular sem internet</span></label>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-mapa">
+        <h3>Mapa e rota <span class="am-regra" title="U15: o resumo e a ação principal (Navegar) ficam na folha de baixo, ao alcance do polegar.">U15</span><span class="am-regra" title="U20: calcular a ordem mostra o progresso e Cancelar.">U20</span><span class="am-regra" title="U28: a ordem das paradas muda arrastando ou pelo menu ⋮.">U28</span><span class="am-regra" title="U4: Otimizar troca a ordem e oferece Desfazer.">U4</span></h3>
+        <p>As peças que um app de rotas reaproveita: contêiner de mapa com controles de 48 dp, marcadores numerados na ordem da rota (a partida tem ícone e a cor de ação), a sua posição em azul, a lista de paradas reordenável e o resumo da rota. O app completo está em <a href="#app-rotas">Apps no celular › Rotas</a>. <span class="am-usado">Serve a: rotas de entrega, visitas técnicas, Ferramentas (localização, medir distância), apoio ao trabalho em campo.</span></p>
+        <div class="am-kit-estados am-kit-estados-largo">
+          <figure><figcaption>Marcadores</figcaption><div class="am-marcadores"><span class="map-marker" data-kind="start" style="position:relative;margin:0"><svg class="icone" data-i="home"></svg></span><span class="map-marker" data-kind="stop" style="position:relative;margin:0"><span>1</span></span><span class="map-marker" data-kind="stop" aria-pressed="true" style="position:relative;margin:0"><span>2</span></span><span class="map-marker" data-kind="done" style="position:relative;margin:0"><svg class="icone" data-i="check"></svg></span><span class="map-me" style="position:relative;margin:0 12px"></span></div><small class="am-nota">Partida · parada · selecionada · feita · você</small></figure>
+          <figure><figcaption>Resumo da rota</figcaption><div class="route-summary"><div><strong>12,4 km</strong><small>distância</small></div><div><strong>38 min</strong><small>sem trânsito</small></div><div><strong>4</strong><small>paradas</small></div></div><span class="route-saving"><svg class="icone" data-i="trending-down"></svg>3,2 km a menos que a ordem digitada</span></figure>
+          <figure><figcaption>Calculando</figcaption><div class="progresso-grupo" style="min-width:220px"><div class="progresso-legenda"><span>Calculando a melhor ordem</span><span>3 de 5</span></div><progress class="progresso" value="60" max="100"></progress><button class="botao botao-terciario" type="button" style="justify-self:start">Cancelar</button></div></figure>
+          <figure><figcaption>Sem internet</figcaption><div class="connection-banner" role="status" style="max-width:280px"><svg class="icone" data-i="wifi-off"></svg><span>Mapa sem atualizar. A rota usa distâncias em linha reta.</span></div></figure>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-graficos">
+        <h3>Gráficos comuns com as paletas <span class="am-regra" title="P3: pouca tinta; cor só para separar séries ou mostrar intensidade.">P3</span><span class="am-regra" title="P2: título com período e unidade.">P2</span><span class="am-regra" title="U29: cada gráfico tem a tabela equivalente para leitor de tela.">U29</span></h3>
+        <p>Qual paleta usar: <strong>categórica</strong> para séries sem ordem (linhas e barras de categorias, rosca), <strong>sequencial</strong> para intensidade (mapa de calor), <strong>divergente</strong> para acima ou abaixo de uma referência. A rosca vai até 5 fatias e o resto vira "Outros". Valores vão direto no gráfico ou na legenda; cor nunca é a única pista. <span class="am-usado">Serve a: finanças, estoque, painéis de monitoramento, Minijogos (estatísticas), Ferramentas (sensores ao longo do tempo).</span></p>
+        <div class="am-kit-graficos" id="kx-graficos"></div>
+        <h4 class="am-sub">Estados de um gráfico</h4>
+        <div class="am-kit-estados am-kit-estados-largo">
+          <figure><figcaption>Carregando</figcaption><div class="chart-card" style="width:100%"><span class="esqueleto esqueleto-texto" style="width:50%"></span><span class="esqueleto" style="height:110px"></span></div></figure>
+          <figure><figcaption>Sem dados</figcaption><div class="chart-card" style="width:100%"><div class="chart-state"><svg class="icone" data-i="chart-bar-off"></svg><strong>Nenhum gasto em novembro</strong><span>Os gastos lançados aparecem aqui.</span></div></div></figure>
+          <figure><figcaption>Erro</figcaption><div class="chart-card" style="width:100%"><div class="chart-state"><svg class="icone" data-i="alert-triangle" style="color:var(--feedback-warning-foreground)"></svg><strong>Não deu para montar o gráfico</strong><button class="botao" type="button">Tentar de novo</button></div></div></figure>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-metricas">
+        <h3>Métricas com tendência e meta <span class="am-regra" title="P2: todo número com comparação, período ou meta.">P2</span><span class="am-regra" title="P4: precisão adequada (R$ 1.120, não R$ 1.119,87, num resumo).">P4</span><span class="am-regra" title="U14 e 11.7: a seta e o sinal dizem a direção; a cor só reforça.">U14</span></h3>
+        <p>Número grande com contexto: variação contra o período anterior (seta, sinal e cor dizendo se é bom ou ruim, que depende da métrica), minigráfico de tendência e meta. Dado antigo mostra de quando é. <span class="am-usado">Serve a: finanças, painéis, estoque (giro), Minijogos (recordes), apoio ao trabalho (orçado × gasto).</span></p>
+        <div class="am-kit-metricas">
+          <div class="metric-trend"><small>Gastos em dezembro</small><strong>R$ 1.120</strong><span class="trend" data-good="true"><svg class="icone" data-i="arrow-down-right"></svg>−12% que novembro</span><svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,8 20,12 40,10 60,18 80,16 100,22 120,24" fill="none" stroke="var(--primitive-chart-categorical-1)" stroke-width="2"/></svg></div>
+          <div class="metric-trend"><small>Itens abaixo do mínimo</small><strong>3</strong><span class="trend" data-good="false"><svg class="icone" data-i="arrow-up-right"></svg>+2 desde segunda</span><svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,26 20,26 40,24 60,24 80,18 100,14 120,12" fill="none" stroke="var(--primitive-chart-categorical-2)" stroke-width="2"/></svg></div>
+          <div class="metric-trend"><small>Orçamento da obra</small><strong>R$ 8.400</strong><div class="goal"><progress class="progresso" value="70" max="100" aria-label="70% do orçamento"></progress><span>70% de R$ 12.000 · faltam R$ 3.600</span></div></div>
+          <div class="metric-trend"><small>Entregas hoje</small><strong>14</strong><span class="trend" data-good="neutral"><svg class="icone" data-i="arrow-right"></svg>igual a ontem</span></div>
+          <div class="metric-trend" data-state="stale"><small>Temperatura do servidor</small><strong>41 °C</strong><span class="sync-status"><svg class="icone" data-i="clock"></svg>há 3 dias · sem conexão</span></div>
+          <div class="metric-trend"><small>Recorde no Sudoku</small><strong><span class="esqueleto esqueleto-texto" style="width:90px;height:28px;display:block"></span></strong><span class="am-nota">Carregando</span></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-propostas">
+        <h3>Ainda não implementados (prioridade média e baixa)</h3>
+        <p>Estes itens estão propostos nas seções 22.3 e 22.4 da especificação e esperam decisão: tabela editável, inventário com código de barras, histórico com desfazer, cronômetro e temporizador, contador grande por jogador, resultado de cálculo copiável, primeira utilização, importar e exportar (backup), compartilhar, salvamento automático com indicador, metas com anel, leitura de código QR, entrada por expressão (2,5 × 3), seletor de jogador e cor, lembretes, assinatura e desenho livre.</p>
+      </div>
+    </section>
+
     <!-- ====================================================== PRINCÍPIOS (só 2.0) -->
     <section class="am-capitulo so-v2i" id="principios">
       <h2>Princípios de produto</h2>
@@ -497,7 +703,7 @@
     <!-- ====================================================== APPS -->
     <section class="am-capitulo" id="apps">
       <h2>Apps no celular</h2>
-      <p class="am-intro">Quatro apps simulados com telas reais. Os botões embaixo de cada celular trocam a tela; dentro dela, a navegação também funciona. A tela aberta continua a mesma quando você troca a versão.</p>
+      <p class="am-intro"><span class="so-atual">Quatro apps</span><span class="so-v2i">Cinco apps</span> simulados com telas reais. Os botões embaixo de cada celular trocam a tela; dentro dela, a navegação também funciona. A tela aberta continua a mesma quando você troca a versão.</p>
       <div class="am-celulares">
 
         <!-- ============ MINIJOGOS ============ -->
@@ -507,10 +713,10 @@
             <div data-am-tela="inicio" class="am-ativa">
               <header class="barra-superior barra-centro"><div class="contexto"><h1>Minijogos</h1></div><button class="botao botao-terciario botao-icone" aria-label="Buscar" type="button"><svg class="icone" data-i="search"></svg></button></header>
               <div class="tela-conteudo">
-                <button class="am-continuar so-v2i" type="button" data-am-ir="partida"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="am-continuar-texto"><strong>Continuar Sudoku</strong><small>Médio · 04:12 · recorde 3:41</small></span><span class="am-continuar-play" aria-hidden="true"><svg class="icone" data-i="player-play"></svg></span><span class="am-regra am-regra-canto" style="top:-8px" title="J4: do ícone à partida em dois toques. J2: a tela inicial mostra sinais de vida (partida em andamento, recorde).">J4 J2</span></button>
-                <div class="secao-tela"><h2 class="titulo-secao">Jogados por último</h2>
+                <div class="secao-tela"><h2 class="titulo-secao">Jogados por último <span class="am-regra so-v2i" title="J4: a partida em andamento volta em um toque. J2: a tela inicial mostra sinais de vida, sem um bloco a mais.">J4 J2</span></h2>
                   <div class="atalhos-recentes">
-                    <button class="atalho" data-am-ir="preparo" type="button"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="atalho-nome">Sudoku</span></button>
+                    <button class="atalho am-andamento so-v2i" data-am-ir="partida" type="button" aria-label="Sudoku: partida em andamento, continuar"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo)"><svg class="icone" data-i="grid-dots"></svg><span class="am-andamento-selo" aria-hidden="true"><svg class="icone" data-i="player-play"></svg></span></span><span class="atalho-nome">Sudoku</span><span class="am-andamento-texto" aria-hidden="true">Continuar</span></button>
+                    <button class="atalho so-atual" data-am-ir="preparo" type="button"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="atalho-nome">Sudoku</span></button>
                     <button class="atalho" type="button"><span class="quadro-icone" data-categoria="teal" style="--cor-categoria:var(--teal)"><svg class="icone" data-i="abc"></svg></span><span class="atalho-nome">Termo</span></button>
                     <button class="atalho" type="button"><span class="quadro-icone" data-categoria="bronze" style="--cor-categoria:var(--bronze)"><svg class="icone" data-i="cards"></svg></span><span class="atalho-nome">Paci­ência</span></button>
                     <button class="atalho" type="button"><span class="quadro-icone" data-categoria="lima" style="--cor-categoria:var(--lima)"><svg class="icone" data-i="world"></svg></span><span class="atalho-nome">Bandei­ras</span></button>
@@ -594,7 +800,7 @@
                   <div class="linha-config"><svg class="icone" data-i="info-circle"></svg><span class="linha-texto"><span class="linha-titulo">Versão</span></span><span class="linha-valor">0.24.1</span></div>
                   <button class="linha-config" type="button" data-am-ir="creditos"><svg class="icone" data-i="license"></svg><span class="linha-texto"><span class="linha-titulo">Créditos e licenças</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
               </div>
-              <div class="so-v2i"><div class="resultado-fundo" hidden data-am-popup data-tipo="neutro"><div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="am-apagar-t"><h2 id="am-apagar-t">Apagar todo o progresso?</h2><p>Partidas, recordes e preferências deste aparelho serão apagados. Isso não pode ser desfeito.</p><div class="grupo-acoes"><button class="botao" type="button" data-am-fechar-popup autofocus>Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button" data-am-fechar-popup>Apagar progresso</button></div></div></div></div>
+              <div class="so-v2i"><div class="resultado-fundo" hidden data-am-popup data-tipo="neutro"><div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="am-apagar-t"><h2 id="am-apagar-t">Apagar todo o progresso?</h2><p>Partidas, recordes e preferências deste aparelho serão apagados. Isso não pode ser desfeito.</p><div class="grupo-acoes"><button class="botao" type="button" data-am-fechar-popup data-am-foco>Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button" data-am-fechar-popup>Apagar progresso</button></div></div></div></div>
             </div>
             <div data-am-tela="creditos">
               <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="mais" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Sobre o app</h1></div></header>
@@ -613,7 +819,7 @@
               <a href="#apps" data-am-ir="mais"><span class="marca-icone"><svg class="icone" data-i="dots"></svg></span>Mais</a>
             </nav>
           </div><div class="am-barra-sistema"></div></div></div>
-          <ul class="am-regras-lista so-v2i"><li><span class="am-regra">J4 J2</span><span>"Continuar Sudoku" no topo da tela inicial: volta à partida em um toque e mostra o recorde.</span></li><li><span class="am-regra">J2</span><span>Cartões de jogo entram com um movimento curto ao abrir a tela (some com "reduzir animações").</span></li><li><span class="am-regra">U14</span><span>Nomes de categoria inteiros em até 2 linhas ("Conhecimento e memória" não é mais cortado).</span></li><li><span class="am-regra">U2</span><span>"Todos os jogos" deixou de ser primário: a ação principal da tela é escolher um jogo.</span></li><li><span class="am-regra">U4 J6</span><span>Na partida, Recomeçar executa e mostra Desfazer.</span></li><li><span class="am-regra">U4</span><span>Em Mais, "Apagar todo o progresso" abre a confirmação com a consequência; o foco começa em Cancelar (U16).</span></li></ul>
+          <ul class="am-regras-lista so-v2i"><li><span class="am-regra">J4 J2</span><span>Em "Jogados por último", o Sudoku não terminado tem o selo ▶ e "Continuar": um toque volta à partida.</span></li><li><span class="am-regra">J2</span><span>Cartões de jogo entram com um movimento curto ao abrir a tela (some com "reduzir animações").</span></li><li><span class="am-regra">U14</span><span>Nomes de categoria inteiros em até 2 linhas ("Conhecimento e memória" não é mais cortado).</span></li><li><span class="am-regra">U2</span><span>"Todos os jogos" deixou de ser primário: a ação principal da tela é escolher um jogo.</span></li><li><span class="am-regra">U4 J6</span><span>Na partida, Recomeçar executa e mostra Desfazer.</span></li><li><span class="am-regra">U4</span><span>Em Mais, "Apagar todo o progresso" abre a confirmação com a consequência; o foco começa em Cancelar (U16).</span></li></ul>
           <div class="am-telas" data-am-botoes></div>
         </div>
 
@@ -797,6 +1003,69 @@
             </nav>
           </div><div class="am-barra-sistema"></div></div></div>
           <ul class="am-regras-lista so-v2i"><li><span class="am-regra">E5</span><span>Abas roláveis esmaecem na borda, mostrando que há mais assuntos.</span></li><li><span class="am-regra">E3</span><span>O artigo mostra a hora da atualização e o tempo de leitura.</span></li></ul>
+          <div class="am-telas" data-am-botoes></div>
+        </div>
+
+        <!-- ============ ROTAS (só 2.0) ============ -->
+        <div class="am-app so-v2i" data-am-app="rotas" id="app-rotas">
+          <h4>Rotas</h4><p>Partida e várias paradas; o app calcula a ordem mais curta passando por todas. Mapa, marcadores, lista reordenável, resumo e os estados de espera, vazio e sem internet.</p>
+          <div class="am-celular"><div class="am-tela"><div class="tela-app">
+            <div data-am-tela="inicio" class="am-ativa" data-sem-nav>
+              <div class="map-view am-rota-mapa" data-am-mapa><svg class="map-base" data-am-mapa-base viewBox="0 0 300 330" preserveAspectRatio="none" aria-hidden="true"></svg><div class="map-controls"><button type="button" aria-label="Aproximar"><svg class="icone" data-i="plus"></svg></button><button type="button" aria-label="Afastar"><svg class="icone" data-i="minus"></svg></button><button type="button" aria-label="Centralizar na minha posição"><svg class="icone" data-i="current-location"></svg></button></div><span class="map-attrib">Mapa ilustrativo</span></div>
+              <div class="am-rota-folha">
+                <span class="folha-alca" aria-hidden="true"></span>
+                <div class="route-summary" data-am-rota-resumo></div>
+                <span class="route-saving" data-am-rota-economia hidden><svg class="icone" data-i="trending-down"></svg><span></span></span>
+                <div class="am-rota-acoes"><button class="botao" type="button" data-rota="otimizar" style="flex:1"><svg class="icone" data-i="route"></svg><span>Otimizar ordem</span></button><button class="botao botao-primario" type="button" style="flex:1" aria-label="Navegar: abre a rota no app de mapas"><svg class="icone" data-i="navigation"></svg><span>Navegar</span></button></div>
+                <ol class="route-stops" data-am-rota-lista aria-label="Paradas na ordem da rota"></ol>
+                <button class="botao botao-terciario" type="button" data-am-ir="adicionar" style="justify-self:start"><svg class="icone" data-i="plus"></svg><span>Adicionar parada</span></button>
+                <label class="linha-config" style="padding-inline:0"><svg class="icone" data-i="arrow-back-up"></svg><span class="linha-texto"><span class="linha-titulo">Voltar à partida</span><span class="linha-descricao">Termina a rota no depósito</span></span><input class="interruptor" type="checkbox" role="switch" data-rota="volta"></label>
+              </div>
+            </div>
+            <div data-am-tela="adicionar" data-sem-nav>
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="inicio" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Adicionar parada</h1></div></header>
+              <div class="tela-conteudo">
+                <div class="busca"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" value="farm" aria-label="Endereço ou lugar"></div>
+                <div class="lista-config" style="margin-top:var(--space-3)">
+                  <button class="linha-config" type="button" data-rota="add"><svg class="icone" data-i="map-pin"></svg><span class="linha-texto"><span class="linha-titulo"><b>Farm</b>ácia Vida</span><span class="linha-descricao">Rua Sete de Setembro, 210 · 1,1 km</span></span></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="map-pin"></svg><span class="linha-texto"><span class="linha-titulo"><b>Farm</b>ácia do Povo</span><span class="linha-descricao">Av. Brasil, 1550 · 3,4 km</span></span></button>
+                </div>
+                <h2 class="titulo-secao" style="margin-top:var(--space-6)">Outros jeitos</h2>
+                <div class="lista-config">
+                  <button class="linha-config" type="button"><svg class="icone" data-i="hand-finger"></svg><span class="linha-texto"><span class="linha-titulo">Marcar no mapa</span><span class="linha-descricao">Toque e segure no ponto</span></span></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="clipboard"></svg><span class="linha-texto"><span class="linha-titulo">Colar lista de endereços</span><span class="linha-descricao">Um por linha</span></span></button>
+                </div>
+              </div>
+            </div>
+            <div data-am-tela="calculando" data-sem-nav>
+              <div class="map-view am-rota-mapa" data-am-mapa data-state="loading"><svg class="map-base" data-am-mapa-base viewBox="0 0 300 330" preserveAspectRatio="none" aria-hidden="true"></svg><span class="map-attrib">Mapa ilustrativo</span></div>
+              <div class="am-rota-folha">
+                <span class="folha-alca" aria-hidden="true"></span>
+                <div class="progresso-grupo" role="status"><div class="progresso-legenda"><span>Calculando a melhor ordem</span><span data-am-rota-prog>0 de 24</span></div><progress class="progresso" max="100" value="0" data-am-rota-barra></progress></div>
+                <p class="texto-2" style="margin:0">Comparando todas as ordens possíveis das paradas. Leva poucos segundos e funciona sem internet.</p>
+                <button class="botao" type="button" data-rota="cancelar" style="justify-self:start">Cancelar</button>
+              </div>
+            </div>
+            <div data-am-tela="vazio" data-sem-nav>
+              <div class="map-view am-rota-mapa" data-am-mapa data-vazio><svg class="map-base" data-am-mapa-base viewBox="0 0 300 330" preserveAspectRatio="none" aria-hidden="true"></svg><span class="map-me" style="left:50%;top:50%"></span><span class="map-attrib">Mapa ilustrativo</span></div>
+              <div class="am-rota-folha">
+                <span class="folha-alca" aria-hidden="true"></span>
+                <div class="vazio-simples" style="padding:var(--space-2) 0"><svg class="icone" data-i="route"></svg><strong>Monte sua rota</strong><span>Marque a partida e as paradas. A ordem mais curta é calculada no aparelho.</span></div>
+                <button class="botao botao-primario" type="button" data-am-ir="inicio"><svg class="icone" data-i="current-location"></svg><span>Partir daqui</span></button>
+                <button class="botao" type="button" data-am-ir="adicionar">Digitar endereço</button>
+              </div>
+            </div>
+            <div data-am-tela="semrede" data-sem-nav>
+              <div class="map-view am-rota-mapa" data-am-mapa data-state="offline"><svg class="map-base" data-am-mapa-base viewBox="0 0 300 330" preserveAspectRatio="none" aria-hidden="true"></svg><span class="map-attrib">Mapa salvo em 09/12</span></div>
+              <div class="am-rota-folha">
+                <span class="folha-alca" aria-hidden="true"></span>
+                <div class="connection-banner" role="status"><svg class="icone" data-i="wifi-off"></svg><span>Sem internet. A rota usa distâncias em linha reta.</span></div>
+                <div class="route-summary" data-am-rota-resumo></div>
+                <button class="botao" type="button" data-am-ir="inicio"><svg class="icone" data-i="refresh"></svg><span>Tentar de novo</span></button>
+              </div>
+            </div>
+          </div><div class="am-barra-sistema"></div></div></div>
+          <ul class="am-regras-lista so-v2i"><li><span class="am-regra">U15 U16</span><span>Resumo e Navegar (primário, à direita) na folha de baixo, ao alcance do polegar.</span></li><li><span class="am-regra">U28</span><span>Paradas reordenam pela alça ⠿ (dedo, mouse ou setas) ou pelo menu ⋮.</span></li><li><span class="am-regra">U20 U4</span><span>Otimizar mostra o progresso com Cancelar; depois, a nova ordem vem com Desfazer.</span></li><li><span class="am-regra">U21</span><span>Rota vazia ensina o que fazer e oferece dois caminhos.</span></li><li><span class="am-regra">U1 P2</span><span>Sem internet, o mapa fica cinza, diz de quando é e o cálculo continua em linha reta.</span></li></ul>
           <div class="am-telas" data-am-botoes></div>
         </div>
       </div>

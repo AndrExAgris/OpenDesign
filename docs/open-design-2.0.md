@@ -1,9 +1,9 @@
 # Open Design 2.0
 ## Especificação geral do Design System
 
-**Versão:** 2.0, revisão 2.0.4 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
+**Versão:** 2.0, revisão 2.0.5 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
 
-**Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19, as notas de pesquisa na seção 20 e as regras de produto e usabilidade na seção 21.
+**Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19, as notas de pesquisa na seção 20 as regras de produto e usabilidade na seção 21 e os componentes para apps na seção 22.
 
 **Objetivo:** Estabelecer uma linguagem visual e funcional compartilhada entre os projetos Web e Android, mantendo consistência, acessibilidade, personalização e flexibilidade para diferentes tipos de aplicação.
 
@@ -1479,6 +1479,7 @@ Situação depois da revisão 2.0.3 (a revisão geral, com o que ainda falta, es
 | Light Theme | Fora do escopo ativo | — |
 | OLED | Opção de base preta (2.0.2), confirmada | 3.2 |
 | Regras de produto e usabilidade | Criadas em 2.0.4; conflitos em aberto | 21.9 |
+| Componentes para apps | Alta implementada em 2.0.5; média e baixa à espera de decisão | 22.3, 22.4 |
 
 Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
 
@@ -1526,6 +1527,33 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 ---
 
 # 19. Registro de mudanças
+
+## 2.0.5 (dezembro de 2026): componentes para apps e site em um arquivo
+
+- **Seção 22 nova.** Componentes reutilizáveis entre apps, levantados a partir dos apps que existem (Minijogos, Ferramentas, Assistente de Tabuleiro) e dos prováveis (apoio ao trabalho, rotas, finanças, painel de monitoramento). Os 12 de prioridade alta estão implementados em `v2/componentes-2.0.css`:
+  - número com unidade;
+  - quantidade com − e +;
+  - data e hora;
+  - foto, arquivo e câmera;
+  - filtros e ordenação;
+  - lista com ações;
+  - assistente passo a passo;
+  - permissão explicada;
+  - sem internet e sincronização;
+  - mapa e rota;
+  - gráficos comuns;
+  - métricas com tendência.
+
+  Os de prioridade média e baixa estão em 22.3 e 22.4, à espera de decisão.
+- **Site de amostra (só na 2.0):**
+  - Capítulo "Componentes para apps", com exemplo funcionando e todos os estados de cada componente.
+  - Quinto app no celular, Rotas: mapa, paradas reordenáveis e otimização com Desfazer.
+- **Ajustes no site (2.0):**
+  - O cartão de categoria mostra hover e toque de verdade. O fundo da 2.0 apagava a camada de estado; corrigido em `tema-2.0.css`.
+  - A partida em andamento do Minijogos saiu do bloco separado e foi para "Jogados por último", com selo ▶ e "Continuar".
+  - "Conhecimento e memória" não é mais cortado.
+- **U14 ajustada:** rótulo fixo do app (categoria, botão, aba) não leva reticências. Quebra em até 3 linhas, com hífen, e o cartão cresce. Reticências só para conteúdo variável, como títulos e nomes de arquivo.
+- **Site em um único arquivo:** `site/open-design-site.html`, gerado por `scripts/gerar-site-unico.py`. Abre com dois cliques, sem servidor e sem internet, com fontes, ícones, CSS e JavaScript embutidos. O lado a lado passou a sincronizar por `postMessage`, para funcionar também em `file://`.
 
 ## 2.0.4 (dezembro de 2026): princípios de produto e usabilidade
 
@@ -1777,10 +1805,11 @@ As regras gerais de 21.3 a 21.6 aplicam estas ideias. O resumo serve para justif
 - Fazer:
   - Conteúdo alinhado à esquerda numa margem comum; números alinhados à direita em colunas.
   - Centralizar só telas de foco único (jogo, resultado, estado vazio).
-  - Rótulos e nomes inteiros: até 2 linhas com quebra de palavra; se ainda assim não couber, reticências e o texto completo na dica e no nome acessível.
+  - Rótulos fixos do app (categoria, botão, aba, item de menu) sempre inteiros: até 3 linhas, quebrando a palavra com hífen, e o cartão cresce (2.0.5).
+  - Reticências só para conteúdo variável (título de notícia, nome de arquivo, endereço), com o texto completo na dica e no nome acessível.
 - Não fazer: listas ou formulários centralizados; nome cortado no meio sem reticências; diminuir a fonte para caber.
 - Fonte: Gestalt (continuidade); seção 9.2; WCAG 1.4.10 (reflow sem perda de conteúdo).
-- Verificar: nenhum texto termina cortado sem "…"; testar com a fonte do sistema em 130%.
+- Verificar: nenhum rótulo fixo cortado; nenhum conteúdo variável cortado sem "…"; testar com a fonte do sistema em 130%.
 
 **U15. A ação principal ao alcance do polegar; a perigosa, longe dela.**
 - Fazer:
@@ -2132,7 +2161,7 @@ Antes de publicar uma versão, conferir:
 4. Voltar do sistema funciona em todas as telas (U5, U24).
 5. Campos com rótulo visível, teclado certo e validação ao sair (U6, U23).
 6. Ação principal na metade de baixo no celular; destrutiva longe dela (U15).
-7. Nenhum texto cortado sem reticências; fonte em 200% sem quebrar (U14, U31).
+7. Nenhum rótulo fixo cortado, e conteúdo variável cortado só com reticências; fonte em 200% sem quebrar (U14, U31).
 8. Área de toque de 48 dp ou 44 px (U18).
 9. Atraso de 3 s mostra indicador; de 15 s, progresso e Cancelar (U20).
 10. Toda lista com estado vazio, sem resultado e erro (U21).
@@ -2170,3 +2199,284 @@ Antes de publicar uma versão, conferir:
 - LGPD, Lei 13.709/2018, art. 5º, XII.
 
 Ressalva: as buscas confirmaram as ideias centrais de cada fonte, mas nem sempre o texto completo. Os números de Hoober e as faixas de tempo de carregamento por tipo de indicador vêm de resumos secundários e foram usados como referência, não como norma.
+
+---
+
+# 22. Componentes para apps
+
+Incluída na revisão 2.0.5. A seção 8 descreve os componentes básicos de qualquer interface. Esta seção junta o que **vários apps** vão reaproveitar: entrada de dados com unidade, listas com ações, mapas, fluxos e estados de conexão. O que só faz sentido num projeto (o mapa de um jogo de território, por exemplo) fica no próprio projeto.
+
+Todos seguem as regras da seção 21; o código de cada regra aparece entre parênteses. CSS em `v2/componentes-2.0.css`, com nomes de classe em inglês (como os tokens). Exemplos funcionando no site de amostra, capítulo "Componentes para apps" (só na 2.0), e no app Rotas.
+
+## 22.1 Apps considerados
+
+A lista partiu dos apps que já existem e dos prováveis:
+
+| App | Situação | O que pede |
+|---|---|---|
+| Minijogos | existe | contadores, recordes, estatísticas, jogadores |
+| Ferramentas | existe | números com unidade, câmera, permissões explicadas, sensores ao longo do tempo |
+| Assistente de Tabuleiro | existe | quantidade com − e +, placares, cronômetro, jogadores e cores |
+| Apoio ao trabalho (materiais, área, estoque, textos) | provável | números com unidade, assistente passo a passo, estoque com mínimo, fotos, tabela editável |
+| Rotas e entregas | provável | mapa, marcadores, lista de paradas reordenável, resumo, localização, sem internet |
+| Finanças e controle pessoal | provável | data, valores, filtros, gráficos, metas, importar e exportar |
+| Painel de monitoramento (servidores, nobreak) | provável | métricas com tendência, gráficos, dados desatualizados, sincronização |
+| Leitor e listas de leitura | existe no site | sem internet, atualizar, salvos |
+
+## 22.2 Prioridade alta (implementados)
+
+Implementados no site de amostra (2.0) com exemplo e todos os estados.
+
+### 22.2.1 Número com unidade
+
+- Para quê: medidas, valores e quantidades com unidade.
+- Serve a: apoio ao trabalho, Ferramentas, finanças, rotas.
+- Anatomia:
+  - Rótulo fora do campo.
+  - Número alinhado à direita, com algarismos tabulares.
+  - Unidade fixa à direita, separada por um divisor. Quando dá para trocar, a unidade vira uma lista no próprio campo.
+- Comportamento:
+  - Abre o teclado decimal (`inputmode="decimal"`) e aceita vírgula ou ponto (U6).
+  - Sem limite de caracteres que corte o valor.
+  - Valida a faixa e diz qual é: "Use até 50 m" (U10).
+  - O resultado calculado aparece num campo somente leitura (borda tracejada) ou numa linha de resultado no container da família, que muda enquanto se digita (F3).
+- Estados: vazio, preenchido, foco, unidade trocável, erro, calculado (somente leitura), desabilitado.
+- Classes: `.unit-field`, `.unit`, `.result-line`.
+
+### 22.2.2 Quantidade com − e +
+
+- Para quê: inteiros pequenos (estoque, placar, porções, jogadores).
+- Serve a: estoque, Assistente de Tabuleiro, Minijogos, pedidos, receitas.
+- Anatomia: botões de 48 dp nos dois lados (U18) e o número no meio, que também aceita digitação. Há uma variante compacta, de 40 dp, para listas densas, onde a linha toda continua com 48 dp ou mais.
+- Comportamento:
+  - Um toque muda e outro desfaz, sem confirmação (F4).
+  - Segurar repete: começa depois de 400 ms e avança a cada 90 ms.
+  - No limite, o botão fica desabilitado e o limite aparece embaixo: "Mínimo: 0", "Até 6 jogadores" (F5).
+  - Abaixo do mínimo de estoque, a linha avisa com ícone e texto, não só com cor.
+- Estados: normal, hover, no mínimo, no máximo, compacto, desabilitado.
+- Classes: `.stepper`, `.stepper-compact`.
+
+### 22.2.3 Data e hora
+
+- Para quê: prazos, lançamentos, validade, agendamento.
+- Serve a: finanças, estoque, rotas, agenda, apoio ao trabalho.
+- Anatomia:
+  - Campo DD/MM/AAAA com botão de calendário.
+  - O calendário começa na segunda.
+  - Hoje tem contorno no acento, e o dia escolhido fica preenchido com a cor de ação.
+  - O que não pode ser escolhido fica riscado e desabilitado.
+  - Atalhos "Hoje", "Amanhã" e "Próxima segunda" (U8).
+  - Hora em campo de 24 h, com horas e minutos separados.
+- Comportamento:
+  - As barras entram sozinhas enquanto se digitam os números (U6).
+  - Abaixo do campo, a data escolhida aparece por extenso ("Segunda-feira, 14 de dezembro").
+  - Erros específicos:
+    - Data que não existe: "Fevereiro de 2027 tem 28 dias".
+    - Fora do limite: "A entrega precisa ser de hoje em diante".
+    - Dia fechado: "Domingo não tem entrega. Escolha sábado ou segunda".
+  - Leitor de tela: cada dia tem nome completo ("Segunda-feira, 14 de dezembro"), e os indisponíveis dizem por quê (U29).
+- Estados: vazio, preenchido, data que não existe, fora do limite, desabilitado, calendário aberto, hora.
+- Classes: `.date-field`, `.calendar`, `.calendar-grid`, `.calendar-quick`, `.time-field`.
+
+### 22.2.4 Foto, arquivo e câmera
+
+- Para quê: anexar foto ou documento, capturar com a câmera.
+- Serve a: apoio ao trabalho (fotos da obra, nota fiscal), estoque, finanças (recibo), Ferramentas (leitura de texto e código).
+- Anatomia:
+  - Área tracejada com dois caminhos explícitos, "Tirar foto" e "Escolher arquivo", e os formatos e o limite escritos.
+  - Arrastar é atalho, nunca o único jeito (U28).
+  - Depois de escolher, o arquivo vira um item com miniatura, nome, tamanho e estado.
+- Comportamento:
+  - Envio com barra de progresso e Cancelar (U20).
+  - Concluído mostra a hora.
+  - Remover executa e mostra Desfazer (U4).
+  - Arquivo grande demais diz o tamanho, o limite e o que fazer (U10).
+  - O visor da câmera tem a moldura do que enquadrar, o obturador de 64 dp no centro, Fechar e flash.
+  - Câmera bloqueada: oferece a galeria e "Permitir câmera" (ver 22.2.8).
+- Estados: vazio, arrastando por cima, enviando, concluído, erro, visor da câmera, sem permissão.
+- Classes: `.file-drop`, `.file-item`, `.thumb`, `.camera-view`.
+
+### 22.2.5 Filtros e ordenação
+
+- Para quê: reduzir listas longas.
+- Serve a: estoque, finanças, Ferramentas (mais de 150 itens), Minijogos, qualquer lista longa.
+- Anatomia: busca no topo (U25), chips com os 3 ou 4 filtros mais usados (U9), a contagem de resultados e a ordenação na mesma linha.
+- Comportamento:
+  - Filtros de grupos diferentes se somam (E); dentro do mesmo grupo, valem juntos (OU).
+  - A contagem muda na hora e é anunciada (U1).
+  - Sem resultado, a tela diz quais filtros esvaziaram a lista e oferece Limpar filtros (U21).
+- Estados: sem filtro, com filtros, sem resultado.
+- Classes: `.filter-bar`, `.filter-summary` (com `.chip` e `.selecao`).
+
+### 22.2.6 Lista com ações: deslizar, reordenar, selecionar
+
+- Para quê: agir sobre itens de uma lista sem abrir cada um.
+- Serve a: rotas (ordem das paradas), estoque, tarefas e compras, Assistente de Tabuleiro (jogadores), finanças.
+- Deslizar:
+  - Para a direita arquiva (ação segura); para a esquerda exclui.
+  - Executa só depois de passar de 40% da largura. Antes disso, só mostra o que vai acontecer (U15).
+  - Excluir mostra Desfazer (U4).
+- Reordenar:
+  - Pela alça ⠿, com o dedo ou o mouse.
+  - Com o teclado: foco na alça e setas ↑ ↓, com a nova posição anunciada ("posição 2 de 5").
+- Selecionar:
+  - "Selecionar" troca as alças por caixas e mostra a barra de ações com a contagem.
+  - Agir em lote também mostra Desfazer.
+- Alternativa: o menu ⋮ de cada linha tem Mover para cima, Mover para baixo, Arquivar e Excluir (U28).
+- Estados: normal, deslizando para arquivar, deslizando para excluir, arrastando, selecionado, modo de seleção, lista vazia.
+- Classes: `.action-list`, `.action-row` (com `.behind`, `.front`, `.handle`, `.more`, `.check`), `.action-menu`, `.selection-bar`.
+
+### 22.2.7 Assistente passo a passo
+
+- Para quê: tarefas com mais de 5 campos que se dividem em grupos.
+- Serve a: apoio ao trabalho (orçamento), rotas (nova rota), primeira utilização, importar dados, finanças.
+- Anatomia:
+  - "Passo 2 de 4", com o título do passo como pergunta e a barra de passos.
+  - Uma pergunta, ou um grupo pequeno, por passo (U23).
+  - No rodapé:
+    - Voltar à esquerda e Continuar (primário) à direita (U16).
+    - No primeiro passo, "Salvar e sair" no lugar de Voltar.
+  - O último passo é a revisão, com Editar em cada grupo.
+- Comportamento:
+  - Validação ao Continuar, com resumo de erros no topo. Cada erro é um link que leva ao campo (GOV.UK, U10).
+  - Enter avança.
+  - Sair no meio guarda o rascunho.
+  - O foco vai para o título a cada passo.
+- Estados: primeiro passo, passo do meio, erro no passo, revisão, concluído.
+- Classes: `.wizard`, `.wizard-head`, `.wizard-steps`, `.wizard-body`, `.wizard-foot`, `.review-list`, `.error-summary`.
+
+### 22.2.8 Permissão explicada antes do pedido
+
+- Para quê: pedir câmera, localização, microfone ou notificações sem susto e sem perder quem recusa.
+- Serve a: rotas (localização), Ferramentas (câmera, microfone, sensores), foto e arquivo, lembretes.
+- Quando:
+  - Só quando a pessoa toca na função que precisa da permissão; nunca ao abrir o app (U22).
+  - Nunca pedir de novo sozinho depois de uma recusa.
+- Anatomia da explicação:
+  - Para que o app usa a permissão.
+  - O que não faz: só com o app aberto, nada sai do aparelho.
+  - O que acontece sem ela.
+  - "Agora não" como botão secundário, sem esconder nem diminuir (U32), e "Continuar" como primário.
+- Comportamento:
+  - Permitida: a função acontece e mostra o resultado.
+  - Negada: o caminho manual aparece no lugar ("Digite o endereço de partida"), com a opção de pedir de novo quando a pessoa quiser.
+  - Negada para sempre: diz onde ativar ("Configurações › Apps › Rotas › Permissões"), com "Abrir configurações" e o caminho manual (F5).
+- Estados: explicação, pedido do sistema, permitida, negada, negada para sempre.
+- Classes: `.permission-ask`. `.system-dialog` só simula a janela do Android no site.
+
+### 22.2.9 Sem internet, sincronização e atualizar
+
+- Para quê: deixar claro de quando são os dados e o que está salvo.
+- Serve a: rotas, Leitor, painéis, Ferramentas (as que usam internet), qualquer app com backup.
+- Sem internet:
+  - Uma faixa discreta no topo do conteúdo: "Sem internet. Dados de hoje, 14:05", com Tentar de novo (U1, P2).
+  - Não bloqueia a tela e não repete o aviso a cada toque.
+  - Ao voltar, avisa uma vez e some.
+- Sincronização, em quatro estados curtos:
+  - "Salvo no aparelho".
+  - "Sincronizando…".
+  - "Sincronizado às 14:05".
+  - "Não sincronizou", com Tentar de novo.
+- Atualizar:
+  - Puxar para baixo tem o botão Atualizar como alternativa (U28).
+  - O indicador gira só enquanto atualiza; com movimento reduzido, gira mais devagar.
+- Erro de rede em tela cheia: diz que nada foi perdido e oferece Tentar de novo (U10).
+- Estados: sem internet, voltou, os quatro de sincronização, atualizando, erro de rede.
+- Classes: `.connection-banner`, `.sync-status`, `.pull-area`, `.pull-indicator`, `.pull-content`.
+
+### 22.2.10 Mapa e rota
+
+- Para quê: marcar pontos, mostrar uma rota e a ordem das paradas.
+- Serve a: rotas e entregas, visitas técnicas, Ferramentas (localização, medir distância), trabalho em campo.
+- Contêiner de mapa:
+  - Controles de 48 dp no canto superior direito: aproximar, afastar e centralizar na posição.
+  - Atribuição do mapa sempre visível. No app real: OpenStreetMap/OpenFreeMap, como no Ferramentas.
+- Marcadores:
+  - A partida tem ícone de casa e a cor de ação.
+  - As paradas são numeradas na ordem da rota. A selecionada fica maior, com o anel de foco, e a feita fica neutra, com ✓.
+  - A posição da pessoa é um ponto azul com halo. O azul é convenção de mapas (U5) e fica fora da paleta da família.
+  - O número no marcador garante que a cor nunca é a única pista.
+- Lista de paradas:
+  - A partida fica fixa no topo, e as paradas reordenam como em 22.2.6.
+  - "Adicionar parada" leva a uma busca de endereço, com "Marcar no mapa" e "Colar lista de endereços" como outros caminhos.
+- Resumo da rota:
+  - Distância, tempo estimado e número de paradas.
+  - Depois de otimizar, a economia contra a ordem anterior.
+  - Opção "Voltar à partida".
+- Ações:
+  - Navegar (primário) e Otimizar ordem (secundário) na folha de baixo, ao alcance do polegar (U15, U16).
+  - Navegar abre o app de mapas do aparelho; a navegação curva a curva fica fora do sistema.
+- Otimizar:
+  - Mostra o progresso ("12 de 24 ordens") e Cancelar (U20).
+  - Depois troca a ordem e oferece Desfazer (U4).
+  - Até 8 paradas, compara todas as ordens no aparelho. Acima disso, usa uma heurística (vizinho mais próximo e 2-opt), dizendo que o resultado é aproximado.
+- Sem internet: o mapa salvo fica em cinza, com a data, e o cálculo usa distâncias em linha reta, dizendo isso.
+- Estados: rota pronta, calculando, rota vazia (ensina e oferece "Partir daqui" e "Digitar endereço", U21), adicionar parada, sem internet.
+- Classes: `.map-view`, `.map-controls`, `.map-marker` (`data-kind="start|stop|done"`), `.map-me`, `.map-attrib`, `.route-stops`, `.route-stop`, `.route-summary`, `.route-saving`.
+
+### 22.2.11 Gráficos comuns com as paletas
+
+- Para quê: mostrar as paletas da seção 10 no uso real.
+- Serve a: finanças, estoque, painéis, Minijogos (estatísticas), Ferramentas (sensores).
+- Qual paleta:
+  - Categórica: séries sem ordem (linhas, barras de categorias, rosca).
+  - Sequencial: intensidade (mapa de calor).
+  - Divergente: acima ou abaixo de uma referência.
+- Regras de uso (P2, P3, U29):
+  - O título traz o período e a unidade.
+  - Uma série só leva uma cor só.
+  - O valor fica na ponta da barra ou na legenda, que traz o último valor.
+  - A rosca tem no máximo 5 fatias; o resto vira "Outros", e a legenda mostra o valor e o %.
+  - O mapa de calor vem com a escala "menos → mais".
+  - Cada gráfico tem "Ver como tabela".
+- Estados: carregando (esqueleto), sem dados (explica e diz o que fazer), erro (Tentar de novo).
+- Classes: `.chart-card`, `.chart-legend`, `.chart-state`, `.heatmap`, `.heat-scale`.
+
+### 22.2.12 Métricas com tendência e meta
+
+- Para quê: número grande com contexto.
+- Serve a: finanças, painéis, estoque, Minijogos (recordes), apoio ao trabalho (orçado × gasto).
+- Anatomia:
+  - Rótulo com o período.
+  - Valor com a precisão de um resumo: R$ 1.120, não R$ 1.119,87 (P4).
+  - Variação contra o período anterior, com seta, sinal e cor.
+  - Minigráfico de tendência ou meta com barra e "faltam R$ 3.600".
+- Cor da variação: diz se a mudança é boa ou ruim, o que depende da métrica (gasto caindo é bom). Sem mudança, fica neutra. A seta e o sinal bastam sem a cor (11.7).
+- Dado antigo: valor em texto secundário, com "há 3 dias · sem conexão" (P2).
+- Estados: normal, bom, ruim, neutro, com meta, desatualizado, carregando.
+- Classes: `.metric-trend`, `.trend` (`data-good="true|false|neutral"`), `.spark`, `.goal`.
+
+## 22.3 Prioridade média (propostos, à espera de decisão)
+
+| Item | Por quê | Serve a |
+|---|---|---|
+| Tabela editável (célula editável, somar coluna, linha nova) | Orçamentos e listas de material são tabelas; no celular, cada linha vira um cartão | Apoio ao trabalho, finanças, estoque |
+| Leitura de código QR e de barras | Cadastrar item ou abrir link sem digitar; o Ferramentas já tem leitor de QR | Estoque, Ferramentas, entregas |
+| Cronômetro e temporizador (com tela acesa e aviso no fim) | Padrão repetido em vários apps, com estados de pausa e fim | Assistente de Tabuleiro, Ferramentas, jogos, trabalho |
+| Contador grande por jogador (toque para +1, segurar para +10, cor do jogador) | Placares e vidas são o centro do Assistente | Assistente de Tabuleiro, Minijogos |
+| Resultado de cálculo copiável, com a fórmula ("como chegamos") | Confiança no número e reuso em outro app | Ferramentas, apoio ao trabalho, finanças |
+| Importar e exportar (backup em arquivo, CSV) | Apps sem conta precisam de um jeito de trocar de celular sem perder dados | Todos os offline: Assistente, Minijogos, finanças, estoque |
+| Compartilhar (resultado, rota, orçamento) | Mandar para outra pessoa é o fim natural de muitos fluxos | Apoio ao trabalho, rotas, Minijogos (recorde) |
+| Primeira utilização (até 3 telas, pulável) | Já tem regra (U22); falta o componente | Todos os apps novos |
+| Salvamento automático com indicador ("Salvo") | O Assistente salva a cada mudança; dizer isso tranquiliza | Assistente, editores de texto, formulários longos |
+| Histórico com desfazer (lista de ações recentes) | Placares e estoque mudam rápido; voltar várias ações | Assistente de Tabuleiro, estoque |
+| Entrada por expressão (2,5 × 3 + 1) num campo numérico | Quem calcula material soma medidas no próprio campo | Apoio ao trabalho, finanças |
+| Metas com anel de progresso | Variante circular do progresso para metas e hábitos | Finanças, hábitos, Minijogos |
+
+## 22.4 Prioridade baixa (propostos, à espera de decisão)
+
+| Item | Por quê | Serve a |
+|---|---|---|
+| Seletor de jogador e cor (avatar com inicial e cor) | Útil, mas cada app pode resolver com chips por enquanto | Assistente de Tabuleiro, Minijogos |
+| Lembretes e notificações agendadas | Exige regra de permissão (22.2.8) e cuidado com interrupção (U27) | Agenda, hábitos, estoque |
+| Assinatura e desenho livre | Raro; o Assistente já tem quadro branco próprio | Apoio ao trabalho (aceite), Assistente |
+| Player de áudio curto | Só se aparecer um app de áudio | Leitor, jogos |
+| Widget da tela inicial | Depende de cada app Android; fica fora do CSS | Rotas, finanças, Minijogos |
+
+## 22.5 Como verificar
+
+- Cada componente tem todos os estados da sua lista no site, com o mesmo nome.
+- Nenhum gesto sem alternativa por toque simples ou teclado (U28).
+- Toda ação destrutiva executa e mostra Desfazer, ou pede confirmação com a consequência quando não tem volta (U4).
+- Toda espera acima de 1 s mostra progresso; acima de 10 s, também Cancelar (U20).
+- Nenhum estado depende só de cor.

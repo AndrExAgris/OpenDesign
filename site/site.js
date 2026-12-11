@@ -132,24 +132,27 @@
       '<div class="am-lado-paineis"><div><strong>1.3</strong><iframe title="Versão 1.3" src="' + base + '&versao=1.3' + hash + '"></iframe></div>' +
       '<div><strong>2.0</strong><iframe title="Versão 2.0" src="' + base + '&versao=2.0&familia=' + fam + hash + '"></iframe></div></div>';
     document.body.appendChild(box); icons(box); document.body.style.overflow = 'hidden';
-    var frames = $$('iframe', box), lock = 0;
-    frames.forEach(function (f, i) {
-      f.addEventListener('load', function () {
-        var w = f.contentWindow;
-        w.addEventListener('scroll', function () {
-          if (Date.now() < lock) return;
-          var other = frames[1 - i].contentWindow; if (!other || !other.__amAnchor) return;
-          var pos = w.__amAnchor(); if (!pos) return;
-          lock = Date.now() + 80; other.__amGo(pos);
-        }, { passive: true });
-      });
-    });
+    /* Sincronia por postMessage: funciona também aberto direto do arquivo (file://), onde um quadro não lê o outro. */
+    var frames = $$('iframe', box), lock = 0, last = null;
+    function onMsg(e) {
+      var d = e.data; if (!d || d.am !== 'pos') return;
+      var i = frames.findIndex(function (f) { return f.contentWindow === e.source; }); if (i < 0) return;
+      last = d.pos; if (Date.now() < lock) return;
+      lock = Date.now() + 120; frames[1 - i].contentWindow.postMessage({ am: 'ir', pos: d.pos }, '*');
+    }
+    window.addEventListener('message', onMsg);
     box.querySelector('[data-am-fechar-lado]').addEventListener('click', function () {
-      var w = frames[0].contentWindow, pos = w && w.__amAnchor ? w.__amAnchor() : null;
+      window.removeEventListener('message', onMsg);
       box.remove(); document.body.style.overflow = '';
-      if (pos) window.__amGo(pos);
+      if (last) window.__amGo(last);
       markControls();
     });
+  }
+  /* Dentro do lado a lado: avisa a posição ao quadro de cima e obedece ao outro lado. */
+  if (root.hasAttribute('data-embutido') && window.parent !== window) {
+    var quiet = 0;
+    window.addEventListener('scroll', function () { if (Date.now() > quiet) window.parent.postMessage({ am: 'pos', pos: window.__amAnchor() }, '*'); }, { passive: true });
+    window.addEventListener('message', function (e) { if (e.data && e.data.am === 'ir') { quiet = Date.now() + 150; window.__amGo(e.data.pos); } });
   }
   /* Posição relativa à seção visível: usada para sincronizar os dois lados. */
   window.__amAnchor = function () {
@@ -424,7 +427,7 @@
   }
 
   /* ---------- Celulares ---------- */
-  var SCREEN_NAMES = { inicio: 'Início', categoria: 'Categoria', preparo: 'Antes do jogo', partida: 'Partida', mais: 'Mais', creditos: 'Créditos', grupo: 'Grupo', ferramenta: 'Ferramenta', transacoes: 'Transações', detalhe: 'Detalhe', config: 'Ajustes', artigo: 'Artigo', salvos: 'Salvos (vazio)' };
+  var SCREEN_NAMES = { inicio: 'Início', categoria: 'Categoria', preparo: 'Antes do jogo', partida: 'Partida', mais: 'Mais', creditos: 'Créditos', grupo: 'Grupo', ferramenta: 'Ferramenta', transacoes: 'Transações', detalhe: 'Detalhe', config: 'Ajustes', artigo: 'Artigo', salvos: 'Salvos (vazio)', adicionar: 'Adicionar parada', calculando: 'Calculando', vazio: 'Rota vazia', semrede: 'Sem internet' };
   function showScreen(app, id) {
     var screens = $$('[data-am-tela]', app), target = null;
     screens.forEach(function (s) { var on = s.getAttribute('data-am-tela') === id; s.classList.toggle('am-ativa', on); if (on) target = s; });
@@ -468,12 +471,12 @@
     var close = e.target.closest('[data-am-fechar-popup]');
     if (close) { var p = close.closest('[data-am-popup]'); if (p) p.hidden = true; }
     var undo = e.target.closest('[data-am-desfazer]');
-    if (undo) { var sn = undo.closest('.am-snack'), back = sn && sn.getAttribute('data-volta'); if (sn) sn.remove(); if (back) showScreen(app, back); return; }
+    if (undo) { var sn = undo.closest('.am-snack'), back = sn && sn.getAttribute('data-volta'); if (sn) sn.remove(); if (back) showScreen(app, back); if (app.__amDesfazer) { app.__amDesfazer(); app.__amDesfazer = null; } return; }
     var snackBtn = isV2() && e.target.closest('[data-am-snack]');
     if (snackBtn) phoneSnack(app, snackBtn.getAttribute('data-am-snack'), snackBtn.getAttribute('data-am-volta'));
     if (go) { e.preventDefault(); showScreen(app, go.getAttribute('data-am-ir')); if (window.OpenDesign) OpenDesign.vibrar('toque'); return; }
     var open = e.target.closest('[data-am-resultado], [data-am-confirmar]');
-    if (open) { var scr = open.closest('[data-am-tela]'), pop = scr && $('[data-am-popup]', scr); if (pop) { pop.hidden = false; icons(pop); } }
+    if (open) { var scr = open.closest('[data-am-tela]'), pop = scr && $('[data-am-popup]', scr); if (pop) { pop.hidden = false; icons(pop); var fc = $('[data-am-foco]', pop); if (fc) fc.focus(); } }
   });
 
   /* ---------- Interações genéricas da amostra ---------- */
@@ -511,5 +514,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { renderType(); });
     if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'instant' }); }, 50); }
   }
+  /* Para site/componentes.js (exemplos da seção 22). */
+  window.AM = { $: $, $$: $$, icons: icons, ic: ic, isV2: isV2, phoneSnack: phoneSnack, showScreen: showScreen };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

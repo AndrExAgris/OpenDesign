@@ -7,11 +7,13 @@ A especificação está em `docs/open-design-2.0.md`. Esta pasta implementa as e
 <link rel="stylesheet" href="components/bundle.css">
 <link rel="stylesheet" href="v2/tokens-2.0.css">
 <link rel="stylesheet" href="v2/tema-2.0.css">
+<link rel="stylesheet" href="v2/componentes-2.0.css">  <!-- opcional: componentes para apps (seção 22) -->
 <html data-od-versao="2.0" data-familia="orange" data-densidade="equilibrada">
 ```
 
 - `tokens-2.0.css` / `tokens-2.0.json`: gerados por `ferramentas/gerar_tokens_2_0.py`. Contêm as primitivas (`--primitive-color-orange-action`), os tokens semânticos em inglês (`--surface-base`, `--text-primary`, `--action-primary-background`, `--container-primary-background`), a geometria, a tipografia (`--type-body-lg`), o movimento, as paletas de gráficos e as fontes Inter e Source Serif 4 (locais, em `fontes/`).
 - `tema-2.0.css`: liga os tokens 2.0 às variáveis que os componentes já usam (`--fundo`, `--primaria`...) e muda só o que a 2.0 muda: foco branco de 2 px afastado 2 px, desabilitado com 38% e película neutra, bordas de 2 px e divisores de 1 px, campos com `border.control` de 3:1, barras em `surface.bar`, botões sem relevo, secundário tonal, seleção no container da família (ou só borda com `data-selecao="borda"`), sombras em duas camadas, alturas da tabela 4.5 e corpo de 16 px.
+- `componentes-2.0.css`: componentes para apps (seção 22), com nomes de classe em inglês: `.unit-field`, `.stepper`, `.date-field` e `.calendar`, `.file-drop`, `.filter-bar`, `.action-list`, `.wizard`, `.permission-ask`, `.connection-banner` e `.sync-status`, `.map-view` e `.route-stops`, `.chart-card`, `.metric-trend`. Só usa tokens 2.0.
 - `data-familia`: orange, teal, violet, plum, emerald, fern, copper, gold, steel, graphite, wine ou abyssal.
 - `data-categoria`: aceita o id da 2.0 ou o nome da versão atual (roxo → violet), para os cartões de categoria.
 

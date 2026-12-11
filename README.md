@@ -186,7 +186,7 @@ Onde os apps divergiam, as duas variantes existem e o padrão está em `estado-d
 
 ## Site de amostra e especificação 2.0
 
-- `site/`: o sistema inteiro em uso, com chave 1.3 / 2.0 / lado a lado, família e densidade. Para abrir: `python3 -m http.server 8000` na raiz e http://localhost:8000/site/ (ver `site/README.md`).
+- `site/`: o sistema inteiro em uso, com chave 1.3 / 2.0 / lado a lado, família e densidade. Para abrir ou mandar para alguém: `site/open-design-site.html`, um arquivo só que abre com dois cliques, sem servidor nem internet (ver `site/README.md`).
 - `docs/open-design-2.0.md`: a especificação 2.0. `v2/` a implementa como camada separada (`data-od-versao="2.0"`), sem mudar a 1.3 (ver `v2/README.md`).
 - `docs/revisao-2.0.md`: revisão geral da 2.0 (pendências, comparação com outros design systems, sugestões e perguntas), para trabalhar aos poucos.
 - Peças novas no `bundle.css` (seção 39): chips de filtro, entrada e sugestão, dica (tooltip), progresso circular, paginação, árvore, acordeão, botão flutuante, tecla e campo somente leitura.
