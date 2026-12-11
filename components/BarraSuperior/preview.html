@@ -1,0 +1,35 @@
+<!-- @dsCard group="Navegação" height=200 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>BarraSuperior</title>
+<style>body { padding: 20px; min-height: 0; } </style></head>
+<body>
+<div style="border:1px solid var(--borda);border-radius:var(--raio-painel);overflow:hidden">
+<header class="barra-superior">
+  <div class="contexto">
+    <ol class="migalhas" aria-label="Você está em"><li><a href="#">Servidores</a></li><li><a href="#">Banco de dados</a></li><li aria-current="page">srv-db-01</li></ol>
+    <h1>srv-db-01</h1>
+  </div>
+  <div class="busca" style="width:240px"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input class="entrada" type="search" placeholder="Pesquisar" aria-label="Pesquisar"></div>
+  <button class="botao" type="button"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></svg><span>Editar</span></button>
+  <button class="botao botao-primario" type="button"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg><span>Novo alerta</span></button>
+  <span style="width:1px;height:24px;background:var(--borda)" aria-hidden="true"></span>
+  <button class="botao botao-terciario botao-icone" type="button" aria-label="Notificações" title="Notificações"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg></button>
+  <button class="botao botao-terciario botao-icone" type="button" aria-label="Configurações" title="Configurações" aria-haspopup="dialog"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg></button>
+</header>
+<div class="abas" role="tablist" style="padding:0 24px">
+  <button class="aba" role="tab" aria-selected="true">Resumo</button>
+  <button class="aba" role="tab" aria-selected="false">Métricas</button>
+  <button class="aba" role="tab" aria-selected="false">Alertas <span class="etiqueta" data-cor="erro">3</span></button>
+  <button class="aba" role="tab" aria-selected="false">Histórico</button>
+</div>
+<div style="height:40px"></div>
+</div>
+<script>
+document.querySelectorAll('[role=tablist]').forEach(l => l.addEventListener('click', e => {
+  const t = e.target.closest('[role=tab]'); if (!t) return;
+  l.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === t));
+}));
+</script>
+</body>
+</html>

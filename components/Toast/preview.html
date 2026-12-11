@@ -1,0 +1,21 @@
+<!-- @dsCard group="Feedback" height=250 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Toast</title>
+<style>body { padding: 20px; min-height: 0; } .celular { width: 360px; height: 640px; border: 1px solid var(--borda); border-radius: 22px; overflow: hidden; flex: none; box-shadow: var(--sombra-painel); } .celular .tela-app { --altura-tela: 640px; } .cena { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }</style><script src="../../scripts/open-design.js"></script></head>
+<body>
+<div class="cena">
+<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;width:420px">
+  <div class="toast" role="status"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg><span class="toast-texto">Leituras exportadas.</span><button class="botao botao-terciario botao-icone" type="button" aria-label="Fechar" title="Fechar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>
+  <div class="toast" role="status"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg><span class="toast-texto">Medição apagada.</span><button class="botao botao-terciario" type="button"><span>Desfazer</span></button><button class="botao botao-terciario botao-icone" type="button" aria-label="Fechar" title="Fechar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>
+  <div class="toast" data-tipo="aviso" role="status"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></svg><span class="toast-texto">Bateria fraca: frequência reduzida.</span><button class="botao botao-terciario botao-icone" type="button" aria-label="Fechar" title="Fechar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>
+  <div class="toast" data-tipo="erro" role="alert"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M10 10l4 4m0 -4l-4 4"/></svg><span class="toast-texto">Falha ao salvar o arquivo.</span><button class="botao botao-terciario" type="button"><span>Tentar de novo</span></button></div>
+</div>
+<div class="grupo-acoes" style="flex-direction:column;flex-wrap:nowrap;align-items:stretch;width:180px">
+  <button class="botao" type="button" onclick="OpenDesign.toast({ texto: 'Leituras exportadas.' })">Sucesso</button>
+  <button class="botao" type="button" onclick="OpenDesign.toast({ texto: 'Medição apagada.', acao: { rotulo: 'Desfazer', ao: () => OpenDesign.toast({ tipo: 'info', texto: 'Medição restaurada.' }) } })">Com Desfazer</button>
+  <button class="botao" type="button" onclick="OpenDesign.toast({ tipo: 'erro', texto: 'Falha ao salvar o arquivo.' })">Erro</button>
+</div>
+</div>
+</body>
+</html>

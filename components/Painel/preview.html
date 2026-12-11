@@ -1,0 +1,27 @@
+<!-- @dsCard group="Superfícies" height=260 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Painel</title>
+<style>body { padding: 20px; min-height: 0; } </style></head>
+<body>
+<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px">
+  <section>
+    <h2 class="ui-subtitulo" style="margin:0 0 4px">Servidores</h2>
+    <p class="ui-pequeno texto-2" style="margin:0 0 12px">Região integrada: mesma superfície, separada por espaço e borda.</p>
+    <div class="regiao">
+      <div style="display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--borda)"><span>srv-db-01</span><span class="etiqueta" data-cor="sucesso"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>Operando</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--borda)"><span>srv-app-02</span><span class="etiqueta" data-cor="aviso"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></svg>CPU alta</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 16px"><span>nobreak-sala-1</span><span class="etiqueta" data-cor="sucesso"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>Operando</span></div>
+    </div>
+  </section>
+  <section>
+    <h2 class="ui-subtitulo" style="margin:0 0 4px">Painéis funcionais</h2>
+    <p class="ui-pequeno texto-2" style="margin:0 0 12px">Cada card abre um item: aí ele tem razão de existir.</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a class="painel painel-interativo" href="#" style="display:block;text-decoration:none;color:inherit"><div class="ui-pequeno texto-2">Uso médio de CPU</div><div style="font-size:24px;line-height:30px;font-weight:600">38%</div></a>
+      <a class="painel painel-interativo" href="#" style="display:block;text-decoration:none;color:inherit"><div class="ui-pequeno texto-2">Autonomia do nobreak</div><div style="font-size:24px;line-height:30px;font-weight:600">42 min</div></a>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!-- @dsCard group="Feedback" height=300 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Dialogo</title>
+<style>body { padding: 20px; min-height: 0; } .celular { width: 360px; height: 640px; border: 1px solid var(--borda); border-radius: 22px; overflow: hidden; flex: none; box-shadow: var(--sombra-painel); } .celular .tela-app { --altura-tela: 640px; } .cena { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }</style><script src="../../scripts/open-design.js"></script></head>
+<body>
+<div class="cena">
+  <div style="position:relative;width:400px;height:260px;border-radius:var(--raio-painel);overflow:hidden">
+    <div class="camada-modal" style="position:absolute">
+      <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dl-t">
+        <h2 id="dl-t">Apagar 14 medições?</h2>
+        <p>As leituras salvas de 12 a 19 de novembro serão apagadas. Não dá para desfazer.</p>
+        <div class="grupo-acoes">
+          <button class="botao botao-terciario" type="button"><span>Cancelar</span></button>
+          <button class="botao botao-destrutivo botao-forte" type="button"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg><span>Apagar medições</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;width:320px;height:260px;border-radius:var(--raio-painel);overflow:hidden">
+    <div class="camada-modal" style="position:absolute;padding:12px">
+      <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dl-t2" style="padding:20px">
+        <h2 id="dl-t2">Permitir acesso à localização?</h2>
+        <p>A bússola usa a localização para corrigir a declinação magnética.</p>
+        <div class="grupo-acoes" style="flex-direction:column-reverse;align-items:stretch">
+          <button class="botao botao-terciario" type="button" style="width:100%"><span>Agora não</span></button>
+          <button class="botao botao-primario" type="button" style="width:100%"><span>Continuar</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:flex-start;height:260px">
+    <button class="botao" type="button" data-od-dialogo="dl-nativo">Abrir diálogo de verdade</button>
+  </div>
+</div>
+<dialog class="dialogo" id="dl-nativo" aria-labelledby="dn-t">
+  <h2 id="dn-t">Parar a medição?</h2>
+  <p>As leituras feitas até agora ficam salvas no histórico.</p>
+  <div class="grupo-acoes"><button class="botao botao-terciario" type="button" data-od-fechar>Continuar medindo</button><button class="botao botao-primario" type="button" data-od-fechar="parar">Parar</button></div>
+</dialog>
+</body>
+</html>

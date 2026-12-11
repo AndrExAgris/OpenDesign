@@ -1,0 +1,110 @@
+<!-- @dsCard group="Navegação" height=700 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>TelaApp</title>
+<style>body { padding: 20px; min-height: 0; } .celular { width: 360px; height: 640px; border: 1px solid var(--borda); border-radius: 22px; overflow: hidden; flex: none; box-shadow: var(--sombra-painel); } .celular .tela-app { --altura-tela: 640px; } .cena { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }</style><script src="../../scripts/open-design.js"></script></head>
+<body>
+<div class="cena">
+<div class="celular"><div class="tela-app">
+  <header class="barra-superior">
+    <div class="contexto"><h1 class="ui-titulo" style="margin:0">Início</h1></div>
+    <button class="botao botao-terciario botao-icone" type="button" aria-label="Notificações" title="Notificações"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg></button>
+  </header>
+  <main class="tela-conteudo">
+    <div class="grade">
+      <div class="leitura-caixa ocupa-2"><span class="leitura-rotulo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h1a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-2"/><path d="M8 7h-2a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h1"/><path d="M12 8l-2 4h3l-2 4"/></svg>Bateria<span class="estado-chip" data-estado="medindo"><span class="ponto-ao-vivo"></span>Medindo</span></span><span class="leitura-valor"><span class="leitura-numero" style="--largura:3ch" data-leitura-ao-vivo="bateria">&#8199;84</span><span class="leitura-unidade">%</span></span><span class="leitura-detalhe">Carregando, 12 W</span></div>
+      <div class="leitura-caixa ocupa-2"><span class="leitura-rotulo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg>Download</span><span class="leitura-valor"><span class="leitura-numero" style="--largura:5ch" data-leitura-ao-vivo="download">&#8199;42,8</span><span class="leitura-unidade">Mb/s</span></span><span class="leitura-detalhe">Wi-Fi 5 GHz</span></div>
+      <div class="leitura-caixa ocupa-2"><span class="leitura-rotulo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M10 9l4 0"/></svg>Temperatura</span><span class="leitura-valor"><span class="leitura-numero" style="--largura:4ch">33,1</span><span class="leitura-unidade">°C</span></span><span class="leitura-detalhe">Bateria</span></div>
+      <div class="leitura-caixa ocupa-2"><span class="leitura-rotulo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg>Luz</span><span class="leitura-valor"><span class="leitura-numero" style="--largura:4ch" data-leitura-ao-vivo="luz">&#8199;320</span><span class="leitura-unidade">lx</span></span><span class="leitura-detalhe">Sensor de luz</span></div>
+      <div class="painel ocupa-4" style="padding:var(--e-4)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--e-2)"><strong class="ui-subtitulo">Acelerômetro</strong><span class="estado-chip" data-estado="medindo"><span class="ponto-ao-vivo"></span>Medindo</span></div>
+        <svg class="grafico" id="grafico-xyz" viewBox="0 0 320 130" role="img" aria-label="Aceleração nos eixos X, Y e Z" data-area="30 8 268 104"><line class="grade-grafico" x1="30" x2="298" y1="8.0" y2="8.0"/><text x="24" y="12.0" text-anchor="end">10</text><line class="grade-grafico" x1="30" x2="298" y1="34.0" y2="34.0"/><text x="24" y="38.0" text-anchor="end">5</text><line class="eixo-zero" x1="30" x2="298" y1="60.0" y2="60.0"/><text x="24" y="64.0" text-anchor="end">0</text><line class="grade-grafico" x1="30" x2="298" y1="86.0" y2="86.0"/><text x="24" y="90.0" text-anchor="end">−5</text><line class="grade-grafico" x1="30" x2="298" y1="112.0" y2="112.0"/><text x="24" y="116.0" text-anchor="end">−10</text><text x="30" y="127">−10 s</text><text x="298" y="127" text-anchor="end">agora</text><path class="serie serie-x" data-serie="x" d=""/><text class="rotulo-serie" data-rotulo="x" x="303" y="0">X</text><path class="serie serie-y" data-serie="y" d=""/><text class="rotulo-serie" data-rotulo="y" x="303" y="0">Y</text><path class="serie serie-z" data-serie="z" d=""/><text class="rotulo-serie" data-rotulo="z" x="303" y="0">Z</text></svg>
+        <div class="legenda-grafico" style="margin-top:6px"><span style="--cor-serie:var(--grafico-x)"><i></i>X <b data-valor-serie="x">0</b></span><span style="--cor-serie:var(--grafico-y)"><i></i>Y <b data-valor-serie="y">0</b></span><span style="--cor-serie:var(--grafico-z)"><i></i>Z <b data-valor-serie="z">0</b></span><span>m/s²</span></div>
+      </div>
+      <button class="botao ocupa-4" type="button" onclick="OpenDesign.toast({ texto: 'Leituras exportadas.' })"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg><span>Exportar leituras</span></button>
+    </div>
+  </main>
+  <nav class="nav-inferior" aria-label="Principal"><a href="#" aria-current="page"><span class="marca-icone"><svg class="icone icone-repouso" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg><svg class="icone icone-cheio icone-ativo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.707 2.293l9 9c.63 .63 .184 1.707 -.707 1.707h-1v6a3 3 0 0 1 -3 3h-1v-7a3 3 0 0 0 -2.824 -2.995l-.176 -.005h-2a3 3 0 0 0 -3 3v7h-1a3 3 0 0 1 -3 -3v-6h-1c-.89 0 -1.337 -1.077 -.707 -1.707l9 -9a1 1 0 0 1 1.414 0m.293 11.707a1 1 0 0 1 1 1v7h-4v-7a1 1 0 0 1 .883 -.993l.117 -.007z"/></svg></span>Início</a><a href="#"><span class="marca-icone"><svg class="icone icone-repouso" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M13.41 10.59l2.59 -2.59"/><path d="M7 12a5 5 0 0 1 5 -5"/></svg><svg class="icone icone-cheio icone-ativo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-.293 3.953a1 1 0 0 0 -1.414 0l-2.59 2.59l-.083 .094l-.068 .1a2.001 2.001 0 0 0 -2.547 1.774l-.005 .149l.005 .15a2 2 0 1 0 3.917 -.701a.968 .968 0 0 0 .195 -.152l2.59 -2.59l.083 -.094a1 1 0 0 0 -.083 -1.32zm-4.707 -1.293a6 6 0 0 0 -6 6a1 1 0 0 0 2 0a4 4 0 0 1 4 -4a1 1 0 0 0 0 -2z"/></svg></span>Sensores</a><a href="#"><span class="marca-icone"><svg class="icone icone-repouso" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></svg><span class="contador">3</span></span>Rede<span class="sr-only">, 3 novos</span></a><a href="#"><span class="marca-icone"><svg class="icone icone-repouso" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h11a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2"/><path d="M7 10l0 4"/><path d="M10 10l0 4"/><path d="M13 10l0 4"/></svg><svg class="icone icone-cheio icone-ativo" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6a3 3 0 0 1 2.995 2.824l.005 .176v.086l.052 .019a1.5 1.5 0 0 1 .941 1.25l.007 .145v3a1.5 1.5 0 0 1 -.948 1.395l-.052 .018v.087a3 3 0 0 1 -2.824 2.995l-.176 .005h-11a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-6a3 3 0 0 1 2.824 -2.995l.176 -.005h11zm-10 3a1 1 0 0 0 -1 1v4l.007 .117a1 1 0 0 0 1.993 -.117v-4l-.007 -.117a1 1 0 0 0 -.993 -.883zm3 0a1 1 0 0 0 -1 1v4l.007 .117a1 1 0 0 0 1.993 -.117v-4l-.007 -.117a1 1 0 0 0 -.993 -.883zm3 0a1 1 0 0 0 -1 1v4l.007 .117a1 1 0 0 0 1.993 -.117v-4l-.007 -.117a1 1 0 0 0 -.993 -.883z"/></svg><span class="contador"></span></span>Bateria</a><a href="#"><span class="marca-icone"><svg class="icone icone-repouso" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><svg class="icone icone-cheio icone-ativo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12a2 2 0 1 1 -4 0q 0 -.053 .005 -.102a1.996 1.996 0 0 1 1.995 -1.898a2 2 0 0 1 2 2"/><path d="M14 12a2 2 0 1 1 -4 0q 0 -.053 .005 -.102a1.996 1.996 0 0 1 1.995 -1.898a2 2 0 0 1 2 2"/><path d="M21 12a2 2 0 1 1 -4 0q 0 -.053 .005 -.102a1.996 1.996 0 0 1 1.995 -1.898a2 2 0 0 1 2 2"/></svg></span>Mais</a></nav>
+</div></div>
+</div>
+<script>
+
+/* Move os instrumentos de exemplo. Num app real, os valores vêm dos sensores. */
+function odInstrumentos(raizEl) {
+  const $ = s => raizEl.querySelector(s);
+  const fmt = (v, casas, larg) => { const s = Math.abs(v).toFixed(casas).replace('.', ','); return (v < 0 ? '−' : ' ') + s; };
+  const reduzido = () => document.documentElement.getAttribute('data-movimento') === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0;
+  function passo() {
+    t += 1;
+    const af = $('#afinador'), afv = $('[data-leitura="afinador"]');
+    if (af) {
+      const c = Math.sin(t / 22) * 18 + Math.sin(t / 7) * 3;
+      af.querySelector('[data-ponteiro]').setAttribute('transform', `translate(${c * 2.8} 0)`);
+      const dentro = Math.abs(c) <= 5;
+      af.setAttribute('data-dentro', dentro); af.closest('.instrumento').setAttribute('data-dentro', dentro);
+      if (afv) afv.textContent = fmt(c, 0);
+      const est = af.closest('.instrumento').querySelector('.instrumento-estado');
+      if (est) est.innerHTML = dentro ? '<svg class="icone icone-p" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></svg>Afinado' : (c < 0 ? 'Abaixo: aperte a corda' : 'Acima: afrouxe a corda');
+    }
+    const ve = $('#velocimetro'), vev = $('[data-leitura="velocimetro"]');
+    if (ve) {
+      const v = 70 + Math.sin(t / 30) * 40;
+      ve.querySelector('[data-ponteiro]').setAttribute('transform', `rotate(${-120 + v / 120 * 240} 120 116)`);
+      if (vev) vev.textContent = Math.round(v).toString().padStart(3, ' ');
+      const est = ve.closest('.instrumento').querySelector('.instrumento-estado');
+      if (est) est.textContent = v >= 100 ? 'Acima de 100 km/h' : v >= 80 ? 'Perto do limite' : 'Dentro do limite';
+      if (est) est.style.color = v >= 100 ? 'var(--erro-texto)' : v >= 80 ? 'var(--aviso-texto)' : '';
+    }
+    const bu = $('#bussola'), buv = $('[data-leitura="bussola"]');
+    if (bu) {
+      const r = (40 + Math.sin(t / 40) * 35 + 360) % 360;
+      bu.querySelector('[data-mostrador]').setAttribute('transform', `rotate(${-r} 110 116)`);
+      if (buv) buv.textContent = Math.round(r).toString().padStart(3, ' ');
+    }
+    const ni = $('#nivel'), niv = $('[data-leitura="nivel"]');
+    if (ni) {
+      const ax = Math.sin(t / 26) * 4, ay = Math.cos(t / 33) * 3;
+      const k = 15, dx = Math.max(-80, Math.min(80, ax * k)), dy = Math.max(-80, Math.min(80, ay * k));
+      ni.querySelector('[data-ponteiro]').setAttribute('transform', `translate(${dx} ${dy})`);
+      const dentro = Math.hypot(ax, ay) <= 1;
+      ni.setAttribute('data-dentro', dentro); ni.closest('.instrumento').setAttribute('data-dentro', dentro);
+      if (niv) niv.textContent = fmt(Math.hypot(ax, ay), 1);
+      const est = ni.closest('.instrumento').querySelector('.instrumento-estado');
+      if (est) est.innerHTML = dentro ? '<svg class="icone icone-p" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></svg>Nivelado' : 'Incline até a bolha entrar no círculo';
+    }
+    const gr = $('#grafico-xyz');
+    if (gr) {
+      const [x0, y0, w, h] = gr.getAttribute('data-area').split(' ').map(Number);
+      gr._d = gr._d || { x: [], y: [], z: [] };
+      const amostra = { x: Math.sin(t / 9) * 3 + Math.sin(t / 3.1) * 0.6, y: Math.cos(t / 13) * 2.2 + 0.4, z: 9.8 * 0.55 + Math.sin(t / 5) * 1.2 };
+      const N = 60;
+      for (const e of 'xyz') { gr._d[e].push(amostra[e]); if (gr._d[e].length > N) gr._d[e].shift(); }
+      for (const e of 'xyz') {
+        const pts = gr._d[e], n = pts.length;
+        const d = pts.map((v, i) => `${i ? 'L' : 'M'}${(x0 + w - (n - 1 - i) * w / (N - 1)).toFixed(1)} ${(y0 + h / 2 - v / 10 * h / 2).toFixed(1)}`).join('');
+        gr.querySelector(`[data-serie="${e}"]`).setAttribute('d', d);
+        const ult = pts[n - 1];
+        gr.querySelector(`[data-rotulo="${e}"]`).setAttribute('y', (y0 + h / 2 - ult / 10 * h / 2 + 4).toFixed(1));
+        const lg = raizEl.querySelector(`[data-valor-serie="${e}"]`); if (lg) lg.textContent = fmt(ult, 2);
+      }
+      /* rótulos diretos não se sobrepõem: afasta os que ficam a menos de 12 px */
+      const rs = [...gr.querySelectorAll('[data-rotulo]')].sort((a, b) => a.getAttribute('y') - b.getAttribute('y'));
+      for (let i = 1; i < rs.length; i++) { const a = +rs[i - 1].getAttribute('y'), b = +rs[i].getAttribute('y'); if (b - a < 12) rs[i].setAttribute('y', a + 12); }
+    }
+    raizEl.querySelectorAll('[data-leitura-ao-vivo]').forEach(el => {
+      const tipo = el.getAttribute('data-leitura-ao-vivo');
+      if (tipo === 'bateria') el.textContent = (80 + Math.round(Math.sin(t / 50) * 9)).toString().padStart(3, ' ');
+      if (tipo === 'download') el.textContent = (Math.abs(Math.sin(t / 6)) * 98.7 + 1.2).toFixed(1).replace('.', ',').padStart(5, ' ');
+      if (tipo === 'temperatura') el.textContent = (31 + Math.sin(t / 40) * 4).toFixed(1).replace('.', ',');
+      if (tipo === 'luz') el.textContent = Math.round(320 + Math.sin(t / 8) * 300).toString().padStart(4, ' ');
+    });
+  }
+  passo();
+  let id = setInterval(() => { if (!reduzido() || t % 10 === 0) passo(); else t++; }, 120);
+  return () => clearInterval(id);
+}
+odInstrumentos(document.body);
+</script>
+</body>
+</html>

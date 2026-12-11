@@ -1,0 +1,32 @@
+<!-- @dsCard group="Fundamentos" height=430 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Familias</title>
+<style>body { padding: 20px; min-height: 0; } .fa-cab,.fa-linha{display:grid;grid-template-columns:120px 64px 72px 1fr;gap:8px;align-items:center}
+.fa-cab{font-size:12px;line-height:16px;color:var(--texto-2);margin-bottom:6px}
+.fa-linha{min-height:38px;margin-bottom:4px}
+.fa-nome{font-size:13px;font-weight:500}
+.fa-bloco{height:32px;border-radius:var(--raio-indicador);display:grid;place-items:center;font-size:12px;font-weight:600}
+.fa-texto{font-size:13px;font-weight:500}</style></head>
+<body>
+<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:28px">
+  <div><div class="fa-cab"><span>Destaque</span><span>preench.</span><span>fundo</span><span>texto</span></div><div id="fa-id"></div></div>
+  <div><div class="fa-cab"><span>Estado</span><span>preench.</span><span>fundo</span><span>texto</span></div><div id="fa-sem"></div></div>
+</div>
+<script>
+const F = [['laranja','Laranja'],['teal','Teal'],['roxo','Roxo'],['indigo','Índigo'],['malva','Malva'],['lima','Lima'],['fucsia','Fúcsia'],['oliva','Oliva'],['bronze','Bronze'],['grafite','Grafite']];
+const S = [['sucesso','Sucesso'],['erro','Erro'],['aviso','Aviso'],['info','Informação']];
+function linha(k, n) {
+  const r = document.createElement('div'); r.className = 'fa-linha';
+  const nome = document.createElement('div'); nome.className = 'fa-nome'; nome.textContent = n; r.appendChild(nome);
+  const fill = document.createElement('div'); fill.className = 'fa-bloco'; fill.style.background = `var(--${k})`; fill.style.color = `var(--${k}-sobre)`; fill.textContent = 'Aa'; r.appendChild(fill);
+  const fu = document.createElement('div'); fu.className = 'fa-bloco'; fu.style.background = `var(--${k}-fundo)`; fu.style.color = `var(--${k}-texto)`; fu.textContent = 'Texto'; r.appendChild(fu);
+  const tx = document.createElement('div'); tx.className = 'fa-texto'; tx.style.color = `var(--${k}-texto)`; tx.textContent = 'Link e ícone'; r.appendChild(tx);
+  return r;
+}
+const a = document.getElementById('fa-id'), b = document.getElementById('fa-sem');
+F.forEach(([k, n]) => a.appendChild(linha(k, n)));
+S.forEach(([k, n]) => b.appendChild(linha(k, n)));
+</script>
+</body>
+</html>

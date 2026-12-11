@@ -1,0 +1,26 @@
+<!-- @dsCard group="Ações" height=120 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>Segmentado</title>
+<style>body { padding: 20px; min-height: 0; } </style></head>
+<body>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+  <div class="segmentado" role="group" aria-label="Período">
+    <button type="button" aria-pressed="false">1 h</button>
+    <button type="button" aria-pressed="true">24 h</button>
+    <button type="button" aria-pressed="false">7 dias</button>
+    <button type="button" aria-pressed="false">30 dias</button>
+  </div>
+  <div class="segmentado" role="group" aria-label="Visualização">
+    <button type="button" aria-pressed="true">Lista</button>
+    <button type="button" aria-pressed="false">Grade</button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.segmentado').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+</script>
+</body>
+</html>
