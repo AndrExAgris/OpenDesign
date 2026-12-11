@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-primaria="laranja" data-secundaria="teal" data-densidade="equilibrada" data-od-chave="open-design-amostra">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Design: site de amostra</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components/bundle.css">
+<link rel="stylesheet" href="../v1/tokens-1.0.css">
+<link rel="stylesheet" href="../v1/tema-1.0.css">
+<link rel="stylesheet" href="site.css">
+<script src="../scripts/open-design.js"></script>
+<script>
+  /* Versão escolhida antes de pintar: ?versao=1.0 na URL (lado a lado) ou a última usada. */
+  (function () {
+    var p = new URLSearchParams(location.search), r = document.documentElement, v = p.get('versao');
+    try { var s = JSON.parse(localStorage.getItem('od-amostra') || '{}'); } catch (e) { s = {}; }
+    if (!v) v = s.versao === '1.0' ? '1.0' : 'atual';
+    if (v === '1.0') { r.setAttribute('data-od-versao', '1.0'); r.setAttribute('data-familia', p.get('familia') || s.familia || 'orange'); r.setAttribute('data-theme', 'escuro'); }
+    if (p.get('densidade')) r.setAttribute('data-densidade', p.get('densidade'));
+    if (p.has('embutido')) r.setAttribute('data-embutido', '');
+  })();
+</script>
+<script src="icones.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="am-topo">
+  <div class="am-topo-linha">
+    <a class="am-marca" href="#inicio"><svg class="icone" data-i="palette"></svg><span>Open Design <small class="so-atual">versão atual (1.3)</small><small class="so-v1">especificação 1.0</small></span></a>
+    <div class="am-controle"><span>Versão</span>
+      <div class="segmentado am-versao" role="group" aria-label="Versão">
+        <button type="button" data-am-versao="atual">Atual</button><button type="button" data-am-versao="1.0">1.0</button><button type="button" data-am-versao="lado">Lado a lado</button>
+      </div>
+    </div>
+    <label class="am-controle"><span><span class="so-atual">Cor principal</span><span class="so-v1">Família de identidade</span></span><select class="selecao" id="am-cor" aria-label="Família de cor"></select></label>
+    <div class="am-controle"><span>Densidade</span>
+      <div class="segmentado" role="group" aria-label="Densidade" id="am-densidade">
+        <button type="button" data-am-densidade="compacta">Compacta</button>
+        <button type="button" data-am-densidade="equilibrada"><span class="so-atual">Equilibrada</span><span class="so-v1">Padrão</span></button>
+        <button type="button" data-am-densidade="arejada"><span class="so-atual">Arejada</span><span class="so-v1">Confortável</span></button>
+      </div>
+    </div>
+    <div class="am-controle so-atual"><span>Tema</span>
+      <div class="segmentado" role="group" aria-label="Tema" id="am-tema">
+        <button type="button" data-am-tema="escuro">Escuro</button><button type="button" data-am-tema="claro">Claro</button>
+      </div>
+    </div>
+    <span class="am-aviso-versao so-v1">A 1.0 só tem o tema escuro.</span>
+    <label class="am-controle escolha" title="Decisão pendente: no padrão nada se move ao pressionar"><input type="checkbox" class="interruptor" id="am-toque"><span>Toque que afunda</span></label>
+  </div>
+</header>
+
+<div class="am-corpo">
+  <nav class="am-indice" aria-label="Seções" id="am-indice"></nav>
+  <main class="am-principal" id="inicio">
+
+    <!-- ====================================================== -->
+    <section class="am-capitulo" id="sobre-amostra">
+      <h2>Site de amostra</h2>
+      <p class="am-intro">O sistema inteiro em uso, para avaliar as decisões e comparar a versão atual (1.3, consolidada a partir do Minijogos, do Assistente de Tabuleiro e do Ferramentas) com a especificação 1.0. A chave <strong>Versão</strong> troca tudo sem sair do lugar; <strong>Lado a lado</strong> abre as duas juntas, com a rolagem sincronizada. Cor e densidade valem para a página inteira, inclusive os celulares.</p>
+      <div class="am-linha">
+        <span class="am-pendente">Pendente</span><span class="am-nota">marca o que a seção 16 da especificação ainda deixa em aberto (aparece na 1.0). Os valores mostrados são os de referência do documento.</span>
+      </div>
+    </section>
+
+    <!-- ====================================================== FUNDAMENTOS -->
+    <section class="am-capitulo" id="fundamentos">
+      <h2>Fundamentos</h2>
+      <p class="am-intro">Cores, tipografia, espaços, raios, sombras e ícones. Na 1.0 os nomes internos são em inglês (<code>surface.base</code>, <code>action.primary.background</code>); na atual, em português (<code>fundo</code>, <code>primaria</code>).</p>
+
+      <div class="am-secao" id="cores">
+        <h3>Famílias de cor <span class="so-v1 am-pendente">Bordas de Vinho e Azul abissal</span></h3>
+        <p class="so-atual">Dez famílias de destaque. Cada uma tem a cor cheia (preenchimento), <code>-texto</code> (texto e ícones, 4,5:1 nas superfícies), <code>-fundo</code> (seleção tingida) e <code>-sobre</code> (texto sobre a cor cheia). O contraste ao lado é de <code>-sobre</code> sobre a cor cheia.</p>
+        <p class="so-v1">Doze famílias. Cada uma tem a cor de ação (com texto branco, decisão intencional), hover e pressionado, o acento (texto e ícones) e o container (seleção, chips e cartões de categoria) com o seu texto. O contraste ao lado é do branco sobre a cor de ação.</p>
+        <div class="am-familias" id="am-familias"></div>
+        <div class="am-caixa am-excecao so-v1" style="margin-top: var(--e-4)" id="excecoes">
+          <h4 class="am-sub" style="margin-top:0">Exceções de contraste documentadas</h4>
+          <p style="margin:0 0 var(--e-3)">Laranja, Verde-petróleo e Dourado com texto branco <strong>não</strong> atingem 4,5:1 (WCAG AA para texto comum) e não podem ser apresentados como conformes. Não usar em texto pequeno ou informação essencial sem alternativa. Abaixo, o mesmo botão nas três, com o contraste medido aqui na página.</p>
+          <div class="am-linha" id="am-excecoes"></div>
+          <p class="am-nota" style="margin-top: var(--e-3)">Alternativa acessível nas três: texto do container sobre o container (botão secundário tonal) ou acento sobre a superfície.</p>
+        </div>
+      </div>
+
+      <div class="am-secao" id="superficies">
+        <h3>Superfícies e profundidade</h3>
+        <p class="so-atual">Escada de elevação: <code>fundo</code> → <code>superficie</code> → <code>superficie-elevada</code>, levemente azulada, com <code>superficie-sutil</code> para trilhos e cabeçalhos e <code>superficie-codigo</code> para blocos técnicos.</p>
+        <p class="so-v1">Escala neutra inspirada no IBM Carbon, cinzas com R = G = B. <code>surface.canvas</code> é o fundo absoluto (OLED, camada externa); <code>surface.base</code> é o fundo do app; <code>container</code> agrupa; <code>elevated</code> flutua.</p>
+        <div class="am-escada" id="am-escada"></div>
+      </div>
+
+      <div class="am-secao" id="texto-bordas">
+        <h3>Texto, bordas e foco <span class="so-v1 am-pendente">Texto desabilitado e bordas</span></h3>
+        <div class="am-grade-2">
+          <div class="am-caixa" id="am-textos"></div>
+          <div class="am-caixa" id="am-bordas"></div>
+        </div>
+        <h4 class="am-sub">Foco</h4>
+        <p class="so-atual">Halo de 3 px na cor do foco (a primária) a 55%, colado ao controle, só na navegação por teclado.</p>
+        <p class="so-v1">Anel branco de 4 px com separação interna preta, igual em qualquer família e por cima de erro e seleção.</p>
+        <div class="am-linha">
+          <button class="botao botao-primario f-foco" type="button">Primário com foco</button>
+          <button class="botao f-foco" type="button">Secundário com foco</button>
+          <span class="campo" data-estado="erro" style="width:220px"><input class="entrada f-foco" value="erro com foco" aria-invalid="true" aria-label="Exemplo"></span>
+          <button class="chip f-foco" aria-pressed="true" type="button">Selecionado com foco</button>
+        </div>
+      </div>
+
+      <div class="am-secao" id="semanticas">
+        <h3>Cores semânticas</h3>
+        <p>Fixas, independentes da família escolhida, sempre com ícone e texto. <span class="so-v1">Na 1.0 há uma cor por papel; o fundo dos avisos é derivado (16% da cor sobre o container).</span></p>
+        <div class="am-grade-2">
+          <div class="aviso" data-tipo="sucesso"><svg class="icone" data-i="circle-check"></svg><div><p class="aviso-titulo">Sucesso</p><p>Backup concluído às 14:30.</p></div></div>
+          <div class="aviso" data-tipo="erro"><svg class="icone" data-i="circle-x"></svg><div><p class="aviso-titulo">Erro</p><p>Não foi possível salvar. Verifique a conexão e tente de novo.</p></div></div>
+          <div class="aviso" data-tipo="aviso"><svg class="icone" data-i="alert-triangle"></svg><div><p class="aviso-titulo">Aviso</p><p>Restam 12,5% de bateria.</p></div></div>
+          <div class="aviso" data-tipo="info"><svg class="icone" data-i="info-circle"></svg><div><p class="aviso-titulo">Informação</p><p>Há uma versão nova do app.</p></div></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="graficos-cores">
+        <h3>Cores de gráficos <span class="so-v1 am-pendente">Validar em fundo escuro e daltonismo</span></h3>
+        <div class="so-atual">
+          <p>Eixos X, Y e Z na convenção da Godot e do Blender, com luminosidades diferentes para daltonismo; faixas de escala para instrumentos. Gráficos de categoria usam as famílias de destaque.</p>
+          <div class="am-paleta"><span style="background:var(--grafico-x)">X</span><span style="background:var(--grafico-y)">Y</span><span style="background:var(--grafico-z)">Z</span><span style="background:var(--escala-faixa-ok)">ok</span><span style="background:var(--escala-faixa-atencao)">atenção</span><span style="background:var(--escala-faixa-perigo)">perigo</span></div>
+        </div>
+        <div class="so-v1" id="am-paletas"></div>
+      </div>
+
+      <div class="am-secao" id="tipografia">
+        <h3>Tipografia <span class="so-v1 am-pendente">Testar fontes e escala em apps reais</span></h3>
+        <p class="so-atual">Geist na interface (corpo de 14 px), Literata para leitura longa, JetBrains Mono para código. A Symbols Nerd Font é reserva.</p>
+        <p class="so-v1">Inter na interface (texto padrão de 16 px, 14 em contextos compactos), Source Serif 4 opcional para conteúdo editorial, JetBrains Mono para código. Numerais tabulares da Inter nas métricas.</p>
+        <div id="am-tipos"></div>
+        <div class="am-grade-2" style="margin-top: var(--e-4)">
+          <div class="am-caixa"><p class="am-nota">Leitura longa</p><p class="texto-editorial" style="margin:0">A serra recortava o céu do fim da tarde quando a última carta chegou, com a letra miúda de sempre e um selo que ninguém reconhecia.</p></div>
+          <div class="am-caixa"><p class="am-nota">Código e números</p><pre class="bloco-codigo"><span class="c-palavra">const</span> total = <span class="c-numero">1234.56</span>; <span class="c-comentario">// R$ 1.234,56</span></pre><p class="leitura" style="margin: var(--e-3) 0 0">1.234,56</p></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="espacos">
+        <h3>Espaços e raios</h3>
+        <div class="am-grade-2">
+          <div class="pilha" id="am-espacos" style="--espaco: 6px"></div>
+          <div><div class="am-linha" id="am-raios"></div><p class="am-nota" style="margin-top: var(--e-3)">Contêineres externos com raio igual ou maior que o dos internos.</p></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="sombras">
+        <h3>Sombras e elevação</h3>
+        <p class="so-atual">Botões com leve relevo que some ao pressionar; campos afundados; painéis quase sem sombra; menus e diálogos com sombra.</p>
+        <p class="so-v1">Integrada e contida sem sombra; flutuante e modal com sombra baixa, média ou alta. Nada de sombra decorativa em todo cartão.</p>
+        <div class="am-linha" id="am-sombras"></div>
+      </div>
+
+      <div class="am-secao" id="icones">
+        <h3>Ícones</h3>
+        <p>Tabler Icons (traço, MIT) nos controles e na navegação; preenchido só no item ativo. <span class="so-atual">Tamanhos 16 e 18 px.</span><span class="so-v1">Escala 12, 16, 20, 24, 32 e 40 px; ícones de categoria podem ser preenchidos.</span> Ícones ilustrativos de uma cor (game-icons.net) nos jogos.</p>
+        <div class="am-linha" style="margin-bottom: var(--e-4)" id="am-tamanhos-icone"></div>
+        <div class="am-icones" id="am-icones"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================== COMPONENTES -->
+    <section class="am-capitulo" id="componentes">
+      <h2>Componentes</h2>
+      <p class="am-intro">Cada linha mostra o componente em todos os estados, parados lado a lado (hover, pressionado e foco são simulados). Passe o mouse e use o Tab para ver os estados de verdade. <span class="so-v1 am-pendente">Estados combinados</span></p>
+
+      <div class="am-secao" id="botoes">
+        <h3>Botões</h3>
+        <p class="so-atual">Primário (preenchido, relevo), secundário (cinza com borda), terciário (só texto), destrutivo. Hover e pressionado são uma camada de 8% na cor do texto; ao pressionar, só o relevo some.</p>
+        <p class="so-v1">Primário preenchido com hover e pressionado explícitos; secundário tonal (container da família) como padrão e contornado como alternativa; terciário em acento; destrutivo em erro. Sem relevo.</p>
+        <div class="am-estados" data-am-matriz="botoes"></div>
+      </div>
+
+      <div class="am-secao" id="campos">
+        <h3>Campos</h3>
+        <div class="am-estados" data-am-matriz="campos"></div>
+        <div class="am-grade-3" style="margin-top: var(--e-5)">
+          <div class="campo"><label for="am-c1">Nome do servidor</label><input class="entrada" id="am-c1" placeholder="ex.: srv-app-02"><span class="ajuda">Letras, números e hífen.</span></div>
+          <div class="campo" data-estado="erro"><label for="am-c2">E-mail</label><input class="entrada" id="am-c2" value="andre@" aria-invalid="true"><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Falta o domínio depois do @ (ex.: andre@exemplo.com).</span></div>
+          <div class="campo"><label for="am-c3">Data</label><input class="entrada" id="am-c3" value="10/12/2026" inputmode="numeric"><span class="ajuda">DD/MM/AAAA</span></div>
+          <div class="campo"><label for="am-c4">Categoria</label><select class="selecao" id="am-c4"><option>Mercado</option><option>Transporte</option><option>Lazer</option></select></div>
+          <div class="campo"><label for="am-c5">Observações</label><textarea class="area-texto" id="am-c5" placeholder="Opcional"></textarea><span class="ajuda">0 de 280</span></div>
+          <div class="campo"><label for="am-c6">Pesquisa</label><div class="busca"><svg class="icone" data-i="search"></svg><input class="entrada" id="am-c6" type="search" placeholder="Buscar jogos"></div></div>
+          <div class="campo"><span class="rotulo">Volume <output class="texto-2">60%</output></span><input class="deslizante" type="range" value="60" aria-label="Volume"></div>
+          <div class="campo"><span class="rotulo">Faixa de anos <output class="texto-2">1990 a 2010</output></span><div class="deslizante-duplo"><input type="range" min="1950" max="2026" value="1990" aria-label="Ano inicial"><input type="range" min="1950" max="2026" value="2010" aria-label="Ano final"></div></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="selecao">
+        <h3>Seleção</h3>
+        <p>Caixa de seleção (múltipla, com indeterminado), opção (única), interruptor (efeito imediato), chips (filtro, entrada, sugestão) e controle segmentado (2 a 5 opções).</p>
+        <div class="am-estados" data-am-matriz="selecao"></div>
+        <div class="am-grade-2" style="margin-top: var(--e-5)">
+          <div class="pilha">
+            <span class="am-nota">Chips</span>
+            <div class="chips"><button class="chip" aria-pressed="true" type="button"><svg class="icone" data-i="check"></svg>Para 2</button><button class="chip" aria-pressed="false" type="button">Sozinho</button><button class="chip" type="button" aria-pressed="false">Com computador</button></div>
+            <div class="chips"><span class="chip">Lógica<button class="chip-remover" aria-label="Remover Lógica" type="button"><svg class="icone" data-i="x"></svg></button></span><span class="chip">Palavras<button class="chip-remover" aria-label="Remover Palavras" type="button"><svg class="icone" data-i="x"></svg></button></span><button class="chip chip-sugestao" type="button"><svg class="icone" data-i="plus"></svg>Cartas</button></div>
+          </div>
+          <div class="pilha">
+            <span class="am-nota">Segmentado e nível</span>
+            <div class="segmentado segmentado-largo" role="group" aria-label="Nível"><button type="button">Fácil</button><button type="button" aria-pressed="true">Médio</button><button type="button">Difícil</button></div>
+            <div class="opcoes-rapidas"><button class="chip-opcao" type="button"><small>Tamanho</small><span>9 × 9</span><svg class="icone" data-i="chevron-down"></svg></button><button class="chip-opcao" type="button"><small>Regras</small><span>Clássico</span><svg class="icone" data-i="chevron-down"></svg></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="navegacao">
+        <h3>Navegação</h3>
+        <p class="so-atual">Menu lateral com configurações no rodapé fixo, barra superior com migalhas, abas, barra inferior no celular com "Mais" no fim.</p>
+        <p class="so-v1">Desktop: navegação global na barra superior e contextual na lateral (filtros, categorias). Celular: barra inferior para poucas seções. Seleção tonal no container da família.</p>
+        <div class="am-estados" data-am-matriz="navegacao"></div>
+        <div class="am-grade-2" style="margin-top: var(--e-5)">
+          <div class="am-desktop">
+            <div class="barra-superior">
+              <div class="contexto"><ol class="migalhas"><li><a href="#navegacao">Servidores</a></li><li aria-current="page">srv-app-02</li></ol><h1>srv-app-02</h1></div>
+              <button class="botao botao-terciario botao-icone" type="button" aria-label="Notificações" title="Notificações"><svg class="icone" data-i="bell"></svg></button>
+              <button class="botao botao-terciario botao-icone" type="button" aria-label="Configurações" title="Configurações"><svg class="icone" data-i="settings"></svg></button>
+            </div>
+            <div class="abas" role="tablist" style="padding-inline: var(--e-3)"><button class="aba" role="tab" aria-selected="true">Visão geral</button><button class="aba" role="tab" aria-selected="false">Métricas</button><button class="aba" role="tab" aria-selected="false">Registros <span class="etiqueta" data-cor="erro">3</span></button></div>
+            <div style="display:grid;grid-template-columns:auto 1fr;min-height:200px">
+              <nav class="nav-lateral" style="width:200px">
+                <div class="nav-lista">
+                  <a class="nav-item" href="#navegacao" aria-current="page"><svg class="icone" data-i="layout-dashboard"></svg><span class="nav-rotulo">Painel</span></a>
+                  <a class="nav-item" href="#navegacao"><svg class="icone" data-i="server"></svg><span class="nav-rotulo">Servidores</span></a>
+                  <a class="nav-item" href="#navegacao"><svg class="icone" data-i="bell"></svg><span class="nav-rotulo">Alertas</span></a>
+                </div>
+                <div class="nav-rodape"><a class="nav-item" href="#navegacao"><svg class="icone" data-i="settings"></svg><span class="nav-rotulo">Configurações</span></a></div>
+              </nav>
+              <div style="padding: var(--e-4)" class="pilha">
+                <div class="paginacao"><button class="botao botao-terciario botao-icone" aria-label="Anterior" type="button"><svg class="icone" data-i="chevron-left"></svg></button><button class="botao botao-terciario" type="button">1</button><button class="botao botao-terciario" aria-current="page" type="button">2</button><button class="botao botao-terciario" type="button">3</button><button class="botao botao-terciario botao-icone" aria-label="Próxima" type="button"><svg class="icone" data-i="chevron-right"></svg></button><span class="paginacao-resumo">21 a 40 de 132</span></div>
+                <p class="am-nota">Paginação com a página atual marcada; ao lado, o menu com atalhos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pilha">
+            <div class="flutuante menu" role="menu" style="width: 240px">
+              <button class="menu-item" role="menuitem" type="button"><svg class="icone" data-i="pencil"></svg>Editar<kbd>E</kbd></button>
+              <button class="menu-item f-hover" role="menuitem" type="button"><svg class="icone" data-i="copy"></svg>Duplicar<kbd>Ctrl D</kbd></button>
+              <button class="menu-item" role="menuitem" type="button"><svg class="icone" data-i="share"></svg>Compartilhar</button>
+              <div class="menu-separador"></div>
+              <button class="menu-item menu-item-perigo" role="menuitem" type="button"><svg class="icone" data-i="trash"></svg>Excluir</button>
+            </div>
+            <div class="nav-inferior" style="border-radius: var(--raio-painel); max-width: 360px">
+              <a href="#navegacao" aria-current="page"><span class="marca-icone"><svg class="icone" data-i="home"></svg></span>Início</a>
+              <a href="#navegacao"><span class="marca-icone"><svg class="icone" data-i="star"></svg><span class="contador">2</span></span>Favoritos</a>
+              <a href="#navegacao"><span class="marca-icone"><svg class="icone" data-i="search"></svg></span>Buscar</a>
+              <a href="#navegacao"><span class="marca-icone"><svg class="icone" data-i="dots"></svg></span>Mais</a>
+            </div>
+            <div class="am-linha"><span class="am-nota">Atalhos:</span><kbd class="tecla">Ctrl</kbd><kbd class="tecla">K</kbd><span class="am-nota">abre a busca</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="cartoes">
+        <h3>Cartões</h3>
+        <p>Informativo (neutro), categoria (com a cor da categoria), seleção (estado persistente) e conteúdo (capa, metadados). <span class="so-atual">A categoria tem duas variantes vindas dos apps; o padrão está em decisão.</span><span class="so-v1">Na 1.0 a categoria usa o container da família, o ícone em acento e o título no texto do container.</span></p>
+        <div class="am-estados" data-am-matriz="cartoes"></div>
+        <h4 class="am-sub">Categoria: suave, 3 colunas (Minijogos)</h4>
+        <ul class="grade-atalhos" id="am-cats-suave"></ul>
+        <h4 class="am-sub">Categoria: quadro, 2 colunas (Assistente de Tabuleiro e Ferramentas)</h4>
+        <ul class="grade-atalhos" data-colunas="2" id="am-cats-quadro"></ul>
+        <div class="am-grade-3" style="margin-top: var(--e-5)">
+          <div class="painel pilha"><span class="ui-subtitulo">Informativo</span><p class="texto-2" style="margin:0">O backup diário roda às 03:00 e guarda as últimas 7 cópias.</p><div class="grupo-acoes"><button class="botao" type="button">Ver cópias</button><button class="botao botao-terciario" type="button">Configurar</button></div></div>
+          <div class="pilha"><span class="am-nota">Seleção</span><div class="grade-opcoes"><button class="cartao-opcao" aria-pressed="true" type="button"><strong>Contra o computador</strong><small>Fácil, médio ou difícil</small></button><button class="cartao-opcao" aria-pressed="false" type="button"><strong>Dois jogadores</strong><small>No mesmo aparelho</small></button></div></div>
+          <a class="cartao-midia" href="#cartoes"><span class="cartao-midia-capa" style="--proporcao: 16/10"><span class="am-capa" style="position:absolute;inset:0;border-radius:0"><svg class="icone" data-i="news"></svg></span><span class="cartao-midia-nota"><svg class="icone" data-i="clock"></svg>6 min</span></span><span class="cartao-midia-titulo">Chuva volta ao Sul com frente fria no fim de semana</span><span class="cartao-midia-meta">Clima · 10/12/2026 14:30</span></a>
+        </div>
+      </div>
+
+      <div class="am-secao" id="listas">
+        <h3>Listas</h3>
+        <div class="am-estados" data-am-matriz="listas"></div>
+        <div class="am-grade-2" style="margin-top: var(--e-5)">
+          <section class="grupo-config"><h2 class="grupo-config-titulo">Preferências</h2>
+            <div class="lista-config">
+              <label class="linha-config"><svg class="icone" data-i="volume"></svg><span class="linha-texto"><span class="linha-titulo">Sons</span><span class="linha-descricao">Sons curtos nas peças, nos erros e no fim da partida</span></span><input class="interruptor" type="checkbox" role="switch"></label>
+              <label class="linha-config"><svg class="icone" data-i="device-mobile-vibration"></svg><span class="linha-texto"><span class="linha-titulo">Vibração</span><span class="linha-descricao">Ao tocar, encaixar peças, errar e vencer</span></span><input class="interruptor" type="checkbox" role="switch" checked></label>
+              <button class="linha-config" type="button"><svg class="icone" data-i="download"></svg><span class="linha-texto"><span class="linha-titulo">Exportar progresso</span><span class="linha-descricao">Salva partidas e recordes num arquivo</span></span><span class="roda" aria-hidden="true"></span></button>
+              <button class="linha-config linha-config-perigo" type="button"><svg class="icone" data-i="trash"></svg><span class="linha-texto"><span class="linha-titulo">Apagar todo o progresso</span><span class="linha-descricao">Pede confirmação antes</span></span></button>
+            </div>
+          </section>
+          <div class="pilha">
+            <ul class="lista-itens">
+              <li class="linha-item"><button class="linha-item-abrir" type="button"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria: var(--roxo)"><svg class="icone" data-i="puzzle"></svg></span><span class="linha-item-texto"><span class="linha-item-titulo">Sudoku</span><span class="linha-item-descricao">Números de 1 a 9 sem repetir</span></span></button><button class="botao-favorito" aria-pressed="true" aria-label="Favorito" type="button"><svg class="icone" data-i="star"></svg></button></li>
+              <li class="linha-item"><button class="linha-item-abrir" type="button"><span class="quadro-icone" data-categoria="teal" style="--cor-categoria: var(--teal)"><svg class="icone" data-i="abc"></svg></span><span class="linha-item-texto"><span class="linha-item-titulo">Termo</span><span class="linha-item-descricao">Descubra a palavra em seis tentativas</span></span></button><button class="botao-favorito" aria-pressed="false" aria-label="Favorito" type="button"><svg class="icone" data-i="star"></svg></button></li>
+            </ul>
+            <details class="acordeao" open><summary>Como pontuar</summary><div>Cada linha completa vale 10 pontos; linhas simultâneas valem em dobro.</div></details>
+            <details class="acordeao"><summary>Regras opcionais</summary><div>Desfazer ilimitado e dicas.</div></details>
+            <ul class="arvore" role="tree" aria-label="Arquivos">
+              <li role="treeitem" aria-expanded="true"><span class="arvore-item"><svg class="icone arvore-seta" data-i="chevron-down"></svg><svg class="icone" data-i="folder"></svg>components</span>
+                <ul role="group"><li role="treeitem" aria-selected="true"><span class="arvore-item"><svg class="icone" data-i="file-text"></svg>bundle.css</span></li><li role="treeitem"><span class="arvore-item"><svg class="icone" data-i="file-text"></svg>README.md</span></li></ul></li>
+              <li role="treeitem" aria-expanded="false"><span class="arvore-item"><svg class="icone arvore-seta" data-i="chevron-down"></svg><svg class="icone" data-i="folder"></svg>v1</span><ul role="group"><li role="treeitem"><span class="arvore-item">tema-1.0.css</span></li></ul></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="sobreposicoes">
+        <h3>Diálogos, folha inferior, snackbar e dica <span class="so-v1 am-pendente">Scrim de 48%</span></h3>
+        <div class="am-grade-2">
+          <div class="am-palco"><div class="dialogo"><div class="dialogo-icone"><svg class="icone" data-i="trash"></svg></div><h2>Excluir srv-app-02?</h2><p>O servidor sai do painel e os alertas dele param. Os registros ficam guardados por 30 dias.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Excluir servidor</button></div></div></div>
+          <div class="am-palco am-palco-folha"><div class="am-folha-parada"><button class="folha-alca" aria-label="Fechar" type="button"></button><h2>Tamanho</h2><p>Escolha o tamanho do tabuleiro.</p><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>6 × 6</div><div class="menu-item" style="min-height:48px;background:var(--primaria-fundo)"><svg class="icone" data-i="grid-dots"></svg>9 × 9</div><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>Personalizado</div></div></div>
+        </div>
+        <div class="am-linha" style="margin-top: var(--e-4)">
+          <div class="toast"><svg class="icone" data-i="circle-check"></svg><span class="toast-texto">Alterações salvas.</span><button class="botao botao-terciario" type="button">Desfazer</button></div>
+          <div class="toast" data-tipo="erro"><svg class="icone" data-i="circle-x"></svg><span class="toast-texto">Sem conexão. Tentando de novo.</span></div>
+          <span class="com-dica" data-dica="Copiar o endereço" data-aberta><button class="botao botao-icone" aria-label="Copiar" type="button"><svg class="icone" data-i="copy"></svg></button></span>
+          <span class="com-dica" data-dica="Passe o mouse ou foque"><button class="botao botao-icone" aria-label="Ajuda" type="button"><svg class="icone" data-i="help"></svg></button></span>
+        </div>
+        <div class="am-linha" style="margin-top: var(--e-4)">
+          <button class="botao" type="button" data-od-dialogo="am-dialogo-real">Abrir diálogo de verdade</button>
+          <button class="botao" type="button" data-od-dialogo="am-folha-real">Abrir folha de verdade</button>
+          <button class="botao" type="button" id="am-toast">Mostrar snackbar</button>
+        </div>
+        <dialog class="dialogo" id="am-dialogo-real"><h2>Descartar o rascunho?</h2><p>O texto digitado será perdido.</p><form method="dialog" class="grupo-acoes"><button class="botao" value="nao">Continuar editando</button><button class="botao botao-destrutivo botao-forte" value="sim">Descartar rascunho</button></form></dialog>
+        <dialog class="folha-inferior" id="am-folha-real"><button class="folha-alca" aria-label="Fechar" type="button" data-od-fechar></button><h2>Compartilhar</h2><p>Envie o resultado da partida.</p><button class="menu-item" type="button"><svg class="icone" data-i="copy"></svg>Copiar texto</button><button class="menu-item" type="button"><svg class="icone" data-i="share"></svg>Outros apps</button></dialog>
+      </div>
+
+      <div class="am-secao" id="dados">
+        <h3>Tabelas, gráficos, progresso, métricas e etiquetas</h3>
+        <div class="am-grade-2">
+          <div class="tabela-envolucro"><table class="tabela"><thead><tr><th>Servidor</th><th>Estado</th><th class="numero">CPU</th><th class="numero">Memória</th></tr></thead><tbody>
+            <tr><td>srv-app-01</td><td><span class="etiqueta" data-cor="sucesso"><svg class="icone" data-i="circle-check"></svg>Ativo</span></td><td class="numero">23,4%</td><td class="numero">1.024 MB</td></tr>
+            <tr><td>srv-app-02</td><td><span class="etiqueta" data-cor="aviso"><svg class="icone" data-i="alert-triangle"></svg>Lento</span></td><td class="numero">87,0%</td><td class="numero">3.712 MB</td></tr>
+            <tr><td>srv-bd-01</td><td><span class="etiqueta" data-cor="erro"><svg class="icone" data-i="circle-x"></svg>Parado</span></td><td class="numero">0,0%</td><td class="numero">0 MB</td></tr>
+            <tr><td>srv-web-01</td><td><span class="etiqueta" data-cor="info"><svg class="icone" data-i="info-circle"></svg>Atualizando</span></td><td class="numero">41,2%</td><td class="numero">2.048 MB</td></tr>
+          </tbody></table></div>
+          <div class="am-caixa"><svg class="am-grafico" id="am-grafico-barras" viewBox="0 0 360 180" role="img" aria-label="Gastos por categoria"></svg><div class="am-legenda" id="am-legenda-barras"></div></div>
+          <div class="am-caixa"><svg class="am-grafico" id="am-grafico-linhas" viewBox="0 0 360 180" role="img" aria-label="Uso de CPU nas últimas horas"></svg><div class="am-legenda" id="am-legenda-linhas"></div></div>
+          <div class="pilha">
+            <div class="am-metricas">
+              <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="wallet"></svg>Saldo</span><span class="metrica-valor">R$ 4.218,90</span><span class="metrica-variacao" data-tipo="sucesso"><svg class="icone icone-p" data-i="trending-up"></svg>12,5% no mês</span></div>
+              <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="cpu"></svg>CPU</span><span class="metrica-valor">87<small>%</small></span><span class="metrica-variacao" data-tipo="aviso"><svg class="icone icone-p" data-i="alert-triangle"></svg>acima de 80%</span></div>
+            </div>
+            <div class="progresso-grupo"><div class="progresso-legenda"><span>Baixando mapas</span><span>64%</span></div><progress class="progresso" value="64" max="100"></progress></div>
+            <div class="progresso-grupo"><div class="progresso-legenda"><span>Procurando</span><span>sem tempo estimado</span></div><progress class="progresso"></progress></div>
+            <div class="am-linha"><svg class="progresso-circular" viewBox="0 0 36 36" aria-label="60%"><circle class="pc-trilho"/><circle class="pc-valor" style="--p:.6"/></svg><svg class="progresso-circular" viewBox="0 0 36 36" aria-label="Carregando"><circle class="pc-trilho"/><circle class="pc-valor"/></svg>
+              <span class="etiqueta">Neutra</span><span class="etiqueta" data-cor="primaria">Primária</span><span class="etiqueta" data-cor="secundaria">Secundária</span><span class="etiqueta" data-cor="sucesso">Sucesso</span><span class="etiqueta" data-cor="erro">Erro</span><span class="etiqueta" data-cor="aviso">Aviso</span><span class="etiqueta" data-cor="info">Info</span>
+              <span class="selo"><svg class="icone" data-i="users"></svg>2 a 4 jogadores</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="feedback">
+        <h3>Avisos, estados vazios e carregamento</h3>
+        <div class="am-grade-3">
+          <div class="vazio"><svg class="icone" data-i="search"></svg><strong>Nada encontrado</strong><span>Tente outro nome ou tire os filtros.</span><button class="botao" type="button">Limpar filtros</button></div>
+          <div class="vazio-simples"><svg class="icone" data-i="bookmark"></svg><strong>Nenhuma notícia salva</strong><span>Toque no marcador de uma notícia para ler depois.</span></div>
+          <div class="pilha"><div class="carregando"><span class="roda" aria-hidden="true"></span>Montando a partida…</div><span class="esqueleto esqueleto-texto" style="width:80%"></span><span class="esqueleto esqueleto-texto" style="width:60%"></span><span class="esqueleto" style="height:72px"></span></div>
+        </div>
+        <p class="am-nota" style="margin-top: var(--e-3)">À esquerda a moldura tracejada (páginas de conteúdo); no meio, sem moldura (apps). Qual vira o padrão está em decisão.</p>
+      </div>
+
+      <div class="am-secao" id="complementares">
+        <h3>Complementares</h3>
+        <div class="am-grade-2">
+          <div class="pilha"><div class="terminal-cabecalho"><svg class="icone" data-i="terminal-2"></svg>bash</div><pre class="bloco-codigo"><span class="prompt">$</span> python3 -m http.server 8000
+<span class="c-comentario"># abra http://localhost:8000/site/</span></pre></div>
+          <div class="pilha" style="align-items:flex-start"><button class="fab" type="button" aria-label="Nova transação"><svg class="icone" data-i="plus"></svg></button><button class="fab" type="button"><svg class="icone" data-i="plus"></svg><span>Nova transação</span></button><a class="link-externo" href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== PADRÕES -->
+    <section class="am-capitulo" id="padroes">
+      <h2>Padrões compostos</h2>
+      <p class="am-intro">Combinações que se repetem: formulário, pesquisa, configurações, painel, confirmação, mestre-detalhe e os estados de vazio, erro e carregamento.</p>
+
+      <div class="am-secao" id="formulario">
+        <h3>Formulário</h3>
+        <form class="am-caixa pilha" style="max-width: 560px" onsubmit="return false">
+          <div class="campo"><label for="f-nome">Nome da conta</label><input class="entrada" id="f-nome" value="Conta corrente"></div>
+          <div class="am-grade-2" style="gap: var(--e-3)"><div class="campo"><label for="f-saldo">Saldo inicial</label><input class="entrada" id="f-saldo" value="R$ 1.234,56" inputmode="decimal"></div><div class="campo"><label for="f-data">Desde</label><input class="entrada" id="f-data" value="01/12/2026"></div></div>
+          <div class="campo"><span class="rotulo">Tipo</span><div class="segmentado segmentado-largo" role="radiogroup"><label><input type="radio" name="f-tipo" checked><span>Corrente</span></label><label><input type="radio" name="f-tipo"><span>Poupança</span></label><label><input type="radio" name="f-tipo"><span>Cartão</span></label></div></div>
+          <div class="campo" data-estado="erro"><label for="f-banco">Banco</label><input class="entrada" id="f-banco" aria-invalid="true" value=""><span class="mensagem mensagem-erro"><svg class="icone" data-i="alert-circle"></svg>Escolha o banco para importar o extrato.</span></div>
+          <label class="escolha"><input type="checkbox" checked>Incluir no saldo total</label>
+          <div class="grupo-acoes" style="justify-content:flex-end"><button class="botao botao-terciario" type="button">Cancelar</button><button class="botao botao-primario" type="button" aria-busy="true"><span>Salvar conta</span></button></div>
+        </form>
+      </div>
+
+      <div class="am-secao" id="pesquisa">
+        <h3>Pesquisa</h3>
+        <div class="am-caixa-fundo pilha">
+          <div class="busca"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" value="sudo" aria-label="Pesquisa"></div>
+          <div class="chips"><button class="chip" aria-pressed="true" type="button">Todos</button><button class="chip" aria-pressed="false" type="button">Lógica</button><button class="chip" aria-pressed="false" type="button">Números</button><button class="chip" aria-pressed="false" type="button">Para 2</button></div>
+          <span class="am-nota">2 resultados para "sudo"</span>
+          <ul class="lista-itens">
+            <li class="linha-item"><button class="linha-item-abrir" type="button"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria: var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="linha-item-texto"><span class="linha-item-titulo">Sudoku</span><span class="linha-item-descricao">Lógica · números de 1 a 9</span></span></button></li>
+            <li class="linha-item"><button class="linha-item-abrir" type="button"><span class="quadro-icone" data-categoria="indigo" style="--cor-categoria: var(--indigo)"><svg class="icone" data-i="math"></svg></span><span class="linha-item-texto"><span class="linha-item-titulo">Sudoku Killer</span><span class="linha-item-descricao">Números · somas nas gaiolas</span></span></button></li>
+          </ul>
+          <div class="vazio-simples so-atual" hidden></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="configuracoes">
+        <h3>Configurações</h3>
+        <p>Aparência sempre primeiro; depois as seções do projeto; Sobre no fim.</p>
+        <div class="am-grade-2">
+          <div>
+            <section class="grupo-config"><h2 class="grupo-config-titulo">Aparência</h2><div class="lista-config"><button class="linha-config" type="button"><svg class="icone" data-i="palette"></svg><span class="linha-texto"><span class="linha-titulo">Aparência</span><span class="linha-descricao">Escuro, Laranja, Equilibrada</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
+            <section class="grupo-config"><h2 class="grupo-config-titulo">Sobre</h2><div class="lista-config"><div class="linha-config"><svg class="icone" data-i="info-circle"></svg><span class="linha-texto"><span class="linha-titulo">Versão</span></span><span class="linha-valor">0.24.1</span></div><button class="linha-config" type="button"><svg class="icone" data-i="license"></svg><span class="linha-texto"><span class="linha-titulo">Créditos e licenças</span><span class="linha-descricao">Quem fez e materiais de terceiros</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
+          </div>
+          <div class="am-caixa pilha">
+            <div class="config-grupo"><span class="rotulo">Tema</span><div class="segmentado"><button type="button" aria-pressed="true">Sistema</button><button type="button">Claro</button><button type="button">Escuro</button></div></div>
+            <div class="config-grupo"><span class="rotulo">Cor principal</span><div class="amostras-cor" id="am-amostras-cfg"></div></div>
+            <label class="escolha" style="justify-content:space-between"><span>Reduzir animações</span><input class="interruptor" type="checkbox" role="switch"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="painel">
+        <h3>Painel (dashboard)</h3>
+        <div class="am-desktop">
+          <div class="barra-superior"><div class="contexto"><h1>Visão geral</h1></div><div class="busca" style="width:240px"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" placeholder="Buscar" aria-label="Buscar"></div><button class="botao botao-primario" type="button"><svg class="icone" data-i="plus"></svg><span>Adicionar servidor</span></button></div>
+          <div class="am-painel-dash">
+            <nav><span class="nav-grupo">Filtros</span><a class="nav-item" href="#painel" aria-current="page"><svg class="icone" data-i="server"></svg>Todos</a><a class="nav-item" href="#painel"><svg class="icone" data-i="alert-triangle"></svg>Com alerta</a><a class="nav-item" href="#painel"><svg class="icone" data-i="circle-x"></svg>Parados</a></nav>
+            <div>
+              <div class="am-metricas">
+                <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="server"></svg>Servidores</span><span class="metrica-valor">12</span><span class="metrica-variacao">2 novos</span></div>
+                <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="activity"></svg>Disponibilidade</span><span class="metrica-valor">99,2<small>%</small></span><span class="metrica-variacao" data-tipo="sucesso"><svg class="icone icone-p" data-i="trending-up"></svg>0,3 p.p.</span></div>
+                <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="bell"></svg>Alertas</span><span class="metrica-valor">3</span><span class="metrica-variacao" data-tipo="erro"><svg class="icone icone-p" data-i="alert-triangle"></svg>1 crítico</span></div>
+              </div>
+              <div class="aviso" data-tipo="aviso"><svg class="icone" data-i="alert-triangle"></svg><div><p class="aviso-titulo">srv-app-02 está lento</p><p>CPU acima de 80% há 15 minutos. <a href="#painel">Ver métricas</a></p></div></div>
+              <div class="am-caixa"><svg class="am-grafico" data-am-grafico="linhas" viewBox="0 0 720 180" role="img" aria-label="CPU"></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="confirmacao">
+        <h3>Confirmação</h3>
+        <p>Ação destrutiva pede confirmação conforme o risco; a reversível vira snackbar com Desfazer.</p>
+        <div class="am-grade-2">
+          <div class="am-palco"><div class="dialogo"><h2>Apagar todo o progresso?</h2><p>Partidas, recordes e preferências deste aparelho serão apagados. Exporte uma cópia antes se quiser guardar.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Apagar progresso</button></div></div></div>
+          <div class="am-palco"><div class="toast"><svg class="icone" data-i="circle-check"></svg><span class="toast-texto">Transação excluída.</span><button class="botao botao-terciario" type="button">Desfazer</button></div></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="mestre-detalhe">
+        <h3>Mestre-detalhe</h3>
+        <div class="am-desktop am-mestre">
+          <aside><div class="busca" style="margin-bottom: var(--e-2)"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" placeholder="Filtrar" aria-label="Filtrar"></div>
+            <div class="am-mestre-item" aria-selected="true"><strong>srv-app-02</strong><small>Lento · 87% de CPU</small></div>
+            <div class="am-mestre-item"><strong>srv-app-01</strong><small>Ativo · 23% de CPU</small></div>
+            <div class="am-mestre-item"><strong>srv-bd-01</strong><small>Parado desde 10/12/2026 09:12</small></div>
+          </aside>
+          <section>
+            <div class="am-linha"><h4 class="ui-titulo" style="margin:0">srv-app-02</h4><span class="etiqueta" data-cor="aviso"><svg class="icone" data-i="alert-triangle"></svg>Lento</span><span class="empurra"></span><button class="botao" type="button"><svg class="icone" data-i="refresh"></svg><span>Reiniciar</span></button></div>
+            <div class="am-metricas"><div class="metrica"><span class="metrica-rotulo">CPU</span><span class="metrica-valor">87<small>%</small></span></div><div class="metrica"><span class="metrica-rotulo">Memória</span><span class="metrica-valor">3,6<small>GB</small></span></div><div class="metrica"><span class="metrica-rotulo">Ativo há</span><span class="metrica-valor">12<small>dias</small></span></div></div>
+            <div class="campo"><label for="md-ip">Endereço</label><input class="entrada" id="md-ip" value="10.0.0.12" readonly></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="am-secao" id="estados-tela">
+        <h3>Estados de tela: vazio, erro e carregando</h3>
+        <div class="am-grade-3">
+          <div class="am-caixa-fundo"><div class="vazio-simples"><svg class="icone" data-i="inbox"></svg><strong>Nenhuma transação ainda</strong><span>Adicione a primeira para ver o saldo do mês.</span><button class="botao botao-primario" type="button"><svg class="icone" data-i="plus"></svg><span>Nova transação</span></button></div></div>
+          <div class="am-caixa-fundo"><div class="vazio-simples"><svg class="icone" data-i="cloud-off" style="color: var(--erro-texto); opacity:1"></svg><strong>Não foi possível carregar</strong><span>Sem conexão com o servidor. Verifique a internet e tente de novo.</span><button class="botao" type="button"><svg class="icone" data-i="refresh"></svg><span>Tentar de novo</span></button></div></div>
+          <div class="am-caixa-fundo"><div class="carregando carregando-tela" style="min-height:220px"><div class="pilha" style="align-items:center"><span class="roda" aria-hidden="true"></span><span>Carregando notícias…</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== APPS -->
+    <section class="am-capitulo" id="apps">
+      <h2>Apps no celular</h2>
+      <p class="am-intro">Quatro apps simulados com telas reais. Os botões embaixo de cada celular trocam a tela; dentro dela, a navegação também funciona. A tela aberta continua a mesma quando você troca a versão.</p>
+      <div class="am-celulares">
+
+        <!-- ============ MINIJOGOS ============ -->
+        <div class="am-app" data-am-app="jogos">
+          <h4>Minijogos</h4><p>Jogos simples, sozinho ou a dois. Cartões de categoria, tela antes do jogo, partida e pop-up de fim.</p>
+          <div class="am-celular"><div class="am-tela"><div class="tela-app">
+            <div data-am-tela="inicio" class="am-ativa">
+              <header class="barra-superior barra-centro"><div class="contexto"><h1>Minijogos</h1></div><button class="botao botao-terciario botao-icone" aria-label="Buscar" type="button"><svg class="icone" data-i="search"></svg></button></header>
+              <div class="tela-conteudo">
+                <div class="secao-tela"><h2 class="titulo-secao">Jogados por último</h2>
+                  <div class="atalhos-recentes">
+                    <button class="atalho" data-am-ir="preparo" type="button"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo)"><svg class="icone" data-i="grid-dots"></svg></span><span class="atalho-nome">Sudoku</span></button>
+                    <button class="atalho" type="button"><span class="quadro-icone" data-categoria="teal" style="--cor-categoria:var(--teal)"><svg class="icone" data-i="abc"></svg></span><span class="atalho-nome">Termo</span></button>
+                    <button class="atalho" type="button"><span class="quadro-icone" data-categoria="bronze" style="--cor-categoria:var(--bronze)"><svg class="icone" data-i="cards"></svg></span><span class="atalho-nome">Paciência</span></button>
+                    <button class="atalho" type="button"><span class="quadro-icone" data-categoria="lima" style="--cor-categoria:var(--lima)"><svg class="icone" data-i="world"></svg></span><span class="atalho-nome">Bandeiras</span></button>
+                  </div></div>
+                <div class="secao-tela"><h2 class="titulo-secao">Categorias</h2>
+                  <ul class="grade-atalhos">
+                    <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" data-am-ir="categoria" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="puzzle"></svg></span><span class="cartao-atalho-nome">Lógica</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="indigo" style="--cor-categoria:var(--indigo)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="math"></svg></span><span class="cartao-atalho-nome">Números</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="teal" style="--cor-categoria:var(--teal)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="abc"></svg></span><span class="cartao-atalho-nome">Palavras</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="fucsia" style="--cor-categoria:var(--fucsia)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="brain"></svg></span><span class="cartao-atalho-nome">Conhecimento e memória</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="malva" style="--cor-categoria:var(--malva)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="users"></svg></span><span class="cartao-atalho-nome">Em grupo</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="lima" style="--cor-categoria:var(--lima)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="world"></svg></span><span class="cartao-atalho-nome">Geografia</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="bronze" style="--cor-categoria:var(--bronze)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="cards"></svg></span><span class="cartao-atalho-nome">Cartas</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="laranja" style="--cor-categoria:var(--laranja)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="chess-knight"></svg></span><span class="cartao-atalho-nome">Tabuleiro e dados</span></button></li>
+                    <li><button class="cartao-atalho" data-categoria="oliva" style="--cor-categoria:var(--oliva)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="arrows-move"></svg></span><span class="cartao-atalho-nome">Mover e encaixar</span></button></li>
+                  </ul></div>
+                <button class="botao botao-primario" type="button" style="width:100%"><svg class="icone" data-i="layout-grid"></svg><span>Todos os jogos</span></button>
+              </div>
+            </div>
+            <div data-am-tela="categoria">
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="inicio" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Lógica</h1></div></header>
+              <div class="tela-conteudo">
+                <p class="texto-2" style="margin:0">Puzzles com uma solução, resolvidos por raciocínio.</p>
+                <ul class="grade-atalhos">
+                  <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" data-am-ir="preparo" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="grid-dots"></svg></span><span class="cartao-atalho-nome">Sudoku</span></button></li>
+                  <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="bomb"></svg></span><span class="cartao-atalho-nome">Campo Minado</span></button></li>
+                  <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="bulb"></svg></span><span class="cartao-atalho-nome">Lâmpadas</span></button></li>
+                  <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="crown"></svg></span><span class="cartao-atalho-nome">Rainhas</span></button></li>
+                  <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="tent"></svg></span><span class="cartao-atalho-nome">Tendas</span></button></li>
+                  <li><button class="cartao-atalho" data-categoria="roxo" style="--cor-categoria:var(--roxo)" type="button"><span class="cartao-atalho-icone"><svg class="icone" data-i="users"></svg></span><span class="cartao-atalho-nome">Charada</span><span class="cartao-atalho-canto" title="Para mais de um"><svg class="icone" data-i="users"></svg></span></button></li>
+                </ul>
+              </div>
+            </div>
+            <div data-am-tela="preparo" data-sem-nav>
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="categoria" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Sudoku</h1></div></header>
+              <div class="tela-conteudo am-sem-margem"><div class="preparo">
+                <div class="preparo-corpo" style="padding-top: var(--e-4)">
+                  <header class="preparo-cabeca"><span class="quadro-icone" data-categoria="roxo" style="--cor-categoria:var(--roxo); --tamanho: 80px"><svg class="icone" data-i="grid-dots"></svg></span><span class="preparo-texto"><span class="preparo-nome">Sudoku</span><span class="preparo-descricao">Números de 1 a 9 sem repetir na linha, na coluna e na caixa.</span></span></header>
+                  <div class="preparo-info"><button class="botao" type="button"><svg class="icone" data-i="help"></svg><span>Como jogar</span></button><span class="preparo-estatisticas"><span>12 partidas · 7 vitórias</span><span>Recorde nesta opção: <strong>3:41</strong></span></span></div>
+                </div>
+                <div class="preparo-continuar"><button class="botao botao-grande" type="button" style="width:auto;padding-inline:var(--e-5)" data-am-ir="partida"><svg class="icone" data-i="player-play"></svg><span>Continuar partida</span></button><small>Médio · 04:12 jogados</small></div>
+                <div class="rodape-acao">
+                  <div class="segmentado segmentado-largo" role="group" aria-label="Nível"><button type="button">Fácil</button><button type="button" aria-pressed="true">Médio</button><button type="button">Difícil</button></div>
+                  <button class="botao botao-primario botao-grande" type="button" data-am-ir="partida"><svg class="icone" data-i="player-play"></svg><span>Jogar</span></button>
+                </div>
+              </div></div>
+            </div>
+            <div data-am-tela="partida" data-sem-nav>
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="preparo" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Sudoku</h1></div><button class="botao botao-terciario botao-icone" aria-label="Recomeçar" type="button"><svg class="icone" data-i="refresh"></svg></button></header>
+              <div class="tela-conteudo am-sem-margem"><div class="tela-atividade" style="padding-top: var(--e-2)">
+                <div class="faixa-atividade"><span>Médio</span><span class="leitura-pequena">04:12</span><button class="botao botao-terciario botao-icone" aria-label="Como jogar" type="button"><svg class="icone" data-i="help"></svg></button></div>
+                <div class="area-principal" style="padding-inline: var(--grade-margem-compacta)"><div class="am-tabuleiro" id="am-tabuleiro"></div></div>
+                <p class="linha-status" style="margin:0;padding-inline:var(--grade-margem-compacta);text-align:center">3 casas erradas destacadas</p>
+                <div class="controles-atividade">
+                  <div class="am-teclado"><button class="botao" type="button">1</button><button class="botao" type="button">2</button><button class="botao" type="button">3</button><button class="botao" type="button">4</button><button class="botao" type="button">5</button><button class="botao" type="button">6</button></div>
+                  <button class="botao botao-terciario" type="button"><svg class="icone" data-i="arrow-back-up"></svg><span>Desfazer</span></button>
+                  <button class="botao botao-terciario" type="button"><svg class="icone" data-i="pencil"></svg><span>Notas</span></button>
+                  <button class="botao botao-terciario" type="button" data-am-resultado><svg class="icone" data-i="trophy"></svg><span>Simular fim</span></button>
+                </div>
+              </div></div>
+              <div class="resultado-fundo" data-tipo="vitoria" hidden data-am-popup>
+                <div class="confete" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i></div>
+                <div class="resultado" role="dialog" aria-modal="true" aria-label="Vitória"><h2 class="resultado-cabecalho">Vitória</h2><p class="resultado-texto">Novo recorde no Médio!</p>
+                  <p class="resultado-detalhes"><span><small>Tempo</small><strong>3:28</strong></span><span><small>Erros</small><strong>1</strong></span><span><small>Dicas</small><strong>0</strong></span></p>
+                  <div class="resultado-acoes"><button class="botao" type="button" data-am-ir="preparo"><svg class="icone" data-i="adjustments-horizontal"></svg><span>Mudar opções</span></button><button class="botao botao-primario" type="button" data-am-fechar-popup><svg class="icone" data-i="refresh"></svg><span>Novo jogo</span></button></div>
+                  <button class="botao botao-terciario" type="button" data-am-fechar-popup><svg class="icone" data-i="eye"></svg><span>Ver tabuleiro</span></button></div>
+              </div>
+            </div>
+            <div data-am-tela="mais">
+              <header class="barra-superior barra-centro"><div class="contexto"><h1>Mais</h1></div></header>
+              <div class="tela-conteudo">
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Aparência</h2><div class="lista-config"><button class="linha-config" type="button"><svg class="icone" data-i="palette"></svg><span class="linha-texto"><span class="linha-titulo">Aparência</span><span class="linha-descricao">Escuro, Laranja, Equilibrada</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Preferências</h2><div class="lista-config">
+                  <label class="linha-config"><svg class="icone" data-i="volume"></svg><span class="linha-texto"><span class="linha-titulo">Sons</span><span class="linha-descricao">Peças, erros e fim da partida</span></span><input class="interruptor" type="checkbox" role="switch"></label>
+                  <label class="linha-config"><svg class="icone" data-i="device-mobile-vibration"></svg><span class="linha-texto"><span class="linha-titulo">Vibração</span><span class="linha-descricao">Ao tocar, errar e vencer</span></span><input class="interruptor" type="checkbox" role="switch" checked></label></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Progresso</h2><div class="lista-config">
+                  <button class="linha-config" type="button"><svg class="icone" data-i="trophy"></svg><span class="linha-texto"><span class="linha-titulo">Recordes</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button>
+                  <button class="linha-config linha-config-perigo" type="button"><svg class="icone" data-i="trash"></svg><span class="linha-texto"><span class="linha-titulo">Apagar todo o progresso</span></span></button></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Sobre</h2><div class="lista-config">
+                  <div class="linha-config"><svg class="icone" data-i="info-circle"></svg><span class="linha-texto"><span class="linha-titulo">Versão</span></span><span class="linha-valor">0.24.1</span></div>
+                  <button class="linha-config" type="button" data-am-ir="creditos"><svg class="icone" data-i="license"></svg><span class="linha-texto"><span class="linha-titulo">Créditos e licenças</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
+              </div>
+            </div>
+            <div data-am-tela="creditos">
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="mais" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Sobre o app</h1></div></header>
+              <div class="tela-conteudo">
+                <div class="lista-config"><div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Licença</span><span class="linha-descricao">Código aberto: você pode usar, estudar, mudar e redistribuir</span></span><span class="linha-valor">GPL-3.0</span></div></div>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Quem fez</h2><div class="lista-config"><div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Idealização e design</span><span class="linha-descricao">André</span></span></div><div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Programação</span><span class="linha-descricao">Claude Code, a partir das ideias e testes do André</span></span></div></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Créditos</h2><div class="lista-config">
+                  <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Ícones Tabler</span><span class="linha-descricao">Paweł Kuna</span></span><span class="linha-valor">MIT</span></div>
+                  <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Ícones dos jogos</span><span class="linha-descricao">game-icons.net: Lorc, Delapouite e outros</span></span><span class="linha-valor">CC BY 3.0</span></div>
+                  <div class="linha-config"><span class="linha-texto"><span class="linha-titulo">Fontes</span><span class="linha-descricao">Geist, Literata, Inter, Source Serif 4, JetBrains Mono</span></span><span class="linha-valor">OFL 1.1</span></div></div></section>
+              </div>
+            </div>
+            <nav class="nav-inferior" aria-label="Principal">
+              <a href="#apps" data-am-ir="inicio" aria-current="page"><span class="marca-icone"><svg class="icone" data-i="home"></svg></span>Início</a>
+              <a href="#apps" data-am-ir="categoria"><span class="marca-icone"><svg class="icone" data-i="star"></svg></span>Favoritos</a>
+              <a href="#apps" data-am-ir="mais"><span class="marca-icone"><svg class="icone" data-i="dots"></svg></span>Mais</a>
+            </nav>
+          </div><div class="am-barra-sistema"></div></div></div>
+          <div class="am-telas" data-am-botoes></div>
+        </div>
+
+        <!-- ============ FERRAMENTAS ============ -->
+        <div class="am-app" data-am-app="ferramentas">
+          <h4>Ferramentas</h4><p>Utilitários com os sensores do celular. Grade de grupos em 2 colunas, lista por seção, leitura ao vivo.</p>
+          <div class="am-celular"><div class="am-tela"><div class="tela-app">
+            <div data-am-tela="inicio" class="am-ativa">
+              <header class="barra-superior"><div class="contexto"><h1>Ferramentas</h1></div></header>
+              <div class="tela-conteudo">
+                <div class="busca"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" placeholder="Buscar ferramenta" aria-label="Buscar ferramenta"></div>
+                <div class="secao-tela"><h2 class="titulo-secao">Usadas recentemente</h2><div class="atalhos-recentes">
+                  <button class="atalho" data-am-ir="ferramenta" type="button"><span class="quadro-icone" data-categoria="bronze" style="--cor-categoria:var(--bronze);--tamanho:52px"><svg class="icone" data-i="ruler-measure"></svg></span><span class="atalho-nome">Nível de bolha</span></button>
+                  <button class="atalho" type="button"><span class="quadro-icone" data-categoria="lima" style="--cor-categoria:var(--lima);--tamanho:52px"><svg class="icone" data-i="battery-3"></svg></span><span class="atalho-nome">Bateria</span></button>
+                  <button class="atalho" type="button"><span class="quadro-icone" data-categoria="malva" style="--cor-categoria:var(--malva);--tamanho:52px"><svg class="icone" data-i="microphone"></svg></span><span class="atalho-nome">Afinador</span></button>
+                  <button class="atalho" type="button"><span class="quadro-icone" data-categoria="laranja" style="--cor-categoria:var(--laranja);--tamanho:52px"><svg class="icone" data-i="calculator"></svg></span><span class="atalho-nome">Porcentagem</span></button>
+                </div></div>
+                <ul class="grade-atalhos" data-colunas="2">
+                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="bronze" style="--cor-categoria:var(--bronze)" data-am-ir="grupo" type="button"><span class="quadro-icone"><svg class="icone" data-i="ruler-measure"></svg></span><span class="cartao-atalho-nome">Medição</span><span class="cartao-atalho-descricao">Nível, régua, transferidor, luxímetro</span></button></li>
+                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="lima" style="--cor-categoria:var(--lima)" type="button"><span class="quadro-icone"><svg class="icone" data-i="battery-3"></svg></span><span class="cartao-atalho-nome">Bateria</span><span class="cartao-atalho-descricao">Saúde, corrente, histórico</span></button></li>
+                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="indigo" style="--cor-categoria:var(--indigo)" type="button"><span class="quadro-icone"><svg class="icone" data-i="wifi"></svg></span><span class="cartao-atalho-nome">Internet</span><span class="cartao-atalho-descricao">Velocidade, ping, redes</span></button></li>
+                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="malva" style="--cor-categoria:var(--malva)" type="button"><span class="quadro-icone"><svg class="icone" data-i="microphone"></svg></span><span class="cartao-atalho-nome">Som</span><span class="cartao-atalho-descricao">Decibelímetro, afinador</span></button></li>
+                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="teal" style="--cor-categoria:var(--teal)" aria-disabled="true" type="button"><span class="quadro-icone"><svg class="icone" data-i="nfc"></svg></span><span class="cartao-atalho-nome">NFC</span><span class="cartao-atalho-descricao"><span class="etiqueta">Indisponível</span></span></button></li>
+                  <li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="fucsia" style="--cor-categoria:var(--fucsia)" type="button"><span class="quadro-icone"><svg class="icone" data-i="activity"></svg></span><span class="cartao-atalho-nome">Movimento</span><span class="cartao-atalho-descricao">Acelerômetro, vibrômetro</span></button></li>
+                </ul>
+              </div>
+            </div>
+            <div data-am-tela="grupo">
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="inicio" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Medição</h1></div></header>
+              <div class="tela-conteudo">
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Sensores</h2><div class="lista-config">
+                  <button class="linha-config" data-am-ir="ferramenta" type="button"><svg class="icone" data-i="ruler-measure"></svg><span class="linha-texto"><span class="linha-titulo">Nível de bolha</span><span class="linha-descricao">Inclinação nos dois eixos</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="compass"></svg><span class="linha-texto"><span class="linha-titulo">Bússola</span><span class="linha-descricao">Norte magnético e verdadeiro</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="bulb"></svg><span class="linha-texto"><span class="linha-titulo">Luxímetro</span><span class="linha-descricao">Pelo sensor de luz ou pela câmera</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Na tela</h2><div class="lista-config">
+                  <button class="linha-config" type="button"><svg class="icone" data-i="ruler"></svg><span class="linha-texto"><span class="linha-titulo">Régua</span><span class="linha-descricao">Em centímetros e polegadas</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button>
+                  <button class="linha-config" aria-disabled="true" type="button"><svg class="icone" data-i="temperature"></svg><span class="linha-texto"><span class="linha-titulo">Termômetro</span><span class="linha-descricao">Este aparelho não tem sensor de temperatura</span></span><span class="etiqueta">Indisponível</span></button></div></section>
+              </div>
+            </div>
+            <div data-am-tela="ferramenta" data-sem-nav>
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="grupo" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Nível de bolha</h1></div><button class="botao botao-terciario botao-icone" aria-label="Favorito" type="button"><svg class="icone" data-i="star"></svg></button><button class="botao botao-terciario botao-icone" aria-label="Informações" type="button"><svg class="icone" data-i="info-circle"></svg></button></header>
+              <div class="tela-conteudo">
+                <div class="painel pilha" style="align-items:center">
+                  <svg class="am-medidor" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--escala-trilho)" stroke-width="2"/><circle cx="100" cy="100" r="22" fill="none" stroke="var(--escala-faixa-ok)" stroke-width="10"/><line x1="100" y1="8" x2="100" y2="192" stroke="var(--borda)"/><line x1="8" y1="100" x2="192" y2="100" stroke="var(--borda)"/><circle cx="108" cy="96" r="14" fill="var(--escala-dentro)" opacity="0.9"/></svg>
+                  <span class="etiqueta" data-cor="sucesso"><svg class="icone" data-i="circle-check"></svg>Nivelado</span>
+                </div>
+                <div class="am-metricas" style="grid-template-columns:1fr 1fr">
+                  <div class="metrica"><span class="metrica-rotulo">Eixo X</span><span class="metrica-valor">+0,8<small>°</small></span></div>
+                  <div class="metrica"><span class="metrica-rotulo">Eixo Y</span><span class="metrica-valor">−0,4<small>°</small></span></div>
+                </div>
+                <div class="grupo-acoes"><button class="botao botao-primario" type="button" style="flex:1"><svg class="icone" data-i="target"></svg><span>Zerar aqui</span></button><button class="botao" type="button" style="flex:1"><svg class="icone" data-i="lock"></svg><span>Travar</span></button></div>
+                <p class="am-nota" style="margin:0">Apoie o celular deitado na superfície. Zerar desconta a inclinação da capa.</p>
+              </div>
+            </div>
+            <div data-am-tela="mais">
+              <header class="barra-superior"><div class="contexto"><h1>Configurações</h1></div></header>
+              <div class="tela-conteudo">
+                <div class="lista-config"><button class="linha-config" type="button"><svg class="icone" data-i="palette"></svg><span class="linha-texto"><span class="linha-titulo">Aparência</span><span class="linha-descricao">Escuro, Laranja, Equilibrada</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Ferramentas em segundo plano</h2><div class="lista-config"><label class="linha-config"><svg class="icone" data-i="satellite"></svg><span class="linha-texto"><span class="linha-titulo">Medir com o app aberto</span><span class="linha-descricao">GPS e bateria já medindo ao abrir a ferramenta</span></span><input class="interruptor" type="checkbox" role="switch" checked></label></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Ferramentas</h2><div class="lista-config"><label class="linha-config"><svg class="icone" data-i="filter"></svg><span class="linha-texto"><span class="linha-titulo">Mostrar todas as ferramentas</span><span class="linha-descricao">Inclui as 12 que não funcionam neste aparelho</span></span><input class="interruptor" type="checkbox" role="switch"></label></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Sobre</h2><div class="lista-config"><div class="linha-config"><svg class="icone" data-i="info-circle"></svg><span class="linha-texto"><span class="linha-titulo">Versão</span></span><span class="linha-valor">0.6.0</span></div><button class="linha-config" type="button"><svg class="icone" data-i="license"></svg><span class="linha-texto"><span class="linha-titulo">Créditos e licenças</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
+              </div>
+            </div>
+            <nav class="nav-inferior" aria-label="Principal">
+              <a href="#apps" data-am-ir="inicio" aria-current="page"><span class="marca-icone"><svg class="icone" data-i="home"></svg></span>Início</a>
+              <a href="#apps" data-am-ir="grupo"><span class="marca-icone"><svg class="icone" data-i="star"></svg></span>Favoritos</a>
+              <a href="#apps" data-am-ir="inicio"><span class="marca-icone"><svg class="icone" data-i="search"></svg></span>Buscar</a>
+              <a href="#apps" data-am-ir="mais"><span class="marca-icone"><svg class="icone" data-i="dots"></svg></span>Mais</a>
+            </nav>
+          </div><div class="am-barra-sistema"></div></div></div>
+          <div class="am-telas" data-am-botoes></div>
+        </div>
+
+        <!-- ============ FINANÇAS ============ -->
+        <div class="am-app" data-am-app="financas">
+          <h4>Contas (finanças)</h4><p>App genérico de finanças pessoais. Saldo, métricas, gráfico, filtros, detalhe e confirmação.</p>
+          <div class="am-celular"><div class="am-tela"><div class="tela-app">
+            <div data-am-tela="inicio" class="am-ativa">
+              <header class="barra-superior"><div class="contexto"><h1>Dezembro de 2026</h1></div><button class="botao botao-terciario botao-icone" aria-label="Notificações" type="button"><svg class="icone" data-i="bell"></svg></button></header>
+              <div class="tela-conteudo">
+                <div class="am-saldo"><small>Saldo de todas as contas</small><strong>R$ 4.218,90</strong><span class="etiqueta" data-cor="sucesso"><svg class="icone" data-i="trending-up"></svg>12,5% no mês</span></div>
+                <div class="am-metricas" style="grid-template-columns:1fr 1fr">
+                  <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="arrow-down-left"></svg>Entradas</span><span class="metrica-valor" style="font-size:18px;line-height:24px">R$ 6.500,00</span></div>
+                  <div class="metrica"><span class="metrica-rotulo"><svg class="icone" data-i="arrow-up-right"></svg>Saídas</span><span class="metrica-valor" style="font-size:18px;line-height:24px">R$ 2.281,10</span></div>
+                </div>
+                <div class="painel"><span class="ui-subtitulo">Gastos por categoria</span><svg class="am-grafico" data-am-grafico="barras" viewBox="0 0 360 170" role="img" aria-label="Gastos por categoria"></svg></div>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Últimas transações</h2><div class="lista-config am-transacao">
+                  <button class="linha-config" data-am-ir="detalhe" type="button"><svg class="icone" data-i="shopping-cart"></svg><span class="linha-texto"><span class="linha-titulo">Mercado</span><span class="linha-descricao">Hoje, 14:30 · Cartão</span></span><span class="linha-valor">−R$ 312,45</span></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="cash"></svg><span class="linha-texto"><span class="linha-titulo">Salário</span><span class="linha-descricao">05/12/2026 · Conta corrente</span></span><span class="linha-valor am-entrada">+R$ 6.500,00</span></button></div></section>
+              </div>
+              <button class="fab" type="button" aria-label="Nova transação" style="position:absolute;right:16px;bottom:calc(var(--altura-nav-inferior) + 26px);z-index:3"><svg class="icone" data-i="plus"></svg></button>
+            </div>
+            <div data-am-tela="transacoes">
+              <header class="barra-superior"><div class="contexto"><h1>Transações</h1></div><button class="botao botao-terciario botao-icone" aria-label="Filtros" type="button"><svg class="icone" data-i="adjustments-horizontal"></svg></button></header>
+              <div class="tela-conteudo">
+                <div class="busca"><svg class="icone" data-i="search"></svg><input class="entrada" type="search" placeholder="Buscar transações" aria-label="Buscar transações"></div>
+                <div class="chips rolagem-x" style="flex-wrap:nowrap"><button class="chip" aria-pressed="true" type="button">Dezembro</button><button class="chip" aria-pressed="false" type="button">Saídas</button><button class="chip" aria-pressed="false" type="button">Mercado</button><button class="chip" aria-pressed="false" type="button">Lazer</button></div>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Hoje · 10/12/2026</h2><div class="lista-config am-transacao">
+                  <button class="linha-config" data-am-ir="detalhe" type="button"><svg class="icone" data-i="shopping-cart"></svg><span class="linha-texto"><span class="linha-titulo">Mercado</span><span class="linha-descricao">14:30 · Cartão</span></span><span class="linha-valor">−R$ 312,45</span></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="bus"></svg><span class="linha-texto"><span class="linha-titulo">Ônibus</span><span class="linha-descricao">08:10 · Cartão de transporte</span></span><span class="linha-valor">−R$ 5,50</span></button></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Ontem · 09/12/2026</h2><div class="lista-config am-transacao">
+                  <button class="linha-config" type="button"><svg class="icone" data-i="movie"></svg><span class="linha-texto"><span class="linha-titulo">Cinema</span><span class="linha-descricao">20:15 · Cartão</span></span><span class="linha-valor">−R$ 64,00</span></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="bolt"></svg><span class="linha-texto"><span class="linha-titulo">Conta de luz</span><span class="linha-descricao">10:02 · Débito automático</span></span><span class="linha-valor">−R$ 187,32</span></button></div></section>
+              </div>
+            </div>
+            <div data-am-tela="detalhe" data-sem-nav>
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="transacoes" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1>Mercado</h1></div><button class="botao botao-terciario botao-icone" aria-label="Editar" type="button"><svg class="icone" data-i="pencil"></svg></button></header>
+              <div class="tela-conteudo">
+                <div class="am-leitura-grande"><span class="leitura-destaque" style="font-size:36px;line-height:42px">−R$ 312,45</span><span class="texto-2">10/12/2026 às 14:30</span></div>
+                <div class="campo"><label for="fin-conta">Conta</label><input class="entrada" id="fin-conta" value="Cartão de crédito" readonly></div>
+                <div class="campo"><label for="fin-cat">Categoria</label><select class="selecao" id="fin-cat"><option>Mercado</option><option>Lazer</option></select></div>
+                <div class="campo"><label for="fin-obs">Observações</label><textarea class="area-texto" id="fin-obs">Compras da semana</textarea></div>
+                <label class="escolha"><input type="checkbox" checked>Repetir todo mês</label>
+                <button class="botao botao-destrutivo" type="button" data-am-confirmar><svg class="icone" data-i="trash"></svg><span>Excluir transação</span></button>
+              </div>
+              <div class="resultado-fundo" hidden data-am-popup data-tipo="neutro"><div class="dialogo" role="dialog" aria-modal="true"><h2>Excluir Mercado?</h2><p>A transação de R$ 312,45 sai do saldo de dezembro.</p><div class="grupo-acoes"><button class="botao" type="button" data-am-fechar-popup>Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button" data-am-fechar-popup data-am-ir="transacoes">Excluir</button></div></div></div>
+            </div>
+            <div data-am-tela="config">
+              <header class="barra-superior"><div class="contexto"><h1>Ajustes</h1></div></header>
+              <div class="tela-conteudo">
+                <div class="lista-config"><button class="linha-config" type="button"><svg class="icone" data-i="palette"></svg><span class="linha-texto"><span class="linha-titulo">Aparência</span><span class="linha-descricao">Escuro, Laranja, Equilibrada</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Contas</h2><div class="lista-config">
+                  <button class="linha-config" type="button"><svg class="icone" data-i="building-bank"></svg><span class="linha-texto"><span class="linha-titulo">Conta corrente</span><span class="linha-descricao">R$ 3.104,20</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button>
+                  <button class="linha-config" type="button"><svg class="icone" data-i="credit-card"></svg><span class="linha-texto"><span class="linha-titulo">Cartão de crédito</span><span class="linha-descricao">Fecha dia 05</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Preferências</h2><div class="lista-config">
+                  <label class="linha-config"><svg class="icone" data-i="eye-off"></svg><span class="linha-texto"><span class="linha-titulo">Esconder valores</span><span class="linha-descricao">Mostra R$ ••• até tocar</span></span><input class="interruptor" type="checkbox" role="switch"></label>
+                  <div class="linha-config linha-config-empilhada"><svg class="icone" data-i="calendar"></svg><span class="linha-texto"><span class="linha-titulo">Início do mês</span></span><div class="segmentado"><button type="button" aria-pressed="true">Dia 1</button><button type="button">Dia 5</button><button type="button">Dia 10</button></div></div></div></section>
+              </div>
+            </div>
+            <nav class="nav-inferior" aria-label="Principal">
+              <a href="#apps" data-am-ir="inicio" aria-current="page"><span class="marca-icone"><svg class="icone" data-i="home"></svg></span>Resumo</a>
+              <a href="#apps" data-am-ir="transacoes"><span class="marca-icone"><svg class="icone" data-i="list"></svg></span>Transações</a>
+              <a href="#apps" data-am-ir="config"><span class="marca-icone"><svg class="icone" data-i="settings"></svg></span>Ajustes</a>
+            </nav>
+          </div><div class="am-barra-sistema"></div></div></div>
+          <div class="am-telas" data-am-botoes></div>
+        </div>
+
+        <!-- ============ NOTÍCIAS ============ -->
+        <div class="am-app" data-am-app="noticias">
+          <h4>Leitor (notícias)</h4><p>App genérico de notícias. Abas, cartões de conteúdo, leitura longa em serifa e estado vazio.</p>
+          <div class="am-celular"><div class="am-tela"><div class="tela-app">
+            <div data-am-tela="inicio" class="am-ativa">
+              <header class="barra-superior"><div class="contexto"><h1>Leitor</h1></div><button class="botao botao-terciario botao-icone" aria-label="Buscar" type="button"><svg class="icone" data-i="search"></svg></button></header>
+              <div class="tela-conteudo" style="padding-top:0">
+                <div class="abas rolagem-x" role="tablist" style="margin-inline: calc(var(--grade-margem-compacta) * -1); padding-inline: var(--e-2)"><button class="aba" role="tab" aria-selected="true">Destaques</button><button class="aba" role="tab" aria-selected="false">Brasil</button><button class="aba" role="tab" aria-selected="false">Ciência</button><button class="aba" role="tab" aria-selected="false">Esporte</button></div>
+                <article class="am-noticia" data-am-ir="artigo" style="cursor:pointer"><div class="am-capa"><svg class="icone" data-i="cloud-rain"></svg></div><span class="etiqueta" data-cor="secundaria" style="align-self:flex-start">Clima</span><h3>Chuva volta ao Sul com frente fria no fim de semana</h3><p>Temperaturas caem até 8 °C em Santa Catarina a partir de sábado.</p><span class="am-meta"><span>10/12/2026 14:30</span><span>·</span><span>6 min de leitura</span></span></article>
+                <article class="am-noticia"><span class="etiqueta" data-cor="secundaria" style="align-self:flex-start">Ciência</span><h3>Telescópio registra a galáxia mais distante já observada</h3><span class="am-meta"><span>10/12/2026 11:05</span><span>·</span><span>4 min</span></span></article>
+                <article class="am-noticia"><span class="etiqueta" data-cor="secundaria" style="align-self:flex-start">Economia</span><h3>Inflação de novembro fica em 0,32%</h3><span class="am-meta"><span>10/12/2026 09:00</span><span>·</span><span>3 min</span></span></article>
+              </div>
+            </div>
+            <div data-am-tela="artigo" data-sem-nav>
+              <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" data-am-ir="inicio" type="button"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"></div><button class="botao botao-terciario botao-icone" aria-label="Salvar" type="button"><svg class="icone" data-i="bookmark"></svg></button><button class="botao botao-terciario botao-icone" aria-label="Compartilhar" type="button"><svg class="icone" data-i="share"></svg></button></header>
+              <div class="tela-conteudo">
+                <div class="am-artigo"><span class="etiqueta" data-cor="secundaria">Clima</span><h2 style="margin-top:var(--e-2)">Chuva volta ao Sul com frente fria no fim de semana</h2><p class="am-meta" style="margin:var(--e-2) 0 var(--e-4)">Por Redação · 10/12/2026 14:30</p>
+                  <p>Uma frente fria avança pelo litoral a partir de sábado e traz chuva forte para o Rio Grande do Sul e Santa Catarina, com acumulados que podem passar de 80 mm em 24 horas.</p>
+                  <p>As temperaturas caem até 8 °C na serra catarinense. No domingo, o tempo firma no oeste, mas a umidade continua alta no litoral.</p></div>
+              </div>
+            </div>
+            <div data-am-tela="salvos">
+              <header class="barra-superior"><div class="contexto"><h1>Salvos</h1></div></header>
+              <div class="tela-conteudo"><div class="vazio-simples" style="margin-top: var(--e-7)"><svg class="icone" data-i="bookmark"></svg><strong>Nenhuma notícia salva</strong><span>Toque no marcador de uma notícia para ler depois, mesmo sem internet.</span><button class="botao" type="button" data-am-ir="inicio">Ver destaques</button></div></div>
+            </div>
+            <div data-am-tela="config">
+              <header class="barra-superior"><div class="contexto"><h1>Ajustes</h1></div></header>
+              <div class="tela-conteudo">
+                <div class="lista-config"><button class="linha-config" type="button"><svg class="icone" data-i="palette"></svg><span class="linha-texto"><span class="linha-titulo">Aparência</span><span class="linha-descricao">Escuro, Laranja, Equilibrada</span></span><svg class="icone linha-seta" data-i="chevron-right"></svg></button></div>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Leitura</h2><div class="lista-config">
+                  <div class="linha-config linha-config-empilhada"><svg class="icone" data-i="text-size"></svg><span class="linha-texto"><span class="linha-titulo">Tamanho do texto</span><span class="linha-descricao">18 px</span></span><input class="deslizante" type="range" min="14" max="24" value="18" aria-label="Tamanho do texto" style="flex-basis:100%"></div>
+                  <label class="linha-config"><svg class="icone" data-i="download"></svg><span class="linha-texto"><span class="linha-titulo">Baixar salvos</span><span class="linha-descricao">Para ler sem internet</span></span><input class="interruptor" type="checkbox" role="switch" checked></label></div></section>
+                <section class="grupo-config"><h2 class="grupo-config-titulo">Assuntos</h2><div class="chips"><button class="chip" aria-pressed="true" type="button">Clima</button><button class="chip" aria-pressed="true" type="button">Ciência</button><button class="chip" aria-pressed="false" type="button">Esporte</button><button class="chip" aria-pressed="false" type="button">Política</button></div></section>
+              </div>
+            </div>
+            <nav class="nav-inferior" aria-label="Principal">
+              <a href="#apps" data-am-ir="inicio" aria-current="page"><span class="marca-icone"><svg class="icone" data-i="news"></svg></span>Início</a>
+              <a href="#apps" data-am-ir="salvos"><span class="marca-icone"><svg class="icone" data-i="bookmark"></svg></span>Salvos</a>
+              <a href="#apps" data-am-ir="config"><span class="marca-icone"><svg class="icone" data-i="settings"></svg></span>Ajustes</a>
+            </nav>
+          </div><div class="am-barra-sistema"></div></div></div>
+          <div class="am-telas" data-am-botoes></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== PENDÊNCIAS -->
+    <section class="am-capitulo" id="pendencias">
+      <h2>Pendências e diferenças</h2>
+      <p class="am-intro">O que a especificação 1.0 ainda deixa em aberto (seção 16) e o que muda de uma versão para a outra. As decisões entre os apps estão em <code>estado-das-decisoes.md</code>.</p>
+      <div class="am-secao" id="pendencias-1-0">
+        <h3>Pendências da 1.0 (seção 16)</h3>
+        <div class="tabela-envolucro"><table class="tabela"><thead><tr><th>Pendência</th><th>Valor usado aqui</th><th>Onde ver</th></tr></thead><tbody>
+          <tr><td><span class="am-pendente">Pendente</span> Texto desabilitado</td><td>#848484 (referência anterior)</td><td><a href="#texto-bordas">Texto e bordas</a>, botões desativados</td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Bordas e divisores</td><td>#373737, #494949, #686868; 2 px (bordas), 1 px (divisores)</td><td><a href="#texto-bordas">Texto e bordas</a>, campos</td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Bordas de Vinho e Azul abissal</td><td>sem borda cromática (container sem anel)</td><td><a href="#cores">Famílias</a></td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Contraste geral</td><td>calculado ao vivo nesta página</td><td><a href="#cores">Famílias</a></td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Exceções Laranja, Verde-petróleo e Dourado</td><td>texto branco mantido, marcado como exceção</td><td><a href="#excecoes">Exceções</a></td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Paletas de gráficos</td><td>as quatro propostas</td><td><a href="#graficos-cores">Gráficos</a>, <a href="#dados">Dados</a></td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Tipografia</td><td>Inter e Source Serif 4, escala do documento</td><td><a href="#tipografia">Tipografia</a></td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Densidades</td><td>tabela 4.5 (botão 32/40/48, campo 36/44/48...)</td><td>controle Densidade no topo</td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Estados combinados</td><td>prioridade da seção 7.2</td><td><a href="#componentes">Componentes</a></td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Movimento</td><td>120, 160, 220 e 300 ms</td><td>passar o mouse, abrir diálogos</td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Scrim</td><td>preto a 48%</td><td><a href="#sobreposicoes">Sobreposições</a></td></tr>
+          <tr><td><span class="am-pendente">Pendente</span> Breakpoints e grades</td><td>os da versão atual (600 e 840 px)</td><td>—</td></tr>
+          <tr><td>Tema claro e OLED</td><td>fora do escopo: a 1.0 força o escuro</td><td>—</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="am-secao" id="diferencas">
+        <h3>Diferenças mais visíveis</h3>
+        <div class="tabela-envolucro"><table class="tabela"><thead><tr><th>Item</th><th>Atual (1.3)</th><th>1.0</th></tr></thead><tbody>
+          <tr><td>Superfícies</td><td>Grafite levemente azulado (#181A1D, #292C30, #373B40)</td><td>Cinza neutro (#161616, #262626, #393939) e preto absoluto como canvas</td></tr>
+          <tr><td>Fonte</td><td>Geist; corpo de 14 px</td><td>Inter; corpo de 16 px</td></tr>
+          <tr><td>Famílias</td><td>10, com texto escuro sobre as claras</td><td>12, sempre texto branco (3 exceções AA)</td></tr>
+          <tr><td>Foco</td><td>Halo de 3 px na cor principal</td><td>Anel branco de 4 px com separação preta</td></tr>
+          <tr><td>Bordas</td><td>1 px</td><td>2 px (divisores 1 px)</td></tr>
+          <tr><td>Botão secundário</td><td>Cinza com borda e relevo</td><td>Tonal, no container da família</td></tr>
+          <tr><td>Relevo</td><td>Botões com sombra que some ao pressionar</td><td>Sem sombra nos controles; sombra só no que flutua</td></tr>
+          <tr><td>Seleção</td><td>Fundo tingido escuro + barra</td><td>Container da família com texto claro da família</td></tr>
+          <tr><td>Alturas</td><td>Botão e campo 36 px</td><td>Botão 40, campo 44, item de lista 48</td></tr>
+          <tr><td>Raios</td><td>Painel 10, flutuante 12</td><td>Painel 12, flutuante 16</td></tr>
+          <tr><td>Cartão de categoria</td><td>Cor misturada à superfície (18%)</td><td>Container da família (bem mais saturado)</td></tr>
+          <tr><td>Avisos</td><td>Borda em volta</td><td>Faixa de 4 px à esquerda</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,293 @@
+{
+ "name": "Open Design 1.0",
+ "status": "implementação para validação (etapas 1 a 6 da seção 15)",
+ "source": "docs/open-design-1.0.md",
+ "families": [
+  {
+   "id": "orange",
+   "label": "Laranja",
+   "action": "#F56819",
+   "onAction": "#FFFFFF",
+   "accent": "#FF996B",
+   "container": "#4F1C00",
+   "onContainer": "#FFCAB3",
+   "hover": "#F0630F",
+   "pressed": "#E55900"
+  },
+  {
+   "id": "teal",
+   "label": "Verde-petróleo",
+   "action": "#20C2AF",
+   "onAction": "#FFFFFF",
+   "accent": "#35D2BD",
+   "container": "#003630",
+   "onContainer": "#61F3DD",
+   "hover": "#13BDAA",
+   "pressed": "#00B4A1"
+  },
+  {
+   "id": "violet",
+   "label": "Violeta",
+   "action": "#8462C6",
+   "onAction": "#FFFFFF",
+   "accent": "#C1A5FF",
+   "container": "#3A0A6D",
+   "onContainer": "#DCCFFF",
+   "hover": "#805DC1",
+   "pressed": "#7754B7"
+  },
+  {
+   "id": "plum",
+   "label": "Ameixa",
+   "action": "#AC579A",
+   "onAction": "#FFFFFF",
+   "accent": "#EE94DA",
+   "container": "#520047",
+   "onContainer": "#FFC1F0",
+   "hover": "#A75395",
+   "pressed": "#9D4A8C"
+  },
+  {
+   "id": "emerald",
+   "label": "Esmeralda",
+   "action": "#18865B",
+   "onAction": "#FFFFFF",
+   "accent": "#6ECEA0",
+   "container": "#003823",
+   "onContainer": "#8FEFBF",
+   "hover": "#0E8157",
+   "pressed": "#00784F"
+  },
+  {
+   "id": "fern",
+   "label": "Samambaia",
+   "action": "#657D50",
+   "onAction": "#FFFFFF",
+   "accent": "#A9C095",
+   "container": "#22340D",
+   "onContainer": "#C9E1B4",
+   "hover": "#61794C",
+   "pressed": "#587043"
+  },
+  {
+   "id": "copper",
+   "label": "Cobre",
+   "action": "#AC604C",
+   "onAction": "#FFFFFF",
+   "accent": "#F19F8A",
+   "container": "#561201",
+   "onContainer": "#FFC9BB",
+   "hover": "#A75C48",
+   "pressed": "#9D533F"
+  },
+  {
+   "id": "gold",
+   "label": "Dourado",
+   "action": "#B58B2B",
+   "onAction": "#FFFFFF",
+   "accent": "#DAB250",
+   "container": "#3B2B00",
+   "onContainer": "#FBD272",
+   "hover": "#B08625",
+   "pressed": "#A77D16"
+  },
+  {
+   "id": "steel",
+   "label": "Aço",
+   "action": "#5E7793",
+   "onAction": "#FFFFFF",
+   "accent": "#9EBBD9",
+   "container": "#172F47",
+   "onContainer": "#BDDBFA",
+   "hover": "#5A738E",
+   "pressed": "#516A85"
+  },
+  {
+   "id": "graphite",
+   "label": "Grafite",
+   "action": "#6B7681",
+   "onAction": "#FFFFFF",
+   "accent": "#ADB9C5",
+   "container": "#252F38",
+   "onContainer": "#CCD9E5",
+   "hover": "#67727D",
+   "pressed": "#5E6974"
+  },
+  {
+   "id": "wine",
+   "label": "Vinho",
+   "action": "#BE5169",
+   "onAction": "#FFFFFF",
+   "accent": "#E58A9F",
+   "container": "#3F1723",
+   "onContainer": "#F2B8C5",
+   "hover": "#B94C65",
+   "pressed": "#AF435C"
+  },
+  {
+   "id": "abyssal",
+   "label": "Azul abissal",
+   "action": "#3E7AA8",
+   "onAction": "#FFFFFF",
+   "accent": "#79B4DA",
+   "container": "#172E40",
+   "onContainer": "#B9D8EF",
+   "hover": "#3976A3",
+   "pressed": "#306D9A"
+  }
+ ],
+ "semantic": {
+  "error": {
+   "label": "Erro",
+   "color": "#FF6478"
+  },
+  "warning": {
+   "label": "Aviso",
+   "color": "#FFD45A"
+  },
+  "success": {
+   "label": "Sucesso",
+   "color": "#5AD477"
+  },
+  "info": {
+   "label": "Informação",
+   "color": "#55B2FF"
+  }
+ },
+ "charts": {
+  "categorical": [
+   "#EE7733",
+   "#0077BB",
+   "#33BBEE",
+   "#EE3377",
+   "#CC3311",
+   "#009988",
+   "#BBBBBB"
+  ],
+  "sequential": [
+   "#481D6F",
+   "#414487",
+   "#306A8E",
+   "#21918C",
+   "#32B67A",
+   "#86D549",
+   "#E5E419"
+  ],
+  "diverging": [
+   "#365F91",
+   "#578CB8",
+   "#8FB9CF",
+   "#C4C9C5",
+   "#E5B477",
+   "#DF8051",
+   "#BD4E45"
+  ],
+  "thermal": [
+   "#3B6FB6",
+   "#4D9AC6",
+   "#69B9B1",
+   "#A7C96B",
+   "#E6C35C",
+   "#E88A45",
+   "#D94F45"
+  ]
+ },
+ "fromCurrent": {
+  "laranja": "orange",
+  "teal": "teal",
+  "roxo": "violet",
+  "indigo": "abyssal",
+  "malva": "plum",
+  "lima": "emerald",
+  "fucsia": "wine",
+  "oliva": "fern",
+  "bronze": "copper",
+  "grafite": "graphite"
+ },
+ "typeScale": [
+  {
+   "token": "display.lg",
+   "size": 48,
+   "lineHeight": 56,
+   "weight": 600
+  },
+  {
+   "token": "display.md",
+   "size": 40,
+   "lineHeight": 48,
+   "weight": 600
+  },
+  {
+   "token": "headline.lg",
+   "size": 32,
+   "lineHeight": 40,
+   "weight": 600
+  },
+  {
+   "token": "headline.md",
+   "size": 28,
+   "lineHeight": 36,
+   "weight": 600
+  },
+  {
+   "token": "headline.sm",
+   "size": 24,
+   "lineHeight": 32,
+   "weight": 600
+  },
+  {
+   "token": "title.lg",
+   "size": 20,
+   "lineHeight": 28,
+   "weight": 600
+  },
+  {
+   "token": "title.md",
+   "size": 18,
+   "lineHeight": 24,
+   "weight": 600
+  },
+  {
+   "token": "title.sm",
+   "size": 16,
+   "lineHeight": 24,
+   "weight": 500
+  },
+  {
+   "token": "body.lg",
+   "size": 16,
+   "lineHeight": 24,
+   "weight": 400
+  },
+  {
+   "token": "body.md",
+   "size": 14,
+   "lineHeight": 20,
+   "weight": 400
+  },
+  {
+   "token": "body.sm",
+   "size": 12,
+   "lineHeight": 16,
+   "weight": 400
+  },
+  {
+   "token": "label.lg",
+   "size": 14,
+   "lineHeight": 20,
+   "weight": 500
+  },
+  {
+   "token": "label.md",
+   "size": 12,
+   "lineHeight": 16,
+   "weight": 500
+  },
+  {
+   "token": "label.sm",
+   "size": 11,
+   "lineHeight": 16,
+   "weight": 500
+  }
+ ]
+}
