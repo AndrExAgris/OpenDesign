@@ -45,7 +45,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /*
- * 1.3: peças que o Assistente de Tabuleiro (At*) e o Ferramentas (Ft*) tinham escrito cada um do seu jeito, quase iguais.
+ * Peças que o Assistente de Tabuleiro (At*) e o Ferramentas (Ft*) tinham escrito cada um do seu jeito, quase iguais.
  */
 
 /** Coluna rolável com as margens da grade compacta e espaço entre os blocos: o corpo padrão de uma tela de app. */

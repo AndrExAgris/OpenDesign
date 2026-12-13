@@ -5,7 +5,7 @@ acrescente os do seu app como NomeKotlin=nome-tabler (sufixo -filled para a vers
 Uso:
   python3 gerar_icones.py                                 # lista padrão
   python3 gerar_icones.py Wifi=wifi Bussola=compass       # padrão + estes
-Os SVG vêm de icones/tabler/{outline,filled} do pacote Open Design (ou passe --svg pasta)."""
+Os SVG vêm de icones/tabler/{outline,filled} do repositório Open Design (ou passe --svg pasta)."""
 import argparse
 import re
 from pathlib import Path
@@ -20,7 +20,7 @@ PADRAO = {
     "ConfiguracoesCheio": "settings-filled", "Mais": "dots", "MaisCheio": "dots-filled",
     "Inicio": "home", "InicioCheio": "home-filled", "Medidor": "gauge", "MedidorCheio": "gauge-filled",
     "Bateria": "battery-3", "BateriaCheio": "battery-3-filled", "Wifi": "wifi", "Notificacoes": "bell",
-    # 1.3: usados pelos componentes vindos dos apps
+    # usados pelos componentes de app
     "Somar": "plus", "Subtrair": "minus", "Copiar": "copy", "Usuarios": "users", "Estrela": "star",
     "EstrelaCheia": "star-filled", "Refazer": "refresh", "Olho": "eye", "Trofeu": "trophy",
     "Ajustes": "adjustments-horizontal", "Ajuda": "help",
@@ -32,7 +32,7 @@ ap.add_argument("--svg", default=None)
 ap.add_argument("--saida", default=None)
 a = ap.parse_args()
 
-candidatos = [Path(a.svg)] if a.svg else [AQUI.parent.parent / "icones/tabler", AQUI.parent.parent.parent / "icones/tabler", Path("/home/claude/fontes/tabler/package/icons")]
+candidatos = [Path(a.svg)] if a.svg else [AQUI.parent.parent / "icones/tabler", AQUI.parent.parent.parent / "icones/tabler"]
 BASE = next((c for c in candidatos if (c / "outline").is_dir()), None)
 if BASE is None:
     raise SystemExit("Não achei icones/tabler/outline. Passe --svg com a pasta que contém outline/ e filled/.")

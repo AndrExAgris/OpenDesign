@@ -1,148 +1,340 @@
-"""Gera o código Kotlin dos tokens (cores, tipografia, medidas, sombras) a partir de tokens-resolvidos.json.
-Os componentes (Tema.kt, Botao.kt, …) são escritos à mão e só leem o que este script gera.
+"""Gera o código Kotlin dos tokens do Open Design para Jetpack Compose.
 
-Uso: python3 gerar_compose.py [--pacote io.github.andrexagris.opendesign] [--saida pasta]
-Rode de novo sempre que tokens.json mudar (primeiro exportar_tokens.py, depois este)."""
-import argparse
+Lê o CSS da Web, que é a fonte única dos valores: tokens/tokens.css (gerado da especificação) e a ligação dos
+componentes em componentes/open-design.css. Resolve as variáveis (var(), rgb() com alfa e color-mix em OKLab)
+e escreve GeradoCores.kt, GeradoTipografia.kt, GeradoMedidas.kt e GeradoSombras.kt. Os componentes (Tema.kt,
+Botao.kt, …) são escritos à mão e só leem o que este script gera.
+
+Uso, na raiz do repositório:  python3 android/ferramentas/gerar_compose.py
+Rode de novo sempre que os tokens mudarem (depois de ferramentas/gerar_tokens.py)."""
 import json
+import re
 from pathlib import Path
 
-AQUI = Path(__file__).resolve().parent
-ap = argparse.ArgumentParser()
-ap.add_argument("--pacote", default="io.github.andrexagris.opendesign")
-ap.add_argument("--tokens", default=str(AQUI.parent / "tokens-resolvidos.json"))
-ap.add_argument("--saida", default=None)
-a = ap.parse_args()
-T = json.loads(Path(a.tokens).read_text())
-SAIDA = Path(a.saida) if a.saida else AQUI.parent / "opendesign/src/main/kotlin" / a.pacote.replace(".", "/")
-SAIDA.mkdir(parents=True, exist_ok=True)
-CAB = f"// Gerado por ferramentas/gerar_compose.py a partir de tokens-resolvidos.json. Não edite à mão.\npackage {a.pacote}\n\n"
+RAIZ = Path(__file__).resolve().parents[2]
+PACOTE = "io.github.andrexagris.opendesign"
+SAIDA = RAIZ / "android/opendesign/src/main/kotlin" / PACOTE.replace(".", "/")
+CAB = f"// Gerado por android/ferramentas/gerar_compose.py a partir de tokens/tokens.css e componentes/open-design.css. Não edite à mão.\npackage {PACOTE}\n\n"
+
+TOKENS = (RAIZ / "tokens/tokens.css").read_text()
+COMPONENTES = (RAIZ / "componentes/open-design.css").read_text()
+JSON = json.loads((RAIZ / "tokens/tokens.json").read_text())
 
 
-def camel(n):
-    p = n.replace("_", "-").split("-")
-    return p[0] + "".join(x[:1].upper() + x[1:] for x in p[1:])
+# ---------------- leitura das variáveis ----------------
+def sem_comentarios(css):
+    return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 
-def pascal(n):
-    c = camel(n)
-    return c[:1].upper() + c[1:]
+def blocos(css, seletor):
+    """Corpo de todas as regras cujo seletor é exatamente `seletor`."""
+    css = sem_comentarios(css)
+    return [m.group(1) for m in re.finditer(r"(?:^|[}\n])\s*" + re.escape(seletor) + r"\s*\{([^{}]*)\}", css)]
 
 
-def cor(hx):
-    h = hx.lstrip("#")
-    if len(h) == 6:
-        h += "ff"
-    rr, gg, bb, aa = h[0:2], h[2:4], h[4:6], h[6:8]
-    return f"Color(0x{(aa + rr + gg + bb).upper()})"
+def variaveis(*corpos):
+    v = {}
+    for corpo in corpos:
+        for nome, valor in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", corpo):
+            v[nome] = valor.strip()
+    return v
 
 
-def num(v):
-    return f"{v}f" if isinstance(v, float) else f"{v}f" if False else str(v)
+BASE = variaveis(*blocos(TOKENS, ":root"), *blocos(COMPONENTES, ":root"))
+OLED = variaveis(*blocos(TOKENS, ':root[data-superficie="oled"]'))
+DENS = {d: variaveis(*blocos(COMPONENTES, f':root[data-densidade="{d}"]')) for d in ("compacta", "equilibrada", "arejada")}
 
 
-def dp(v):
-    return f"{v}.dp" if isinstance(v, int) else f"{v}f.dp".replace("f.dp", ".dp")
+def resolver(valor, extra=None, fundo=0):
+    def troca(m):
+        nome, reserva = m.group(1), m.group(2)
+        for fonte in (extra or {}, BASE):
+            if nome in fonte:
+                return resolver(fonte[nome], extra, fundo + 1)
+        if reserva is not None:
+            return resolver(reserva.strip(), extra, fundo + 1)
+        raise KeyError(nome)
+    if fundo > 30:
+        raise RecursionError(valor)
+    anterior = None
+    while anterior != valor:
+        anterior = valor
+        valor = re.sub(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)", troca, valor)
+    return valor
+
+
+def v(nome, extra=None):
+    return resolver(BASE[nome] if not extra or nome not in extra else extra[nome], extra)
 
 
 # ---------------- cores ----------------
-FAM = T["familias_destaque"]
-EST = T["familias_estado"]
-todas_fam = FAM + EST
-partes = {"cor": "", "texto": "-texto", "fundo": "-fundo", "sobre": "-sobre"}
-papeis = {"primaria", "secundaria"} | {f"{p}{s}" for p in ("primaria", "secundaria") for s in ("-texto", "-fundo", "-sobre")}
-nomes_fam = {f + s for f in todas_fam for s in partes.values()}
-DEP = T["cores_dependentes"]
-avulsas = [n for n in T["cores"]["escuro"] if n not in nomes_fam and n not in papeis]
+def lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
-k = [CAB + "import androidx.compose.runtime.Immutable\nimport androidx.compose.ui.graphics.Color\n"]
-k.append('''
-/** Uma família de cor: preenchimento, versão para texto (4,5:1), fundo tingido e texto sobre o preenchimento. */
+
+def gam(c):
+    c = max(0.0, min(1.0, c))
+    return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+
+
+def para_oklab(rgb):
+    r, g, b = (lin(x) for x in rgb)
+    l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b
+    m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b
+    s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b
+    l, m, s = (x ** (1 / 3) for x in (l, m, s))
+    return (0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s)
+
+
+def de_oklab(lab):
+    L, a, b = lab
+    l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s
+    g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s
+    bb = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+    return tuple(gam(x) for x in (r, g, bb))
+
+
+def cor(texto):
+    """Devolve (r, g, b, a) em 0..1."""
+    t = texto.strip()
+    m = re.fullmatch(r"#([0-9a-fA-F]{3,8})", t)
+    if m:
+        h = m.group(1)
+        if len(h) in (3, 4):
+            h = "".join(c * 2 for c in h)
+        a = int(h[6:8], 16) / 255 if len(h) == 8 else 1.0
+        return (int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, a)
+    m = re.fullmatch(r"rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*(?:[/,]\s*([\d.]+%?))?\s*\)", t)
+    if m:
+        a = m.group(4)
+        a = 1.0 if a is None else float(a[:-1]) / 100 if a.endswith("%") else float(a)
+        return (float(m.group(1)) / 255, float(m.group(2)) / 255, float(m.group(3)) / 255, a)
+    m = re.fullmatch(r"color-mix\(\s*in oklab\s*,\s*(.+?)\s+([\d.]+)%\s*,\s*(.+?)\s*\)", t)
+    if m:
+        c1, p, c2 = cor(m.group(1)), float(m.group(2)) / 100, cor(m.group(3))
+        assert c1[3] == 1 and c2[3] == 1, t
+        l1, l2 = para_oklab(c1[:3]), para_oklab(c2[:3])
+        return (*de_oklab(tuple(x * p + y * (1 - p) for x, y in zip(l1, l2))), 1.0)
+    if t == "transparent":
+        return (0, 0, 0, 0)
+    raise ValueError(f"cor não reconhecida: {t}")
+
+
+def kt(c):
+    r, g, b, a = (round(x * 255) for x in c)
+    return f"Color(0x{a:02X}{r:02X}{g:02X}{b:02X})"
+
+
+def kc(nome, extra=None):
+    return kt(cor(v(nome, extra)))
+
+
+def px(nome, extra=None):
+    m = re.fullmatch(r"(-?[\d.]+)(px|ms)?", v(nome, extra))
+    n = float(m.group(1))
+    return int(n) if n.is_integer() else n
+
+
+def dp(n):
+    return f"{n}.dp"
+
+
+# ---------------- GeradoCores.kt ----------------
+FAMILIAS = JSON["families"]
+ENUM = {"orange": "Laranja", "teal": "VerdePetroleo", "violet": "Violeta", "plum": "Ameixa", "emerald": "Esmeralda", "fern": "Samambaia",
+        "copper": "Cobre", "gold": "Dourado", "steel": "Aco", "graphite": "Grafite", "wine": "Vinho", "abyssal": "AzulAbissal"}
+
+
+def familia(i):
+    p = f"--primitive-color-{i}"
+    return (f"OdFamilia(cor = {kc(p + '-action')}, texto = {kc(p + '-accent')}, fundo = {kc(p + '-container')}, sobre = {kc(p + '-on-action')}, "
+            f"fundoTexto = {kc(p + '-on-container')}, hover = {kc(p + '-action-hover')}, pressionado = {kc(p + '-action-pressed')})")
+
+
+def semantica(n, extra=None):
+    f = f"--feedback-{n}"
+    return (f"OdFamilia(cor = {kc(f + '-foreground', extra)}, texto = {kc(f + '-foreground', extra)}, fundo = {kc(f + '-background', extra)}, "
+            f"sobre = {kc(f + '-on-solid', extra)}, fundoTexto = {kc('--text-primary', extra)}, hover = {kc(f + '-foreground', extra)}, pressionado = {kc(f + '-foreground', extra)})")
+
+
+# Papéis de OdCores -> variável CSS (os nomes de componente que a Web também usa).
+PAPEIS = [
+    ("fundo", "--fundo", "Fundo do app (surface.base)."),
+    ("superficie", "--superficie", "Cartão, painel, grupo e barra (surface.container)."),
+    ("superficieAlta", "--surface-container-high", "Dentro de um container: trilho, chip, cabeçalho (surface.container-high)."),
+    ("superficieElevada", "--superficie-elevada", "Menu, diálogo, folha, snackbar, dica (surface.elevated)."),
+    ("superficieSutil", "--superficie-sutil", "Apelido de superficieAlta, mantido para os componentes."),
+    ("superficieCodigo", "--superficie-codigo", "Bloco de código (= superficieAlta)."),
+    ("superficieDesabilitada", "--surface-disabled", "Fundo de controle desabilitado."),
+    ("borda", "--borda", "Divisor e contorno decorativo (border.subtle)."),
+    ("bordaPadrao", "--border-default", "Separação visível (border.default)."),
+    ("bordaControle", "--borda-controle", "Limite de controle, 3:1 (border.control)."),
+    ("bordaEnfatizada", "--borda-enfatizada", "Hover de controle (border.emphasis)."),
+    ("bordaSobreposta", "--border-overlay", "Contorno de 1 dp do que flutua."),
+    ("texto", "--texto", "Texto principal (text.primary)."),
+    ("texto2", "--texto-2", "Texto de apoio (text.secondary)."),
+    ("texto3", "--texto-3", "Metadados e placeholder (text.tertiary)."),
+    ("textoDesabilitado", "--texto-desabilitado", "Desabilitado: 38% do texto."),
+    ("sobreposicaoHover", "--sobreposicao-hover", "Camada de hover."),
+    ("sobreposicaoPressionado", "--sobreposicao-pressionado", "Camada de pressionado."),
+    ("sobreposicaoModal", "--sobreposicao-modal", "Véu dos modais (56%)."),
+    ("vidro", "--vidro", ""), ("vidroBorda", "--vidro-borda", ""), ("vidroTexto", "--vidro-texto", ""),
+    ("foco", "--foco", "Anel de foco: branco, independente da família."),
+    ("graficoX", "--grafico-x", ""), ("graficoY", "--grafico-y", ""), ("graficoZ", "--grafico-z", ""),
+    ("graficoResultante", "--grafico-resultante", ""), ("graficoGrade", "--grafico-grade", ""), ("graficoEixo", "--grafico-eixo", ""), ("graficoRotulo", "--grafico-rotulo", ""),
+    ("escalaFaixaOk", "--escala-faixa-ok", ""), ("escalaFaixaAtencao", "--escala-faixa-atencao", ""), ("escalaFaixaPerigo", "--escala-faixa-perigo", ""),
+    ("escalaTrilho", "--escala-trilho", ""), ("escalaMarca", "--escala-marca", ""), ("escalaMarcaMenor", "--escala-marca-menor", ""),
+    ("escalaPonteiro", "--escala-ponteiro", ""), ("escalaDentro", "--escala-dentro", ""),
+    ("tintaEscura", "--tinta-escura", ""), ("tintaClara", "--tinta-clara", ""), ("quadroIcone", "--quadro-icone", ""),
+]
+SEM_OLED = {k for k in ("--vidro",)}
+
+k = [CAB, "import androidx.compose.runtime.Immutable\nimport androidx.compose.ui.graphics.Color\n\n"]
+k.append('''/**
+ * Uma família de cor (2.3 a 2.5 da especificação): ação (preenchimento, com hover e pressionado), acento (texto e ícone),
+ * container (seleção, chip, cartão de categoria) com o texto dele, e o texto sobre a ação.
+ */
 @Immutable
-data class OdFamilia(val cor: Color, val texto: Color, val fundo: Color, val sobre: Color)
+data class OdFamilia(
+    val cor: Color,
+    val texto: Color,
+    val fundo: Color,
+    val sobre: Color,
+    val fundoTexto: Color,
+    val hover: Color,
+    val pressionado: Color,
+)
 
-/** As 10 cores de destaque que a pessoa pode escolher como principal ou secundária. */
+/** As 12 famílias de cor de destaque, que a pessoa escolhe na Aparência. id igual ao da Web (data-familia). */
 enum class OdCor(val id: String, val nome: String) {
 ''')
-nomes_pt = {"laranja": "Laranja", "teal": "Teal", "roxo": "Roxo", "indigo": "Índigo", "malva": "Malva", "lima": "Lima", "fucsia": "Fúcsia", "oliva": "Oliva", "bronze": "Bronze", "grafite": "Grafite"}
-k.append(",\n".join(f'    {pascal(f)}("{f}", "{nomes_pt[f]}")' for f in FAM) + ";\n\n    companion object {\n        fun deId(id: String?): OdCor? = entries.firstOrNull { it.id == id }\n    }\n}\n")
-k.append("\n/** Todas as cores de um modo (escuro ou claro), já com a principal e a secundária escolhidas. */\n@Immutable\ndata class OdCores(\n    val claro: Boolean,\n")
-for n in avulsas:
-    k.append(f"    val {camel(n)}: Color,\n")
-k.append("    val primaria: OdFamilia,\n    val secundaria: OdFamilia,\n")
-for e in EST:
-    k.append(f"    val {e}: OdFamilia,\n")
-k.append("    /** As 10 famílias de destaque, na ordem de [OdCor] (amostras das configurações, séries de gráfico). */\n    val familias: List<OdFamilia>,\n)\n")
+k.append(",\n".join(f'    {ENUM[f["id"]]}("{f["id"]}", "{f["label"]}")' for f in FAMILIAS) + ";\n\n")
+k.append('''    companion object {
+        fun deId(id: String?): OdCor? = entries.firstOrNull { it.id == id }
+    }
+}
 
-
-def fam_expr(f, tema):
-    c = T["cores"][tema]
-    return f"OdFamilia({cor(c[f])}, {cor(c[f + '-texto'])}, {cor(c[f + '-fundo'])}, {cor(c[f + '-sobre'])})"
-
-
-for tema in T["temas"]:
-    k.append(f"\nprivate val familias{pascal(tema)} = listOf(\n" + ",\n".join(f"    {fam_expr(f, tema)}, // {f}" for f in FAM) + ",\n)\n")
-    for e in EST:
-        k.append(f"private val {e}{pascal(tema)} = {fam_expr(e, tema)}\n")
-
-k.append('''
-/** Monta as cores de um modo com a principal e a secundária escolhidas. Tokens que apontam para a principal
- *  (foco, referência das escalas) acompanham a troca. */
-fun odCores(claro: Boolean, primaria: OdCor = OdCor.Laranja, secundaria: OdCor = OdCor.Teal, primariaPersonalizada: OdFamilia? = null): OdCores {
-    val fams = if (claro) familiasClaro else familiasEscuro
-    val p = primariaPersonalizada ?: fams[primaria.ordinal]
-    val s = fams[secundaria.ordinal]
-    return if (claro) OdCores(
-        claro = true,
+/** Todas as cores do tema, já com a família escolhida e a superfície (padrão ou OLED). */
+@Immutable
+data class OdCores(
+    val oled: Boolean,
 ''')
+for nome, _, doc in PAPEIS:
+    if doc:
+        k.append(f"    /** {doc} */\n")
+    k.append(f"    val {nome}: Color,\n")
+k.append('''    /** Referência das escalas de instrumento: o acento da família. */
+    val escalaReferencia: Color,
+    val primaria: OdFamilia,
+    /** Família secundária fixa (Verde-petróleo), para o segundo destaque de uma tela. */
+    val secundaria: OdFamilia,
+    val sucesso: OdFamilia,
+    val erro: OdFamilia,
+    val aviso: OdFamilia,
+    val info: OdFamilia,
+    /** As 12 famílias, na ordem de [OdCor] (amostras da Aparência, cores de categoria). */
+    val familias: List<OdFamilia>,
+    /** Paleta categórica de gráficos (10.1): 7 cores, a última é o cinza de "Outros". */
+    val graficoCategorica: List<Color>,
+    val graficoSequencial: List<Color>,
+    val graficoDivergente: List<Color>,
+    val graficoTermica: List<Color>,
+)
+
+''')
+k.append("private val familias = listOf(\n" + "".join(f"    {familia(f['id'])}, // {f['id']}\n" for f in FAMILIAS) + ")\n\n")
+for nome, chave in (("Categorica", "categorical"), ("Sequencial", "sequential"), ("Divergente", "diverging"), ("Termica", "thermal")):
+    k.append(f"private val grafico{nome} = listOf(" + ", ".join(kt(cor(c)) for c in JSON["charts"][chave]) + ")\n")
+k.append("\n")
 
 
-def bloco(tema):
-    r = []
-    for n in avulsas:
-        if n in DEP:
-            d = DEP[n]
-            var = "p" if d["papel"] == "primaria" else "s"
-            r.append(f"        {camel(n)} = {var}.{d['parte']},\n")
-        else:
-            r.append(f"        {camel(n)} = {cor(T['cores'][tema][n])},\n")
-    r.append("        primaria = p,\n        secundaria = s,\n")
-    for e in EST:
-        r.append(f"        {e} = {e}{pascal(tema)},\n")
-    r.append("        familias = fams,\n")
-    return "".join(r)
+def papeis(extra=None):
+    out = []
+    for nome, var, _ in PAPEIS:
+        out.append(f"        {nome} = {kc(var, extra)},\n")
+    return "".join(out)
 
 
-k.append(bloco("claro"))
-k.append("    ) else OdCores(\n        claro = false,\n")
-k.append(bloco("escuro"))
-k.append("    )\n}\n")
+k.append(f'''/** Monta as cores com a família escolhida. oled = true troca as superfícies pela escala OLED (3.2). */
+fun odCores(familia: OdCor = OdCor.Laranja, oled: Boolean = false, familiaPersonalizada: OdFamilia? = null): OdCores {{
+    val p = familiaPersonalizada ?: familias[familia.ordinal]
+    return if (oled) OdCores(
+        oled = true,
+{papeis(OLED)}        escalaReferencia = p.texto,
+        primaria = p,
+        secundaria = familias[OdCor.VerdePetroleo.ordinal],
+        sucesso = {semantica("success", OLED)},
+        erro = {semantica("error", OLED)},
+        aviso = {semantica("warning", OLED)},
+        info = {semantica("info", OLED)},
+        familias = familias,
+        graficoCategorica = graficoCategorica, graficoSequencial = graficoSequencial, graficoDivergente = graficoDivergente, graficoTermica = graficoTermica,
+    ) else OdCores(
+        oled = false,
+{papeis()}        escalaReferencia = p.texto,
+        primaria = p,
+        secundaria = familias[OdCor.VerdePetroleo.ordinal],
+        sucesso = {semantica("success")},
+        erro = {semantica("error")},
+        aviso = {semantica("warning")},
+        info = {semantica("info")},
+        familias = familias,
+        graficoCategorica = graficoCategorica, graficoSequencial = graficoSequencial, graficoDivergente = graficoDivergente, graficoTermica = graficoTermica,
+    )
+}}
+''')
 (SAIDA / "GeradoCores.kt").write_text("".join(k))
 
-# ---------------- tipografia ----------------
-E = T["tipografia"]["estilos"]
-t = [CAB + """import androidx.compose.runtime.Immutable
+
+# ---------------- GeradoTipografia.kt ----------------
+def fonte(spec):
+    """'600 16px/24px var(--font-family-sans)' -> (peso, tamanho, entrelinha, familia)."""
+    m = re.fullmatch(r"(\d+)\s+([\d.]+)px/([\d.]+)px\s+(.+)", resolver(spec))
+    fam = m.group(4)
+    f = "OdFontes.editorial" if "Serif" in fam else "OdFontes.codigo" if "Mono" in fam else "OdFontes.interface_"
+    return int(m.group(1)), float(m.group(2)), float(m.group(3)), f
+
+
+def estilo(nome, doc, spec, extras=""):
+    peso, tam, lh, fam = fonte(spec)
+    num = lambda x: int(x) if float(x).is_integer() else x
+    return (f"    /** {doc} */\n    val {nome}: TextStyle = TextStyle(\n        fontFamily = {fam},\n        fontSize = {num(tam)}.sp,\n"
+            f"        lineHeight = {num(lh)}.sp,\n        fontWeight = FontWeight({peso}),\n{extras}        lineHeightStyle = alinhamento,\n    ),\n")
+
+
+def camel(token):
+    a, b = token.split(".")
+    return a + b[:1].upper() + b[1:]
+
+
+TNUM = '        fontFeatureSettings = "tnum",\n'
+t = [CAB, '''import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-/** Fontes empacotadas em res/font (cópias estáticas da Geist, Literata e JetBrains Mono, licença OFL). */
+/** Fontes em res/font (licença OFL): Inter e Source Serif 4 variáveis, JetBrains Mono estática. */
 object OdFontes {
-    val interface_ = FontFamily(
-        Font(R.font.geist_regular, FontWeight.Normal),
-        Font(R.font.geist_medium, FontWeight.Medium),
-        Font(R.font.geist_semibold, FontWeight.SemiBold),
+    private fun inter(peso: Int, estilo: FontStyle = FontStyle.Normal) = Font(
+        if (estilo == FontStyle.Italic) R.font.inter_italic else R.font.inter, FontWeight(peso), estilo,
+        variationSettings = FontVariation.Settings(FontVariation.weight(peso)),
     )
-    val editorial = FontFamily(
-        Font(R.font.literata_regular, FontWeight.Normal),
-        Font(R.font.literata_semibold, FontWeight.SemiBold),
-        Font(R.font.literata_italic, FontWeight.Normal, FontStyle.Italic),
+    private fun serif(peso: Int, estilo: FontStyle = FontStyle.Normal) = Font(
+        if (estilo == FontStyle.Italic) R.font.source_serif_4_italic else R.font.source_serif_4, FontWeight(peso), estilo,
+        variationSettings = FontVariation.Settings(FontVariation.weight(peso)),
     )
+    val interface_ = FontFamily(inter(400), inter(500), inter(600), inter(700), inter(400, FontStyle.Italic))
+    val editorial = FontFamily(serif(400), serif(600), serif(400, FontStyle.Italic))
     val codigo = FontFamily(
         Font(R.font.jetbrains_mono_regular, FontWeight.Normal),
         Font(R.font.jetbrains_mono_semibold, FontWeight.SemiBold),
@@ -151,82 +343,151 @@ object OdFontes {
 
 private val alinhamento = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
 
-/** Estilos de texto do Open Design. Os de leitura usam números tabulares (fontFeatureSettings = "tnum"). */
+/**
+ * Estilos de texto (5.3 da especificação). A escala oficial vem primeiro (displayLg … labelSm); depois, os nomes
+ * usados pelos componentes, que apontam para ela. Os de leitura usam números tabulares.
+ */
 @Immutable
 data class OdTipografia(
-"""]
-for n, s in E.items():
-    t.append(f"    /** {s['uso']} */\n    val {camel(n)}: TextStyle = TextStyle(\n")
-    fam = {"interface": "OdFontes.interface_", "editorial": "OdFontes.editorial", "codigo": "OdFontes.codigo"}[s["familia"]]
-    t.append(f"        fontFamily = {fam},\n        fontSize = {s['tamanho']}.sp,\n        lineHeight = {s['altura_linha']}.sp,\n        fontWeight = FontWeight({s['peso']}),\n")
-    if s["espacamento_letras_em"]:
-        t.append(f"        letterSpacing = ({s['espacamento_letras_em']}).em,\n")
-    if s["numeros_tabulares"]:
-        t.append('        fontFeatureSettings = "tnum",\n')
-    t.append("        lineHeightStyle = alinhamento,\n    ),\n")
+''']
+for e in JSON["typeScale"]:
+    tk = e["token"]
+    t.append(estilo(camel(tk), tk, f'{e["weight"]} {e["size"]}px/{e["lineHeight"]}px var(--font-family-sans)'))
+t.append(estilo("bodyMdParagrafo", "body.md.paragraph: texto que quebra linha, entrelinha 1,5.", v("--type-body-md-paragraph")))
+t.append(estilo("bodySmParagrafo", "body.sm.paragraph: ajuda, mensagem de campo, entrelinha 1,5.", v("--type-body-sm-paragraph")))
+NOMES = [
+    ("uiTituloPagina", "Título da página (headline.sm).", "--type-headline-sm", ""),
+    ("uiTitulo", "Título de seção, painel ou diálogo (title.md).", "--type-title-md", ""),
+    ("uiSubtitulo", "Título de grupo, cabeçalho de cartão (title.sm).", "--type-title-sm", ""),
+    ("ui", "Texto padrão da interface (body.lg, 16 sp).", "--type-body-lg", ""),
+    ("uiMedio", "Rótulo de botão e item (label.lg).", "--type-label-lg", ""),
+    ("uiPequeno", "Metadado de uma linha (body.sm).", "--type-body-sm", ""),
+]
+for n, doc, var, ex in NOMES:
+    t.append(estilo(n, doc, v(var), ex))
+t.append(estilo("editorialDestaque", "Destaque editorial.", "600 48px/56px var(--font-family-serif)"))
+t.append(estilo("editorialTitulo1", "Título editorial 1.", "600 34px/42px var(--font-family-serif)"))
+t.append(estilo("editorialTitulo2", "Título editorial 2.", "600 26px/34px var(--font-family-serif)"))
+t.append(estilo("editorialTitulo3", "Título editorial 3.", "600 21px/28px var(--font-family-serif)"))
+t.append(estilo("editorialLeitura", "Leitura longa (serif, entrelinha 1,5).", "400 18px/27px var(--font-family-serif)"))
+t.append(estilo("leituraDestaque", "Valor principal de um instrumento. Números tabulares.", "600 48px/56px var(--font-family-sans)", TNUM))
+t.append(estilo("leitura", "Valor de cartão de leitura ao vivo.", "600 28px/36px var(--font-family-sans)", TNUM))
+t.append(estilo("leituraPequena", "Valores em listas, tabelas e eixos.", "500 14px/20px var(--font-family-sans)", TNUM))
+t.append(estilo("codigo", "Blocos de código e terminal.", "400 13px/20px var(--font-family-mono)"))
 t.append(")\n")
 (SAIDA / "GeradoTipografia.kt").write_text("".join(t))
 
-# ---------------- medidas, movimento, densidade ----------------
-M = T["medidas"]
-m = [CAB + "import androidx.compose.animation.core.CubicBezierEasing\nimport androidx.compose.ui.unit.Dp\nimport androidx.compose.ui.unit.dp\n\n"]
-m.append("/** Escala de espaços (múltiplos de 4). Espaços internos de componentes acompanham a densidade: multiplique por [OdDensidade.fator]. */\nobject OdEspacos {\n")
-for n, v in T["espacos"].items():
-    m.append(f"    val {camel(n).replace('-', '')}: Dp = {v}.dp\n")
-m.append("}\n\n/** Raios de canto. */\nobject OdRaios {\n")
-for n, v in T["raios"].items():
-    nome = camel(n.replace("raio-", ""))
-    m.append(f"    val {nome}: Dp = {min(v, 1000)}.dp\n")
-m.append("}\n\n/** Medidas de controles, regiões e grade (densidade equilibrada). */\nobject OdMedidas {\n")
-for n, v in M.items():
-    if n.startswith("grade-colunas"):
-        m.append(f"    const val {camel(n)}: Int = {v}\n")
-    elif n == "espessura-icone":
-        m.append(f"    const val espessuraIcone: Float = {v}f\n")
-    else:
-        m.append(f"    val {camel(n)}: Dp = {v}.dp\n")
-m.append("}\n\n/** Durações (ms) e curva padrão. Com reduzir animações, use 0 (veja OdTema.movimentoReduzido). */\nobject OdMovimento {\n")
-for n, v in T["movimento"].items():
-    if isinstance(v, list):
-        m.append(f"    val {camel(n)} = CubicBezierEasing({', '.join(str(x) + 'f' for x in v)})\n")
-    else:
-        m.append(f"    const val {camel(n)}: Int = {v}\n")
-m.append("}\n\n/** Opacidades das camadas de interação. */\nobject OdOpacidades {\n")
-for n, v in T["estado"].items():
-    m.append(f"    const val {camel(n.replace('opacidade-', ''))}: Float = {v}f\n")
-m.append("}\n\n/** Densidade: muda espaços internos e alturas; nunca fontes, raios ou cores. */\nenum class OdDensidade(val id: String, val fator: Float, val alturaControle: Dp, val alturaItemNav: Dp, val alturaBarraSuperior: Dp) {\n")
-m.append(",\n".join(f'    {pascal(n)}("{n}", {d["fator"]}f, {d["altura-controle"]}.dp, {d["altura-item-nav"]}.dp, {d["altura-barra-superior"]}.dp)' for n, d in T["densidades"].items()))
-m.append(";\n\n    companion object {\n        fun deId(id: String?): OdDensidade? = entries.firstOrNull { it.id == id }\n    }\n}\n")
+
+# ---------------- GeradoMedidas.kt ----------------
+def curva(nome):
+    n = re.findall(r"[\d.]+", v(nome))
+    return "CubicBezierEasing(" + ", ".join(f"{float(x)}f" for x in n) + ")"
+
+
+ESP = [("e1", "--e-1"), ("e2", "--e-2"), ("e3", "--e-3"), ("e4", "--e-4"), ("e5", "--e-5"), ("e6", "--e-6"), ("e7", "--e-7"), ("e8", "--e-8")]
+m = [CAB, "import androidx.compose.animation.core.CubicBezierEasing\nimport androidx.compose.ui.unit.Dp\nimport androidx.compose.ui.unit.dp\n\n"]
+m.append("/** Espaços (4.4): múltiplos de 4. Espaços internos de componentes acompanham a densidade: multiplique por [OdDensidade.fator]. */\nobject OdEspacos {\n")
+m += [f"    val {n}: Dp = {dp(px(c))}\n" for n, c in ESP]
+m += [f"    val space{n}: Dp = {dp(px('--space-' + str(n)))}\n" for n in (1, 2, 3, 4, 6, 8, 10, 12, 16)]
+m.append("}\n\n/** Raios (4.3). */\nobject OdRaios {\n")
+for n, c in (("tecnico", "--raio-tecnico"), ("indicador", "--raio-indicador"), ("controle", "--raio-controle"), ("painel", "--raio-painel"), ("flutuante", "--raio-flutuante")):
+    m.append(f"    val {n}: Dp = {dp(px(c))}\n")
+m.append("    val total: Dp = 1000.dp\n}\n\n")
+m.append("/** Medidas de controles, bordas, foco e grade (densidade padrão). */\nobject OdMedidas {\n")
+MED = [("alvoToque", "--alvo-toque"), ("alturaControle", "--altura-controle"), ("alturaCampo", "--altura-campo"), ("alturaChip", "--altura-chip"),
+       ("alturaAba", "--altura-aba"), ("alturaItemLista", "--altura-item-lista"), ("alturaItemNav", "--altura-item-nav"), ("alturaBarraSuperior", "--altura-barra-superior"),
+       ("larguraNav", "--largura-nav"), ("larguraNavCompacta", "--largura-nav-compacta"), ("alturaNavInferior", "--altura-nav-inferior"), ("alturaBotaoGrande", "--altura-botao-grande"),
+       ("bordaFina", "--borda-fina"), ("divisor", "--divider-width"), ("anelFoco", "--anel-foco"), ("afastamentoFoco", "--focus-ring-offset"),
+       ("gradeMargemCompacta", "--grade-margem-compacta"), ("gradeMargemMedia", "--grade-margem-media"), ("gradeMargemExpandida", "--grade-margem-expandida"),
+       ("gradeMedianizCompacta", "--grade-medianiz-compacta"), ("gradeMedianizMedia", "--grade-medianiz-media"), ("gradeMedianizExpandida", "--grade-medianiz-expandida"),
+       ("vidroDesfoque", "--vidro-desfoque"), ("iconeP", "--icon-sm"), ("icone", "--icon-md"), ("iconeG", "--icon-lg")]
+for n, c in MED:
+    m.append(f"    val {n}: Dp = {dp(px(c))}\n")
+m.append(f"    val pontoMedia: Dp = 600.dp\n    val pontoExpandida: Dp = 840.dp\n    const val espessuraIcone: Float = {float(v('--espessura-icone'))}f\n")
+for n, c in (("gradeColunasCompacta", "--grade-colunas-compacta"), ("gradeColunasMedia", "--grade-colunas-media"), ("gradeColunasExpandida", "--grade-colunas-expandida")):
+    m.append(f"    const val {n}: Int = {px(c)}\n")
+m.append("}\n\n")
+m.append(f'''/** Durações (ms) e curvas (6.2). Use [OdTema.duracao] para respeitar o nível de animação escolhido. */
+object OdMovimento {{
+    const val duracaoRapida: Int = {px("--motion-fast")}
+    const val duracao: Int = {px("--motion-normal")}
+    const val duracaoLenta: Int = {px("--motion-slow")}
+    const val duracaoEspecial: Int = {px("--motion-special")}
+    const val duracaoPulso: Int = {px("--duracao-pulso")}
+    /** Snackbar: 5 s; 10 s quando tem ação (U27). */
+    const val duracaoToast: Int = 5000
+    const val duracaoToastComAcao: Int = 10000
+    const val duracaoToque: Int = {px("--duracao-toque")}
+    const val atrasoCarregando: Int = {px("--atraso-carregando")}
+    val curva = {curva("--motion-easing")}
+    val curvaEntrada = {curva("--motion-easing-enter")}
+    val curvaSaida = {curva("--motion-easing-exit")}
+}}
+
+/** Camadas de estado (7.1) e profundidade ao toque (6.1). */
+object OdOpacidades {{
+    const val hover: Float = {cor(v("--state-hover"))[3]:.2f}f
+    const val pressionado: Float = {cor(v("--state-pressed"))[3]:.2f}f
+    /** Escala do elemento pressionado com a profundidade ao toque ligada; linhas largas usam [escalaPressionadoLinha]. */
+    const val escalaPressionado: Float = {v("--escala-pressionado")}f
+    const val escalaPressionadoLinha: Float = 0.99f
+}}
+
+/** Densidade (4.5): muda espaços internos e alturas; nunca fontes, raios ou cores. */
+enum class OdDensidade(
+    val id: String, val nome: String, val fator: Float, val alturaControle: Dp, val alturaCampo: Dp, val alturaChip: Dp,
+    val alturaItemLista: Dp, val alturaItemNav: Dp, val alturaBarraSuperior: Dp,
+) {{
+''')
+NOMES_D = {"compacta": ("Compacta", "Compacta"), "equilibrada": ("Equilibrada", "Padrão"), "arejada": ("Arejada", "Confortável")}
+lin_d = []
+for d, (en, rot) in NOMES_D.items():
+    x = DENS[d]
+    g = lambda c: dp(px(c, x))
+    lin_d.append(f'    {en}("{d}", "{rot}", {x["--fator"]}f, {g("--altura-controle")}, {g("--altura-campo")}, {g("--altura-chip")}, {g("--altura-item-lista")}, {g("--altura-item-nav")}, {g("--altura-barra-superior")})')
+m.append(",\n".join(lin_d) + ";\n\n    companion object {\n        fun deId(id: String?): OdDensidade? = entries.firstOrNull { it.id == id }\n    }\n}\n")
 (SAIDA / "GeradoMedidas.kt").write_text("".join(m))
 
-# ---------------- sombras ----------------
-S = T["sombras"]
-s = [CAB + """import androidx.compose.runtime.Immutable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 
-/** Uma camada de sombra, igual a uma parte do box-shadow do CSS. interna = inset (innerShadow). */
+# ---------------- GeradoSombras.kt ----------------
+def camadas(nome):
+    val = resolver(BASE[nome])
+    if val.strip() == "none":
+        return "emptyList()"
+    out = []
+    for parte in re.split(r",(?![^(]*\))", val):
+        p = parte.strip()
+        interna = p.startswith("inset")
+        p = p.replace("inset", "").strip()
+        mm = re.match(r"(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?(?:\s+(-?[\d.]+)(?:px)?)?\s+(.+)", p)
+        x, y, b, s, c = mm.groups()
+        f = lambda n: dp(int(float(n)) if float(n).is_integer() else float(n))
+        out.append(f"OdCamadaSombra({f(x)}, {f(y)}, {f(b)}, {f(s or 0)}, {kt(cor(c))}, {'true' if interna else 'false'})")
+    return "listOf(" + ", ".join(out) + ")"
+
+
+s = [CAB, "import androidx.compose.runtime.Immutable\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.unit.Dp\nimport androidx.compose.ui.unit.dp\n\n"]
+s.append('''/** Uma camada de sombra, como no CSS (x, y, desfoque, espalhamento, cor; interna = inset). */
 @Immutable
 data class OdCamadaSombra(val x: Dp, val y: Dp, val desfoque: Dp, val espalhamento: Dp, val cor: Color, val interna: Boolean)
 
+/** Sombras (3.6): controles e contêineres sem sombra; o que flutua tem duas camadas e um fio de luz no topo. */
 @Immutable
 data class OdSombras(
-"""]
-nomes = list(S["escuro"])
-for n in nomes:
-    s.append(f"    val {camel(n.replace('sombra-', ''))}: List<OdCamadaSombra>,\n")
+    val relevo: List<OdCamadaSombra>,
+    val afundado: List<OdCamadaSombra>,
+    val painel: List<OdCamadaSombra>,
+    val menu: List<OdCamadaSombra>,
+    val dialogo: List<OdCamadaSombra>,
+    val cartao: List<OdCamadaSombra>,
+    val baixa: List<OdCamadaSombra>,
+)
+
+''')
+s.append("val odSombras = OdSombras(\n")
+for n, c in (("relevo", "--sombra-relevo"), ("afundado", "--sombra-afundado"), ("painel", "--sombra-painel"), ("menu", "--sombra-menu"),
+             ("dialogo", "--sombra-dialogo"), ("cartao", "--sombra-cartao"), ("baixa", "--shadow-low")):
+    s.append(f"    {n} = {camadas(c)},\n")
 s.append(")\n")
-
-
-def camada(c):
-    return f"OdCamadaSombra({c['x']}.dp, {c['y']}.dp, {c['desfoque']}.dp, {c['espalhamento']}.dp, {cor(c['cor'])}, {'true' if c['interna'] else 'false'})"
-
-
-for tema in T["temas"]:
-    s.append(f"\nval odSombras{pascal(tema)} = OdSombras(\n")
-    for n in nomes:
-        s.append(f"    {camel(n.replace('sombra-', ''))} = listOf(" + ", ".join(camada(c) for c in S[tema][n]) + "),\n")
-    s.append(")\n")
 (SAIDA / "GeradoSombras.kt").write_text("".join(s))
-print("Kotlin gerado em", SAIDA)
+print("GeradoCores.kt, GeradoTipografia.kt, GeradoMedidas.kt e GeradoSombras.kt gerados em", SAIDA.relative_to(RAIZ))

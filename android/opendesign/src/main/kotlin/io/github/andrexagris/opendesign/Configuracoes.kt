@@ -40,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -56,7 +55,7 @@ fun OdInterruptor(ligado: Boolean, aoMudar: ((Boolean) -> Unit)?, modifier: Modi
         checked = ligado, onCheckedChange = aoMudar, modifier = modifier, enabled = habilitado,
         colors = SwitchDefaults.colors(
             checkedThumbColor = c.primaria.sobre, checkedTrackColor = c.primaria.cor,
-            checkedBorderColor = if (c.claro) c.primaria.texto else Color.Transparent, checkedIconColor = c.primaria.cor,
+            checkedBorderColor = Color.Transparent, checkedIconColor = c.primaria.cor,
             uncheckedThumbColor = c.texto2, uncheckedTrackColor = c.superficieSutil, uncheckedBorderColor = c.bordaControle,
             disabledCheckedThumbColor = c.textoDesabilitado, disabledCheckedTrackColor = c.superficieSutil, disabledCheckedBorderColor = c.borda,
             disabledUncheckedThumbColor = c.textoDesabilitado, disabledUncheckedTrackColor = c.superficieSutil, disabledUncheckedBorderColor = c.borda,
@@ -180,7 +179,7 @@ fun <T> OdSegmentado(opcoes: List<Pair<T, String>>, selecionada: T, aoEscolher: 
             val sel = valor == selecionada
             Box(
                 Modifier.weight(1f)
-                    .then(if (sel) Modifier.odSombra(OdTema.sombras.relevo, formaItem) else Modifier)
+                    .then(if (sel) Modifier.odSombra(OdTema.sombras.baixa, formaItem) else Modifier)
                     .clip(formaItem).background(if (sel) c.superficieElevada else Color.Transparent)
                     .selectable(selected = sel, role = Role.RadioButton) { aoEscolher(valor) }
                     .heightIn(min = maxOf(OdTema.densidade.alturaControle - 8.dp, 40.dp)),
@@ -192,44 +191,35 @@ fun <T> OdSegmentado(opcoes: List<Pair<T, String>>, selecionada: T, aoEscolher: 
     }
 }
 
-/** Amostras das 10 cores (mais "Sistema" no Android 12+, se incluirSistema). */
+/** Amostras das 12 famílias de cor de destaque, em duas linhas de 6. A escolhida ganha contorno no texto e ✓. */
 @Composable
-fun OdAmostrasCor(selecionada: OdCor?, aoEscolher: (OdCor) -> Unit, incluirSistema: Boolean = false, sistemaSelecionado: Boolean = false, aoEscolherSistema: () -> Unit = {}) {
+fun OdAmostrasCor(selecionada: OdCor, aoEscolher: (OdCor) -> Unit) {
     val c = OdTema.cores
-    val contexto = LocalContext.current
-    val itens: List<Pair<OdCor?, OdFamilia>> = OdCor.entries.map { it to c.familias[it.ordinal] } +
-        if (incluirSistema && corDoSistemaDisponivel) listOfNotNull(familiaDoSistema(contexto, c.claro)?.let { null to it }) else emptyList()
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        itens.chunked(5).forEach { linha ->
+        OdCor.entries.chunked(6).forEach { linha ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                linha.forEach { (cor, fam) ->
-                    val sel = if (cor == null) sistemaSelecionado else (!sistemaSelecionado && cor == selecionada)
+                linha.forEach { cor ->
+                    val fam = c.familias[cor.ordinal]
+                    val sel = cor == selecionada
                     val forma = RoundedCornerShape(OdRaios.controle)
                     Box(
                         Modifier.weight(1f).aspectRatio(1f).heightIn(min = 40.dp).clip(forma).background(fam.cor)
                             .border(2.dp, if (sel) c.texto else Color.Transparent, forma)
-                            .selectable(selected = sel, role = Role.RadioButton) { if (cor == null) aoEscolherSistema() else aoEscolher(cor) }
-                            .semantics { contentDescription = cor?.nome ?: "Cor do sistema" },
+                            .selectable(selected = sel, role = Role.RadioButton) { aoEscolher(cor) }
+                            .semantics { contentDescription = cor.nome },
                         contentAlignment = Alignment.Center,
                     ) {
-                        when {
-                            sel -> Icon(OdIcones.Marca, null, Modifier.size(16.dp), tint = fam.sobre)
-                            cor == null -> Icon(OdIcones.Paleta, null, Modifier.size(16.dp), tint = fam.sobre)
-                        }
+                        if (sel) Icon(OdIcones.Marca, null, Modifier.size(16.dp), tint = fam.sobre)
                     }
                 }
-                repeat(5 - linha.size) { Spacer(Modifier.weight(1f)) }
+                repeat(6 - linha.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
 
-/** Resumo da aparência para a linha "Aparência": "Sistema, Laranja, Equilibrada". */
-fun OdPreferencias.resumoAparencia(): String = listOf(
-    when (modo) { OdModo.Sistema -> "Sistema"; OdModo.Escuro -> "Escuro"; OdModo.Claro -> "Claro" },
-    if (corDoSistema && corDoSistemaDisponivel) "Cor do sistema" else primaria.nome,
-    densidade.name,
-).joinToString(", ")
+/** Resumo da aparência para a linha "Aparência": "Laranja, densidade Padrão". */
+fun OdPreferencias.resumoAparencia(): String = "${familia.nome}, densidade ${densidade.nome}"
 
 /** Linha "Aparência", sempre a primeira da tela de configurações. */
 @Composable
@@ -240,36 +230,36 @@ fun OdLinhaAparencia(preferencias: OdPreferencias, aoClicar: () -> Unit) {
 }
 
 /**
- * Conteúdo da tela Aparência: o mesmo em todo app do Open Design, na mesma ordem.
- * Tema, cor principal (com "Sistema" no Android 12+), cor secundária, densidade, reduzir animações
- * e, no fim, restaurar o padrão (com Desfazer no toast, se houver toasts).
- * Use dentro de uma tela própria; o OdTelaConfiguracoes já faz isso.
+ * Conteúdo da tela Aparência (13 da especificação): o mesmo em todo app do Open Design, na mesma ordem da Web.
+ * Cor de destaque, modo OLED, profundidade ao toque, animações e densidade; no fim, restaurar o padrão
+ * (com Desfazer no toast, se houver toasts). Use dentro de uma tela própria; o OdTelaConfiguracoes já faz isso.
  */
 @Composable
 fun OdConteudoAparencia(preferencias: OdPreferencias, aoMudar: (OdPreferencias) -> Unit, toasts: OdToasts? = null) {
     val p = preferencias
+    val reduzirDoSistema = OdTema.movimento
     Column(verticalArrangement = Arrangement.spacedBy(OdEspacos.e5)) {
         OdGrupoConfig(null) {
-            OdLinhaEmpilhada("Tema", "Sistema segue o modo claro ou escuro do aparelho", OdIcones.Tema) {
-                OdSegmentado(listOf(OdModo.Sistema to "Sistema", OdModo.Claro to "Claro", OdModo.Escuro to "Escuro"), p.modo, { aoMudar(p.copy(modo = it)) })
+            OdLinhaEmpilhada("Cor de destaque", p.familia.nome, OdIcones.Paleta) {
+                OdAmostrasCor(p.familia, { aoMudar(p.copy(familia = it)) })
             }
-            OdLinhaEmpilhada("Cor principal", "Botões principais, seleção e destaques", OdIcones.Paleta) {
-                OdAmostrasCor(p.primaria, { aoMudar(p.copy(primaria = it, corDoSistema = false)) }, incluirSistema = true,
-                    sistemaSelecionado = p.corDoSistema && corDoSistemaDisponivel, aoEscolherSistema = { aoMudar(p.copy(corDoSistema = true)) })
-            }
-            OdLinhaEmpilhada("Cor secundária", "Gráficos de categoria e destaques auxiliares", OdIcones.Paleta) {
-                OdAmostrasCor(p.secundaria, { aoMudar(p.copy(secundaria = it)) })
+            OdLinhaInterruptor("Modo OLED", p.oled, { aoMudar(p.copy(oled = it)) }, "Fundo preto puro, que economiza bateria em telas OLED", OdIcones.Tema)
+            OdLinhaInterruptor(
+                "Profundidade ao toque", p.profundidadeAoToque, { aoMudar(p.copy(profundidadeAoToque = it)) },
+                "Botões e cartões afundam de leve ao serem pressionados", OdIcones.Ajustes,
+            )
+            OdLinhaEmpilhada("Animações", null, OdIcones.Animacoes) {
+                OdSegmentado(OdNivelMovimento.entries.map { it to it.nome }, p.movimento ?: reduzirDoSistema, { aoMudar(p.copy(movimento = it)) })
             }
             OdLinhaEmpilhada("Densidade", "Espaço entre os elementos", OdIcones.Densidade) {
-                OdSegmentado(OdDensidade.entries.map { it to it.name }, p.densidade, { aoMudar(p.copy(densidade = it)) })
+                OdSegmentado(OdDensidade.entries.map { it to it.nome }, p.densidade, { aoMudar(p.copy(densidade = it)) })
             }
-            OdLinhaInterruptor("Reduzir animações", p.reduzirAnimacoes, { aoMudar(p.copy(reduzirAnimacoes = it)) }, "Sem transições nem pulsos", OdIcones.Animacoes)
         }
         OdGrupoConfig(null) {
-            OdLinhaAcao("Restaurar aparência padrão", {
+            OdLinhaAcao("Restaurar o padrão", {
                 val antes = p
                 aoMudar(OdPreferencias())
-                toasts?.mostrar("Aparência restaurada.", acao = "Desfazer", aoAgir = { aoMudar(antes) }) // [Assistente Tabuleiro] aoAgir nomeado: sem o nome, a lambda caía em duracaoMs e não compilava
+                toasts?.mostrar("Aparência restaurada.", acao = "Desfazer", aoAgir = { aoMudar(antes) })
             }, OdIcones.Restaurar)
         }
     }

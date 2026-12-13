@@ -7,7 +7,7 @@ import android.os.VibrationEffect
 import android.os.VibratorManager
 
 /*
- * 1.3: vibração com o vocabulário do Minijogos (o mesmo de OpenDesign.vibrar na web). O app decide se a vibração está
+ * Vibração com o vocabulário do Minijogos (o mesmo de OpenDesign.vibrar na web). O app decide se a vibração está
  * ligada (preferência "Vibração", ligada por padrão) e passa [ligada]. O app precisa da permissão VIBRATE no manifesto.
  */
 

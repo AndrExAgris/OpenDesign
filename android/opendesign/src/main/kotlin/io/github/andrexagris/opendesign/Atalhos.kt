@@ -37,9 +37,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /*
- * 1.3: cartões de atalho (categorias, grupos, jogos, ferramentas), vindos do Minijogos, do Assistente de Tabuleiro
+ * Cartões de atalho (categorias, grupos, jogos, ferramentas), vindos do Minijogos, do Assistente de Tabuleiro
  * (AtQuadroIcone, AtCartaoGrade, AtGrade2) e do Ferramentas (FtQuadroIcone, FtCartaoGrade, FtGrade2, FtAtalho).
- * A cor de cada categoria é uma das dez famílias (OdTema.cores.familias[OdCor.X.ordinal].cor): é identidade da
+ * A cor de cada categoria é uma das doze famílias (OdTema.cores.familias[OdCor.X.ordinal]): é identidade da
  * categoria, a única exceção à regra de usar só primária e secundária. Duas variantes; o padrão está em decisão.
  */
 
@@ -97,7 +97,7 @@ fun OdCartaoAtalho(
     val forma = RoundedCornerShape(OdRaios.painel)
     val suave = estilo == OdEstiloAtalho.Suave
     val fundo = if (suave) lerp(c.superficie, cor, 0.18f) else c.superficie
-    val luz = if (c.claro) Color.Transparent else c.vidroBorda.copy(alpha = c.vidroBorda.alpha * 0.6f)
+    val luz = c.vidroBorda.copy(alpha = c.vidroBorda.alpha * 0.6f)
     Box(
         modifier.then(if (suave) Modifier.aspectRatio(1f) else Modifier.fillMaxHeight())
             .shadow(if (suave) 1.dp else 2.dp, forma).clip(forma).background(fundo)

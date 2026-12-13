@@ -23,7 +23,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /*
- * 1.3, vindo do contador de vida do Assistente de Tabuleiro: texto e ícone sobre um fundo que não é do sistema
+ * Vindo do contador de vida do Assistente de Tabuleiro: texto e ícone sobre um fundo que não é do sistema
  * (cor do jogador, foto, fundo pintado) levam contorno na tinta oposta. Tinta clara → contorno tinta-escura, e vice-versa.
  */
 

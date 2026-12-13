@@ -3,7 +3,7 @@
 // settings.gradle.kts e implementation(project(":opendesign")) nas dependências do app.
 // As versões dos plugins vêm do projeto do app (plugins { … apply false } na raiz).
 //
-// 1.3: igual ao que o Assistente de Tabuleiro e o Ferramentas já usavam.
+// Mesma configuração dos apps que usam o Open Design.
 // - Sem org.jetbrains.kotlin.android: o AGP 9 já traz o Kotlin embutido. Num projeto com AGP 8, volte a
 //   declarar id("org.jetbrains.kotlin.android") aqui.
 // - O BOM do Compose vem do catálogo de versões do app (libs.androidx.compose.bom). Compilado contra um BOM
