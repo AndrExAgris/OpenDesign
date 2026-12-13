@@ -25,6 +25,7 @@
 <script src="icones.js" defer></script>
 <script src="site.js" defer></script>
 <script src="componentes.js" defer></script>
+<script src="propostas.js" defer></script>
 </head>
 <body>
 <header class="am-topo">
@@ -680,6 +681,81 @@
       <div class="am-secao" id="kit-propostas">
         <h3>Ainda não implementados (prioridade média e baixa)</h3>
         <p>Estes itens estão propostos nas seções 22.3 e 22.4 da especificação e esperam decisão: tabela editável, inventário com código de barras, histórico com desfazer, cronômetro e temporizador, contador grande por jogador, resultado de cálculo copiável, primeira utilização, importar e exportar (backup), compartilhar, salvamento automático com indicador, metas com anel, leitura de código QR, entrada por expressão (2,5 × 3), seletor de jogador e cor, lembretes, assinatura e desenho livre.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================== PROPOSTAS AAA (só na visão 2.0; não muda a 2.0) -->
+    <section class="am-capitulo so-v2i pr-capitulo" id="propostas-aaa">
+      <h2>Propostas (análise AAA)</h2>
+      <p class="am-intro"><strong class="pr-aviso">Proposta: não faz parte da 2.0.</strong> Este capítulo ilustra <code>docs/analise-aaa-2.0.md</code>. Usa cores fixas, só daqui, e não muda nenhum componente da 2.0 nem da 1.3. Em cada exemplo, o selo <span class="pr-selo pr-selo-atual">2.0 atual</span> marca o que existe hoje e <span class="pr-selo">Proposta</span>, a sugestão.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="pr-f-protan"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+        <filter id="pr-f-deutan"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+        <filter id="pr-f-tritan"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+      </svg>
+
+      <div class="am-secao" id="pr-acao">
+        <h3>1. Texto branco nas cores de ação</h3>
+        <p>Nove famílias ficam logo acima de 4,5:1. Com o rótulo em 19 px/700, que conta como texto grande, passam no AAA sem mudar a cor. Orange, Teal e Gold precisam de algum ajuste; a coluna da direita mostra o menor ajuste possível e o seguinte. O contraste de cada botão é medido nesta página.</p>
+        <div id="pr-botoes"></div>
+      </div>
+
+      <div class="am-secao" id="pr-foco">
+        <h3>2. Foco</h3>
+        <p>O anel atual passa no AAA (2.4.13) nas duas variantes: 2 px para fora, afastado 2 px, e 2 px para dentro, encostado na borda (−2 px). Não há o que mudar no anel. O único caso que falha é o item de menu marcado: a borda de acento e o anel ocupam os mesmos pixels, e a troca acento → branco fica abaixo de 3:1.</p>
+        <div class="pr-par">
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Item marcado com borda de acento, com foco</strong><div class="pr-menu"><span class="pr-menu-item">Ordenar por nome</span><span class="pr-menu-item pr-marcado pr-focado">Ordenar por data</span><span class="pr-menu-item">Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: acento → branco = 2,1:1 (falha)</small></div>
+          <div class="pr-lado"><span class="pr-selo">Proposta</span><strong>Item marcado com ✓, com foco</strong><div class="pr-menu"><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por nome</span><span class="pr-menu-item pr-focado"><i class="pr-check">✓</i>Ordenar por data</span><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: elevado → branco = 10,4:1</small></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="pr-bordas">
+        <h3>3. Bordas: quando contornar</h3>
+        <p>A mesma tela nas duas regras. À esquerda, como a 2.0 faz hoje: contorno de 2 px em tabela e capa, contorno com sombra no cartão informativo e estado vazio tracejado. À direita, a separação vem do espaço e da superfície. O contorno fica para controles e para o que flutua.</p>
+        <div class="pr-par">
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><div class="pr-tela pr-b-atual">
+            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
+            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
+            <div class="pr-vazio">Nenhum alerta hoje</div>
+          </div></div>
+          <div class="pr-lado"><span class="pr-selo">Proposta</span><div class="pr-tela pr-b-proposta">
+            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
+            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
+            <div class="pr-vazio">Nenhum alerta hoje</div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="pr-sobreposicoes">
+        <h3>4 e 9. Scrim, sombras e camadas do OLED</h3>
+        <p>As mesmas três sobreposições no fundo padrão, no OLED atual e no OLED proposto: diálogo sobre scrim (com um botão laranja atrás), menu sobre um cartão e snackbar. Repare no OLED atual: o salto do preto para os cartões e para o menu. Repare também no laranja atrás do diálogo, que tem a mesma luminância do diálogo.</p>
+        <div class="pr-tres">
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">Padrão (2.0)</span><small class="pr-nota">base #181818 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">OLED atual (2.0)</span><small class="pr-nota">base #000 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#000000;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
+          <div class="pr-lado"><span class="pr-selo">OLED proposto</span><small class="pr-nota">base #000 · container #151515 · alto #1F1F1F · elevado #2E2E2E · contorno 16%</small><div class="pr-sob" style="--b:#000000;--c:#151515;--e:#2E2E2E;--o:rgb(255 255 255 / .16)"></div></div>
+        </div>
+        <div class="pr-par" style="margin-top:var(--space-4)">
+          <div class="pr-lado"><span class="pr-selo">Proposta para o padrão</span><small class="pr-nota">contorno do que flutua a 12% e snackbar com sombra alta</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .12)" data-pr-snack-alta></div></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="pr-graficos-sec">
+        <h3>5. Partes encostadas: rosca e barra empilhada</h3>
+        <p>Mesmas cores, outra ordem e um separador de 2 px. Troque a visão para simular os três tipos de daltonismo (Machado, 2009). Na ordem numérica, as séries 4 e 5 ficam vizinhas e quase iguais na tritanopia.</p>
+        <label class="pr-cvd-rot">Visão: <select class="selecao" id="pr-cvd" style="width:auto"><option value="">Normal</option><option value="protan">Protanopia</option><option value="deutan">Deuteranopia</option><option value="tritan">Tritanopia</option></select></label>
+        <div id="pr-graficos"></div>
+      </div>
+
+      <div class="am-secao" id="pr-densidade-sec">
+        <h3>8. Tela densa: tabela e parágrafo</h3>
+        <p>A mesma informação nas duas regras. Troque a densidade para ver que o texto não diminui; só os espaços mudam.</p>
+        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-3)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
+        <div id="pr-densidade" data-pr-d="padrao"></div>
+      </div>
+
+      <div class="am-secao" id="pr-texto">
+        <h3>6 e 7. Tamanho de tela e combinação de estados</h3>
+        <p>Estas duas propostas estão só no documento: as tabelas do que decide a estrutura (largura, altura, ponteiro, dobra; orientação não decide sozinha), do que muda em cada classe de janela e a matriz de estados com a ordem das camadas. Viram exemplos no site depois que forem aprovadas.</p>
       </div>
     </section>
 

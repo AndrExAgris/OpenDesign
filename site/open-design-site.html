@@ -2552,6 +2552,93 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
 .am-rota-folha .action-menu, .route-stop .action-menu { right: 0; }
 .route-stop[data-dragging] { z-index: 2; background: var(--surface-elevated); box-shadow: var(--shadow-high); border-radius: var(--radius-md); }
 
+/* ---------- Propostas (análise AAA): só ilustra docs/analise-aaa-2.0.md; cores fixas, classes pr-* ---------- */
+.pr-aviso { color: #FFD45A; }
+.pr-selo { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: #FFD45A; color: #181818; font: 600 12px/16px var(--font-family-sans, sans-serif); justify-self: start; }
+.pr-selo-atual { background: #404040; color: #F4F4F4; }
+.pr-nota { display: block; color: #C7C7C7; font: 400 12px/16px var(--font-family-sans, sans-serif); }
+.pr-ok { color: #5AD477; } .pr-meio { color: #FFD45A; } .pr-falha { color: #FF6478; }
+.pr-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.pr-tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.pr-lado { display: grid; gap: 8px; align-content: start; padding: 12px; border-radius: 12px; border: 1px dashed #5A5A5A; }
+.pr-lado > strong { font: 600 14px/20px var(--font-family-sans, sans-serif); }
+/* 1 */
+.pr-tab-botoes { display: grid; grid-template-columns: 120px repeat(3, minmax(170px, 1fr)); gap: 10px 16px; align-items: center; overflow-x: auto; }
+.pr-cab { font: 500 12px/16px var(--font-family-sans, sans-serif); color: #C7C7C7; }
+.pr-rot { font: 600 14px/20px var(--font-family-sans, sans-serif); }
+.pr-cel { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.pr-opcao { display: grid; gap: 2px; }
+.pr-botao { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 8px; color: #FFFFFF; font: 500 14px/20px var(--font-family-sans, sans-serif); white-space: nowrap; }
+.pr-botao.pr-grande { min-height: 44px; font: 700 19px/24px var(--font-family-sans, sans-serif); padding: 0 18px; }
+/* 2 */
+.pr-menu { display: grid; gap: 2px; width: 230px; padding: 6px; border-radius: 12px; background: #404040; }
+.pr-menu-item { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #F4F4F4; font: 400 14px/20px var(--font-family-sans, sans-serif); }
+.pr-marcado { box-shadow: inset 0 0 0 2px #FF996B; }
+.pr-focado { outline: 2px solid #FFFFFF; outline-offset: -2px; }
+.pr-check { display: inline-grid; place-items: center; width: 18px; font-style: normal; color: #FF996B; font-weight: 700; }
+/* 3 */
+.pr-tela { display: grid; gap: 16px; padding: 16px; border-radius: 12px; background: #181818; color: #F4F4F4; font: 400 14px/20px var(--font-family-sans, sans-serif); }
+.pr-card { display: grid; gap: 4px; padding: 16px; border-radius: 12px; background: #2A2A2A; }
+.pr-card span, .pr-linha span:last-child { color: #C7C7C7; }
+.pr-tabela-env { border-radius: 12px; background: #2A2A2A; overflow: hidden; }
+.pr-linha { display: flex; justify-content: space-between; padding: 10px 16px; }
+.pr-linha + .pr-linha { border-top: 1px solid #3B3B3B; }
+.pr-th { background: #343434; font-weight: 500; }
+.pr-vazio { display: grid; place-items: center; min-height: 72px; border-radius: 12px; color: #C7C7C7; }
+.pr-b-atual .pr-card { border: 1px solid #3B3B3B; box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 2px 6px rgb(0 0 0 / .32); }
+.pr-b-atual .pr-tabela-env { border: 2px solid #3B3B3B; }
+.pr-b-atual .pr-linha + .pr-linha { border-top-width: 2px; }
+.pr-b-atual .pr-vazio { border: 2px dashed #7A7A7A; }
+.pr-b-proposta { gap: 24px; }
+.pr-b-proposta .pr-vazio { background: transparent; }
+/* 4 e 9 */
+.pr-sob { display: grid; gap: 10px; }
+.pr-mock { position: relative; display: grid; gap: 8px; align-content: start; height: 220px; padding: 12px; border-radius: 12px; background: var(--b); color: #F4F4F4; overflow: hidden; font: 400 13px/18px var(--font-family-sans, sans-serif); }
+.pr-mcard { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--c); }
+.pr-mcard span { color: #C7C7C7; }
+.pr-mbotao { justify-self: stretch; text-align: center; padding: 8px 14px; border-radius: 8px; background: #F56819; color: #fff; font-weight: 600; }
+.pr-scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .56); }
+.pr-dialogo { position: absolute; left: 32px; right: 32px; top: 100px; display: grid; gap: 6px; padding: 14px; border-radius: 16px; background: var(--e); border: 1px solid var(--o); box-shadow: 0 4px 8px rgb(0 0 0 / .45), 0 16px 32px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .06); }
+.pr-dialogo span { color: #C7C7C7; }
+.pr-dacoes { display: flex; justify-content: flex-end; gap: 16px; font-weight: 600; color: #FF996B; }
+.pr-dperigo { color: #FF6478; }
+.pr-mcard-menu { position: relative; overflow: visible; }
+.pr-menu-flut { position: absolute; right: 8px; top: 30px; z-index: 2; display: grid; min-width: 120px; padding: 4px; border-radius: 10px; background: var(--e); border: 1px solid var(--o); box-shadow: 0 2px 4px rgb(0 0 0 / .4), 0 8px 16px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .06); }
+.pr-menu-flut span { padding: 6px 10px; }
+.pr-snack { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; border-radius: 10px; background: var(--e); border: 1px solid var(--o); box-shadow: 0 2px 4px rgb(0 0 0 / .4), 0 8px 16px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .06); }
+.pr-snack b { float: right; color: #FF996B; }
+.pr-snack-alta { box-shadow: 0 4px 8px rgb(0 0 0 / .45), 0 16px 32px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .06); }
+/* 5 */
+.pr-cvd-rot { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.pr-graf { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 12px; border-radius: 12px; background: #2A2A2A; }
+.pr-rosca { width: 140px; height: 140px; }
+.pr-empilhada { width: 220px; height: 110px; }
+.pr-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font: 400 12px/16px var(--font-family-sans, sans-serif); color: #C7C7C7; }
+.pr-legenda i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+.pr-legenda b { color: #F4F4F4; }
+/* 8 */
+.pr-dens { background: #181818; }
+.pr-tabela { width: 100%; border-collapse: collapse; background: #2A2A2A; border-radius: 12px; overflow: hidden; color: #F4F4F4; font-variant-numeric: tabular-nums; }
+.pr-tabela th, .pr-tabela td { text-align: left; padding: 0 12px; border-bottom: 1px solid #3B3B3B; }
+.pr-tabela .n { text-align: right; }
+.pr-tabela tr:last-child td { border-bottom: 0; }
+.pr-tab-atual th { background: #343434; font: 500 12px/16px var(--font-family-sans, sans-serif); }
+.pr-tab-atual td { font: 400 14px/20px var(--font-family-sans, sans-serif); }
+.pr-tab-atual td.meta { color: #ADADAD; font-size: 12px; }
+.pr-tab-proposta th { background: #343434; font: 500 14px/20px var(--font-family-sans, sans-serif); }
+.pr-tab-proposta td { font: 400 14px/20px var(--font-family-sans, sans-serif); }
+.pr-tab-proposta td.meta { color: #C7C7C7; }
+[data-pr-d="compacta"] .pr-tabela :is(th, td) { height: 36px; }
+[data-pr-d="compacta"] .pr-tab-proposta th { font-size: 12px; line-height: 16px; }
+[data-pr-d="padrao"] .pr-tabela :is(th, td) { height: 44px; }
+[data-pr-d="confortavel"] .pr-tabela :is(th, td) { height: 52px; }
+.pr-par-texto { margin: 0; color: #C7C7C7; }
+.pr-txt-atual { font: 400 14px/20px var(--font-family-sans, sans-serif); }
+.pr-txt-atual + .pr-txt-atual { margin-top: 4px; }
+.pr-txt-proposta { font: 400 14px/21px var(--font-family-sans, sans-serif); max-width: 66ch; }
+.pr-txt-proposta + .pr-txt-proposta { margin-top: 14px; }
+.pr-dens .pr-tabela { margin-bottom: 12px; }
+
 </style>
 <script data-origem="../scripts/open-design.js">
 /* Open Design: preferências do usuário (tema, cores, densidade, animações) e menus.
@@ -3693,6 +3780,81 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
       <div class="am-secao" id="kit-propostas">
         <h3>Ainda não implementados (prioridade média e baixa)</h3>
         <p>Estes itens estão propostos nas seções 22.3 e 22.4 da especificação e esperam decisão: tabela editável, inventário com código de barras, histórico com desfazer, cronômetro e temporizador, contador grande por jogador, resultado de cálculo copiável, primeira utilização, importar e exportar (backup), compartilhar, salvamento automático com indicador, metas com anel, leitura de código QR, entrada por expressão (2,5 × 3), seletor de jogador e cor, lembretes, assinatura e desenho livre.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================== PROPOSTAS AAA (só na visão 2.0; não muda a 2.0) -->
+    <section class="am-capitulo so-v2i pr-capitulo" id="propostas-aaa">
+      <h2>Propostas (análise AAA)</h2>
+      <p class="am-intro"><strong class="pr-aviso">Proposta: não faz parte da 2.0.</strong> Este capítulo ilustra <code>docs/analise-aaa-2.0.md</code>. Usa cores fixas, só daqui, e não muda nenhum componente da 2.0 nem da 1.3. Em cada exemplo, o selo <span class="pr-selo pr-selo-atual">2.0 atual</span> marca o que existe hoje e <span class="pr-selo">Proposta</span>, a sugestão.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="pr-f-protan"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+        <filter id="pr-f-deutan"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+        <filter id="pr-f-tritan"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+      </svg>
+
+      <div class="am-secao" id="pr-acao">
+        <h3>1. Texto branco nas cores de ação</h3>
+        <p>Nove famílias ficam logo acima de 4,5:1. Com o rótulo em 19 px/700, que conta como texto grande, passam no AAA sem mudar a cor. Orange, Teal e Gold precisam de algum ajuste; a coluna da direita mostra o menor ajuste possível e o seguinte. O contraste de cada botão é medido nesta página.</p>
+        <div id="pr-botoes"></div>
+      </div>
+
+      <div class="am-secao" id="pr-foco">
+        <h3>2. Foco</h3>
+        <p>O anel atual passa no AAA (2.4.13) nas duas variantes: 2 px para fora, afastado 2 px, e 2 px para dentro, encostado na borda (−2 px). Não há o que mudar no anel. O único caso que falha é o item de menu marcado: a borda de acento e o anel ocupam os mesmos pixels, e a troca acento → branco fica abaixo de 3:1.</p>
+        <div class="pr-par">
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Item marcado com borda de acento, com foco</strong><div class="pr-menu"><span class="pr-menu-item">Ordenar por nome</span><span class="pr-menu-item pr-marcado pr-focado">Ordenar por data</span><span class="pr-menu-item">Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: acento → branco = 2,1:1 (falha)</small></div>
+          <div class="pr-lado"><span class="pr-selo">Proposta</span><strong>Item marcado com ✓, com foco</strong><div class="pr-menu"><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por nome</span><span class="pr-menu-item pr-focado"><i class="pr-check">✓</i>Ordenar por data</span><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: elevado → branco = 10,4:1</small></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="pr-bordas">
+        <h3>3. Bordas: quando contornar</h3>
+        <p>A mesma tela nas duas regras. À esquerda, como a 2.0 faz hoje: contorno de 2 px em tabela e capa, contorno com sombra no cartão informativo e estado vazio tracejado. À direita, a separação vem do espaço e da superfície. O contorno fica para controles e para o que flutua.</p>
+        <div class="pr-par">
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><div class="pr-tela pr-b-atual">
+            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
+            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
+            <div class="pr-vazio">Nenhum alerta hoje</div>
+          </div></div>
+          <div class="pr-lado"><span class="pr-selo">Proposta</span><div class="pr-tela pr-b-proposta">
+            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
+            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
+            <div class="pr-vazio">Nenhum alerta hoje</div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="pr-sobreposicoes">
+        <h3>4 e 9. Scrim, sombras e camadas do OLED</h3>
+        <p>As mesmas três sobreposições no fundo padrão, no OLED atual e no OLED proposto: diálogo sobre scrim (com um botão laranja atrás), menu sobre um cartão e snackbar. Repare no OLED atual: o salto do preto para os cartões e para o menu. Repare também no laranja atrás do diálogo, que tem a mesma luminância do diálogo.</p>
+        <div class="pr-tres">
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">Padrão (2.0)</span><small class="pr-nota">base #181818 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
+          <div class="pr-lado"><span class="pr-selo pr-selo-atual">OLED atual (2.0)</span><small class="pr-nota">base #000 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#000000;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
+          <div class="pr-lado"><span class="pr-selo">OLED proposto</span><small class="pr-nota">base #000 · container #151515 · alto #1F1F1F · elevado #2E2E2E · contorno 16%</small><div class="pr-sob" style="--b:#000000;--c:#151515;--e:#2E2E2E;--o:rgb(255 255 255 / .16)"></div></div>
+        </div>
+        <div class="pr-par" style="margin-top:var(--space-4)">
+          <div class="pr-lado"><span class="pr-selo">Proposta para o padrão</span><small class="pr-nota">contorno do que flutua a 12% e snackbar com sombra alta</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .12)" data-pr-snack-alta></div></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="pr-graficos-sec">
+        <h3>5. Partes encostadas: rosca e barra empilhada</h3>
+        <p>Mesmas cores, outra ordem e um separador de 2 px. Troque a visão para simular os três tipos de daltonismo (Machado, 2009). Na ordem numérica, as séries 4 e 5 ficam vizinhas e quase iguais na tritanopia.</p>
+        <label class="pr-cvd-rot">Visão: <select class="selecao" id="pr-cvd" style="width:auto"><option value="">Normal</option><option value="protan">Protanopia</option><option value="deutan">Deuteranopia</option><option value="tritan">Tritanopia</option></select></label>
+        <div id="pr-graficos"></div>
+      </div>
+
+      <div class="am-secao" id="pr-densidade-sec">
+        <h3>8. Tela densa: tabela e parágrafo</h3>
+        <p>A mesma informação nas duas regras. Troque a densidade para ver que o texto não diminui; só os espaços mudam.</p>
+        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-3)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
+        <div id="pr-densidade" data-pr-d="padrao"></div>
+      </div>
+
+      <div class="am-secao" id="pr-texto">
+        <h3>6 e 7. Tamanho de tela e combinação de estados</h3>
+        <p>Estas duas propostas estão só no documento: as tabelas do que decide a estrutura (largura, altura, ponteiro, dobra; orientação não decide sozinha), do que muda em cada classe de janela e a matriz de estados com a ordem das camadas. Viram exemplos no site depois que forem aprovadas.</p>
       </div>
     </section>
 
@@ -5246,6 +5408,100 @@ window.AM_ICONES = {"abc":"<path d=\"M3 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M3 
   }
 
   function init() { setupArea(); setupStock(); setupDate(); setupFile(); setupFilters(); setupList(); setupWizard(); setupPermission(); setupConnection(); setupRoutes(); setupCharts(); icons(document); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+<script data-origem="propostas.js">
+/* Site de amostra: capítulo "Propostas (análise AAA)". Só ilustra docs/analise-aaa-2.0.md.
+   Usa cores fixas (hex) e classes pr-*, para não depender dos tokens da 2.0 nem mudá-los. */
+(function () {
+  'use strict';
+  var AM = window.AM; if (!AM) return;
+  var $ = AM.$, $$ = AM.$$;
+  function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function lum(h) { h = h.replace('#', ''); return 0.2126 * lin(parseInt(h.substr(0, 2), 16)) + 0.7152 * lin(parseInt(h.substr(2, 2), 16)) + 0.0722 * lin(parseInt(h.substr(4, 2), 16)); }
+  function cr(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function n2(v) { return v.toFixed(2).replace('.', ','); }
+
+  /* 1. Botões: atual, texto grande, ajuste mínimo. */
+  var FAM = [['Orange', '#F56819', [['#E85D02', 'ΔL 3,5'], ['#CA5000', 'ΔL 9,9']]], ['Teal', '#20C2AF', [['#01A796', 'ΔL 7,9'], ['#019A8A', 'ΔL 11,7']]], ['Gold', '#B58B2B', [['#AC821F', 'ΔL 2,9'], ['#987000', 'ΔL 9,0']]],
+    ['Violet', '#8462C6'], ['Plum', '#AC579A'], ['Emerald', '#18865B'], ['Fern', '#657D50'], ['Copper', '#AC604C'], ['Steel', '#5E7793'], ['Graphite', '#6B7681'], ['Wine', '#BE5169'], ['Abyssal', '#3E7AA8']];
+  function verdict(c, big) {
+    var r = cr('#FFFFFF', c), aa = big ? 3 : 4.5, aaa = big ? 4.5 : 7;
+    return '<small class="pr-nota">' + n2(r) + ':1 · ' + (r >= aaa ? '<b class="pr-ok">AAA</b>' : r >= aa ? '<b class="pr-meio">AA</b>' : '<b class="pr-falha">falha</b>') + '</small>';
+  }
+  function btn(c, big, label) { return '<span class="pr-botao' + (big ? ' pr-grande' : '') + '" style="background:' + c + '">' + (label || 'Salvar') + '</span>'; }
+  function buttons() {
+    var box = $('#pr-botoes'); if (!box) return;
+    var h = '<div class="pr-tab-botoes"><span class="pr-cab">Família</span><span class="pr-cab">Atual: 14 px/500</span><span class="pr-cab">Proposta B: 19 px/700, mesma cor</span><span class="pr-cab">Proposta C: menor ajuste + 19 px/700</span>';
+    FAM.forEach(function (f) {
+      h += '<span class="pr-rot">' + f[0] + '<small class="pr-nota">' + f[1] + '</small></span>';
+      h += '<span class="pr-cel">' + btn(f[1]) + verdict(f[1], false) + '</span>';
+      h += '<span class="pr-cel">' + btn(f[1], true) + verdict(f[1], true) + '</span>';
+      h += '<span class="pr-cel">' + (f[2] ? f[2].map(function (o) { return '<span class="pr-opcao">' + btn(o[0], true) + '<small class="pr-nota">' + o[0] + ' · ' + o[1] + '</small>' + verdict(o[0], true) + '</span>'; }).join('') : '<small class="pr-nota">Sem mudança de cor</small>') + '</span>';
+    });
+    box.innerHTML = h + '</div>';
+  }
+
+  /* 5. Gráficos: rosca e barra empilhada, ordem numérica × recomendada, com simulação de daltonismo. */
+  var CAT = ['#EE7733', '#007DC5', '#33BBEE', '#EE3377', '#DF3813', '#009988', '#BBBBBB'];
+  var VALS = [34, 24, 18, 14, 10];
+  function donut(order, gap) {
+    var tot = VALS.reduce(function (s, v) { return s + v; }, 0), a0 = -Math.PI / 2, s = '<svg viewBox="0 0 140 140" class="pr-rosca" role="img" aria-label="Rosca de exemplo">';
+    order.forEach(function (ci, i) {
+      var a1 = a0 + VALS[i] / tot * Math.PI * 2, R = 64, r = 38, big = a1 - a0 > Math.PI ? 1 : 0;
+      var P = function (ang, rad) { return (70 + rad * Math.cos(ang)).toFixed(2) + ' ' + (70 + rad * Math.sin(ang)).toFixed(2); };
+      s += '<path d="M' + P(a0, R) + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + P(a1, R) + ' L' + P(a1, r) + ' A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + P(a0, r) + 'Z" fill="' + CAT[ci] + '"' + (gap ? ' stroke="#2A2A2A" stroke-width="2"' : '') + '/>';
+      a0 = a1;
+    });
+    return s + '</svg>';
+  }
+  function stacked(order, gap) {
+    var rows = [[40, 25, 15, 12, 8], [30, 30, 20, 10, 10], [22, 28, 24, 16, 10]], s = '<svg viewBox="0 0 220 110" class="pr-empilhada" role="img" aria-label="Barras empilhadas de exemplo">';
+    rows.forEach(function (r, j) {
+      var x = 0;
+      order.forEach(function (ci, i) { var w = r[i] * 2.2; s += '<rect x="' + x + '" y="' + (j * 36 + 4) + '" width="' + Math.max(0, w - (gap ? 2 : 0)) + '" height="26" fill="' + CAT[ci] + '"/>'; x += w; });
+    });
+    return s + '</svg>';
+  }
+  function charts() {
+    var box = $('#pr-graficos'); if (!box) return;
+    var numeric = [0, 1, 2, 3, 4], rec = [0, 1, 6, 4, 2];
+    function legend(order) { return '<ul class="pr-legenda">' + order.map(function (ci, i) { return '<li><i style="background:' + CAT[ci] + '"></i>Série ' + (ci + 1) + ' <b>' + VALS[i] + '%</b></li>'; }).join('') + '</ul>'; }
+    box.innerHTML =
+      '<div class="pr-par"><div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Ordem 1, 2, 3, 4, 5, sem separador</strong><div class="pr-graf" data-pr-cvd>' + donut(numeric, false) + stacked(numeric, false) + '</div>' + legend(numeric) + '<small class="pr-nota">Menor distância entre vizinhas: 3,7 (tritanopia, séries 4 e 5)</small></div>' +
+      '<div class="pr-lado"><span class="pr-selo">Proposta</span><strong>Ordem 1, 2, 7, 5, 3, separador de 2 px</strong><div class="pr-graf" data-pr-cvd>' + donut(rec, true) + stacked(rec, true) + '</div>' + legend(rec) + '<small class="pr-nota">Menor distância entre vizinhas: 22,0 nos quatro tipos de visão</small></div></div>';
+    var sel = $('#pr-cvd');
+    sel.addEventListener('change', function () { $$('[data-pr-cvd]').forEach(function (g) { g.style.filter = sel.value ? 'url(#pr-f-' + sel.value + ')' : ''; }); });
+  }
+
+  /* 8. Densidade: tabela densa atual × proposta. */
+  function density() {
+    var box = $('#pr-densidade'); if (!box) return;
+    var rows = [['srv-app-01', '41 °C', '62%', 'há 2 min'], ['srv-app-02', '39 °C', '48%', 'há 2 min'], ['srv-db-01', '52 °C', '81%', 'há 5 min'], ['nobreak-1', '—', '34%', 'há 1 h']];
+    function table(p) {
+      return '<table class="pr-tabela ' + (p ? 'pr-tab-proposta' : 'pr-tab-atual') + '"><thead><tr><th>Máquina</th><th class="n">Temp.</th><th class="n">CPU</th><th>Leitura</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td><td class="meta">' + r[3] + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<p class="pr-par-texto ' + (p ? 'pr-txt-proposta' : 'pr-txt-atual') + '">Leituras a cada 5 minutos. O nobreak só envia o estado da bateria; a temperatura não está disponível neste modelo.</p><p class="pr-par-texto ' + (p ? 'pr-txt-proposta' : 'pr-txt-atual') + '">Toque numa máquina para ver o histórico das últimas 24 horas.</p>';
+    }
+    box.innerHTML = '<div class="pr-par"><div class="pr-lado pr-dens"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Cabeçalho 12 px, metadado terciário, parágrafo 14/20</strong>' + table(false) + '</div><div class="pr-lado pr-dens"><span class="pr-selo">Proposta</span><strong>Cabeçalho 14 px, metadado secundário, parágrafo 14/21 com 1 em entre parágrafos</strong>' + table(true) + '</div></div>';
+    $('#pr-dens-sel').addEventListener('click', function (e) { var b = e.target.closest('[data-pr-d]'); if (!b) return; box.setAttribute('data-pr-d', b.getAttribute('data-pr-d')); $$('[data-pr-d]', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+  }
+
+
+  /* 4 e 9. Sobreposições: modal sobre scrim e flutuantes sem scrim, com as cores de cada coluna. */
+  function overlays() {
+    $$('.pr-sob').forEach(function (el) {
+      var high = el.hasAttribute('data-pr-snack-alta');
+      el.innerHTML =
+        '<div class="pr-mock"><div class="pr-mcard"><b>Gastos de dezembro</b><span>R$ 1.120</span></div><div class="pr-mcard"><b>Mercado</b><span>R$ 640</span></div><span class="pr-mbotao">Novo lançamento</span>' +
+        '<div class="pr-scrim"></div><div class="pr-dialogo"><b>Excluir lançamento?</b><span>O lançamento de R$ 42,90 some do mês.</span><div class="pr-dacoes"><span>Cancelar</span><span class="pr-dperigo">Excluir</span></div></div></div>' +
+        '<div class="pr-mock"><div class="pr-mcard pr-mcard-menu"><b>Transporte</b><span>R$ 210</span><div class="pr-menu-flut"><span>Editar</span><span>Duplicar</span><span>Mover</span></div></div><div class="pr-mcard"><b>Mercado</b><span>R$ 640</span></div><div class="pr-mcard"><b>Farmácia</b><span>R$ 95</span></div>' +
+        '<div class="pr-snack' + (high ? ' pr-snack-alta' : '') + '">Lançamento salvo. <b>Desfazer</b></div></div>';
+    });
+  }
+
+  function init() { buttons(); charts(); density(); overlays(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
