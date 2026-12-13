@@ -1715,7 +1715,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 
 </style>
 <style data-origem="../v2/tema-2.0.css">
-/* Open Design 2.0: tema (revisão 2.0.6). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
+/* Open Design 2.0: tema (revisão 2.0.7). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
    Só vale com <html data-od-versao="2.0">: sem o atributo, nada aqui se aplica e a versão atual fica intacta.
    Os componentes continuam os mesmos (classes e variáveis da versão atual); este arquivo mapeia as variáveis que eles
    consomem para os tokens semânticos da 2.0 e muda só o comportamento que a especificação muda.
@@ -2005,6 +2005,12 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 /* ============ Leitura (5.4, revisão 2.0.6) ============
    Espaço entre parágrafos de 1 em: com entrelinha de 1,5 dá 2,5 linhas de passo, acima de 1,5 × a entrelinha (WCAG 1.4.8). */
 [data-od-versao="2.0"] :is(.dialogo, .folha-inferior, .texto-editorial, .editorial-leitura) p + p { margin-top: 1em; }
+
+/* ============ Erro em diálogo e folha (8.6, revisão 2.0.7) ============
+   Sobre surface.elevated o vermelho de erro como texto fica em 3,6:1 (abaixo do AA). Ali a mensagem vai numa faixa com o
+   fundo de erro, ícone na cor de erro e texto principal; a borda de erro do campo continua (3,6:1, acima dos 3:1 de 1.4.11). */
+[data-od-versao="2.0"] :is(.dialogo, .folha-inferior) .mensagem-erro { margin-top: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--feedback-error-background); color: var(--text-primary); font: var(--type-body-sm-paragraph); }
+[data-od-versao="2.0"] :is(.dialogo, .folha-inferior) .mensagem-erro .icone { flex: none; margin-top: 1px; color: var(--feedback-error-foreground); }
 
 </style>
 <style data-origem="../v2/componentes-2.0.css">
@@ -2631,34 +2637,6 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
 .am-rota-folha .action-menu, .route-stop .action-menu { right: 0; }
 .route-stop[data-dragging] { z-index: 2; background: var(--surface-elevated); box-shadow: var(--shadow-high); border-radius: var(--radius-md); }
 
-/* ---------- Propostas em aberto (análise AAA): só dentro de #propostas-aaa, classes pr-* ---------- */
-.pr-aviso { color: var(--feedback-warning-foreground); }
-.pr-selo { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--feedback-warning-foreground); color: #181818; font: 600 12px/16px var(--font-family-sans, sans-serif); justify-self: start; }
-.pr-selo-atual { background: var(--surface-elevated); color: var(--text-primary); }
-.pr-nota { display: block; color: var(--text-secondary); font: 400 12px/16px var(--font-family-sans, sans-serif); }
-.pr-ok { color: var(--feedback-success-foreground); } .pr-meio { color: var(--feedback-warning-foreground); } .pr-falha { color: var(--feedback-error-foreground); }
-.pr-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-.pr-lado { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 12px; border-radius: 12px; border: 1px dashed #5A5A5A; }
-.pr-lado > strong { font: 600 14px/20px var(--font-family-sans, sans-serif); }
-.pr-tela { display: grid; gap: 16px; padding: 16px; border-radius: 12px; background: var(--surface-base); }
-.pr-dialogo-parado { position: static; display: grid; gap: var(--space-3); width: 100%; max-width: 420px; margin: 0; transform: none; animation: none; }
-.pr-dialogo-parado h2, .pr-dialogo-parado p { margin: 0; }
-.pr-dialogo-parado .grupo-acoes { justify-content: flex-end; }
-.pr-rodape { justify-content: flex-end; flex-wrap: wrap; }
-/* O que está em discussão: o rótulo dos botões preenchidos em 19 px/700 (16 px/600 na compacta). */
-#propostas-aaa .pr-grande .botao-primario:not(.botao-icone) { font: 700 19px/24px var(--font-family-sans); }
-#propostas-aaa [data-pr-d="compacta"] .pr-grande .botao-primario:not(.botao-icone) { font: 600 16px/20px var(--font-family-sans); }
-#propostas-aaa [data-pr-d="compacta"] .botao { min-height: 32px; }
-#propostas-aaa [data-pr-d="confortavel"] .botao { min-height: 48px; }
-#propostas-aaa [data-pr-d="compacta"] .botao-icone { width: 32px; }
-#propostas-aaa [data-pr-d="confortavel"] .botao-icone { width: 48px; }
-.pr-tab-botoes { display: grid; grid-template-columns: 130px repeat(2, minmax(150px, 1fr)); gap: 10px 16px; align-items: center; overflow-x: auto; }
-.pr-cab { font: 500 12px/16px var(--font-family-sans, sans-serif); color: var(--text-secondary); }
-.pr-rot { font: 600 14px/20px var(--font-family-sans, sans-serif); }
-.pr-cel { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-/* Opção B do erro em superfície elevada: faixa com fundo de erro, ícone na cor de erro e texto principal. */
-.pr-faixa-erro { display: flex; gap: var(--space-2); align-items: flex-start; margin-top: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--feedback-error-background); color: var(--text-primary); font: var(--type-body-sm-paragraph); }
-.pr-faixa-erro .icone { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--feedback-error-foreground); }
 
 </style>
 <script data-origem="../scripts/open-design.js">
@@ -3438,6 +3416,10 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
           <div class="am-palco"><div class="dialogo"><div class="dialogo-icone"><svg class="icone" data-i="trash"></svg></div><h2>Excluir srv-app-02?</h2><p>O servidor sai do painel e os alertas dele param. Os registros ficam guardados por 30 dias.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Excluir servidor</button></div></div></div>
           <div class="am-palco am-palco-folha"><div class="am-folha-parada"><button class="folha-alca" aria-label="Fechar" type="button"></button><h2>Tamanho</h2><p>Escolha o tamanho do tabuleiro.</p><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>6 × 6</div><div class="menu-item" role="menuitemradio" aria-checked="true" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>9 × 9<span class="empurra" style="flex:1"></span><svg class="icone" data-i="check"></svg></div><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>Personalizado</div></div></div>
         </div>
+        <div class="am-grade-2 so-v2i" style="margin-top: var(--e-4)">
+          <div class="am-palco"><div class="dialogo"><h2>Renomear jogador</h2><div class="campo" data-estado="erro" style="margin:0"><label for="am-dlg-nome">Nome</label><input class="entrada" id="am-dlg-nome" value="Ana" aria-invalid="true" aria-describedby="am-dlg-erro"><span class="mensagem mensagem-erro" id="am-dlg-erro"><svg class="icone" data-i="alert-circle"></svg><span>Esse nome já existe. Escolha outro.</span></span></div><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-primario" type="button">Salvar</button></div></div></div>
+          <p class="am-nota" style="align-self:center">Erro dentro de diálogo e folha (2.0.7): a mensagem vai numa faixa com o fundo de erro, ícone vermelho e texto branco. Sobre a superfície elevada, o vermelho como texto ficava em 3,6:1; na faixa, o texto fica com o contraste do texto principal. A borda vermelha do campo continua.</p>
+        </div>
         <div class="am-linha" style="margin-top: var(--e-4)">
           <div class="toast"><svg class="icone" data-i="circle-check"></svg><span class="toast-texto">Alterações salvas.</span><button class="botao botao-terciario" type="button">Desfazer</button></div>
           <div class="toast" data-tipo="erro"><svg class="icone" data-i="circle-x"></svg><span class="toast-texto">Sem conexão. Tentando de novo.</span></div>
@@ -3860,27 +3842,6 @@ Com 10% de sobra: 25,43 m²</p>
       </div>
     </section>
 
-    <!-- ====================================================== PROPOSTAS (só na visão 2.0; não muda a 2.0) -->
-    <section class="am-capitulo so-v2i pr-capitulo" id="propostas-aaa">
-      <h2>Propostas em aberto</h2>
-      <p class="am-intro"><strong class="pr-aviso">Proposta: ainda não faz parte da 2.0.</strong> Duas decisões da análise AAA (<code>docs/analise-aaa-2.0.md</code>) esperam você ver antes. Os exemplos usam os componentes reais da 2.0 e mudam só o que está em discussão, dentro deste capítulo. Os outros itens da análise já foram aplicados na 2.0.6.</p>
-
-      <div class="am-secao" id="pr-acao">
-        <h3>Texto dos botões preenchidos: 14 px/600 ou 19 px/700</h3>
-        <p>Com 19 px em negrito, o rótulo conta como texto grande. Aí o branco precisa de 4,5:1 para o AAA, e nove famílias já passam sem mudar a cor. Laranja, Verde-petróleo e Dourado, já com os tons novos, passam no AA. O contraste de cada botão é medido nesta página. Troque a densidade para ver os botões de 32, 40 e 48 px.</p>
-        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-4)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
-        <div id="pr-contexto" data-pr-d="padrao"></div>
-        <h4 class="am-sub">As doze famílias</h4>
-        <div id="pr-botoes"></div>
-      </div>
-
-      <div class="am-secao" id="pr-erro">
-        <h3>Erro dentro de diálogos, menus e folhas</h3>
-        <p>Sobre a superfície elevada, o vermelho de erro fica em 3,6:1 e não chega aos 4,5:1 do AA. Duas saídas: um vermelho mais claro só nessas superfícies, ou a mensagem numa faixa de erro com o texto em branco. Na faixa, o ícone e a cor marcam o erro, e o texto fica com o contraste do texto principal.</p>
-        <div class="pr-par" id="pr-erro-amostras"></div>
-      </div>
-    </section>
-
     <!-- ====================================================== PRINCÍPIOS (só 2.0) -->
     <section class="am-capitulo so-v2i" id="principios">
       <h2>Princípios de produto</h2>
@@ -4282,6 +4243,8 @@ Com 10% de sobra: 25,43 m²</p>
           <tr><td>OLED</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>escala própria: #000000, #151515, #1F1F1F, #2E2E2E; contorno do que flutua a 16%</td><td>chave no topo</td></tr>
           <tr><td>Cores de ação</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>Laranja #E85D02, Verde-petróleo #01A796, Dourado #AC821F: branco acima de 3:1 (AA em texto grande)</td><td><a href="#cores">Famílias</a></td></tr>
           <tr><td>Contornos</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>contêiner separado pela superfície, sem contorno nem sombra; 2 px só em controles</td><td><a href="#texto-bordas">Bordas</a></td></tr>
+          <tr><td>Erro em diálogo e folha</td><td><span class="am-novo">Decidido (2.0.7)</span></td><td>mensagem numa faixa com fundo de erro e texto branco</td><td><a href="#sobreposicoes">Sobreposições</a></td></tr>
+          <tr><td>Rótulo dos botões</td><td>Decidido (2.0.7)</td><td>continua 14 px, peso 600</td><td><a href="#botoes">Botões</a></td></tr>
           <tr><td>Leitura</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>parágrafo 14/21 e 12/18; cabeçalho de tabela em 14 px; nada de 11 px</td><td><a href="#tipografia">Tipografia</a></td></tr>
           <tr><td>Foco</td><td><span class="am-novo">Confirmado (2.0.6)</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas, encostado na borda; os dois passam no AAA (2.4.13)</td><td><a href="#texto-bordas">Foco</a></td></tr>
           <tr><td>Texto desabilitado</td><td><span class="am-novo">Revisado</span></td><td>38% do texto, fundo neutro de 12%, sem borda nem cor</td><td><a href="#botoes">Botões</a>, <a href="#campos">Campos</a></td></tr>
@@ -5515,82 +5478,6 @@ window.AM_ICONES = {"abc":"<path d=\"M3 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M3 
   }
 
   function init() { setupArea(); setupStock(); setupDate(); setupFile(); setupFilters(); setupList(); setupWizard(); setupPermission(); setupConnection(); setupRoutes(); setupCharts(); setupSave(); setupBackup(); setupShare(); setupOnboarding(); icons(document); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
-
-</script>
-<script data-origem="propostas.js">
-/* Site de amostra: capítulo "Propostas em aberto". Só ilustra decisões pendentes de docs/analise-aaa-2.0.md.
-   Usa os componentes da 2.0; o que está em discussão muda só dentro de #propostas-aaa (classes pr-*). */
-(function () {
-  'use strict';
-  var AM = window.AM; if (!AM) return;
-  var $ = AM.$, $$ = AM.$$, ic = AM.ic, icons = AM.icons;
-  function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
-  function rgb(c) { var m = c.match(/[\d.]+/g); return m ? m.slice(0, 3).map(Number) : [0, 0, 0]; }
-  function lum(c) { var x = rgb(c); return 0.2126 * lin(x[0]) + 0.7152 * lin(x[1]) + 0.0722 * lin(x[2]); }
-  function cr(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
-  function n2(v) { return v.toFixed(2).replace('.', ','); }
-  function verdict(r, big) {
-    var aa = big ? 3 : 4.5, aaa = big ? 4.5 : 7;
-    return '<small class="pr-nota">' + n2(r) + ':1 · ' + (r >= aaa ? '<b class="pr-ok">AAA</b>' : r >= aa ? '<b class="pr-meio">AA</b>' : '<b class="pr-falha">falha</b>') + '</small>';
-  }
-  /* Cor computada em rgb(), para medir o contraste de qualquer valor CSS. */
-  function solid(css) { var p = document.createElement('span'); p.style.color = css; document.body.appendChild(p); var c = getComputedStyle(p).color; p.remove(); return c; }
-  var FAM = [['orange', 'Laranja'], ['teal', 'Verde-petróleo'], ['violet', 'Violeta'], ['plum', 'Ameixa'], ['emerald', 'Esmeralda'], ['fern', 'Samambaia'], ['copper', 'Cobre'], ['gold', 'Dourado'], ['steel', 'Aço'], ['graphite', 'Grafite'], ['wine', 'Vinho'], ['abyssal', 'Azul abissal']];
-
-  /* Botões em contexto: a mesma tela com o rótulo atual e com o rótulo grande. */
-  function context() {
-    var box = $('#pr-contexto'); if (!box) return;
-    function screen(big) {
-      return '<div class="pr-lado' + (big ? ' pr-grande' : '') + '"><span class="pr-selo' + (big ? '' : ' pr-selo-atual') + '">' + (big ? 'Proposta: 19 px/700' : '2.0 atual: 14 px/600') + '</span>' +
-        '<div class="pr-tela">' +
-        '<div class="dialogo pr-dialogo-parado"><h2>Excluir a partida?</h2><p>A partida de sábado sai do histórico.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Excluir</button></div></div>' +
-        '<div class="grupo-acoes pr-rodape"><button class="botao" type="button">Voltar</button><button class="botao botao-primario" type="button">Salvar orçamento</button></div>' +
-        '<div class="grupo-acoes pr-rodape"><button class="botao botao-primario" type="button">' + ic('plus') + 'Novo lançamento</button><button class="botao botao-primario botao-icone" type="button" aria-label="Adicionar">' + ic('plus') + '</button></div>' +
-        '</div></div>';
-    }
-    box.innerHTML = '<div class="pr-par">' + screen(false) + screen(true) + '</div><p class="pr-nota" style="margin-top:var(--space-2)">Na compacta, a proposta é 16 px/600 (só AA), para o rótulo caber no botão de 32 px.</p>';
-    icons(box);
-    $('#pr-dens-sel').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-pr-d]'); if (!b) return;
-      box.setAttribute('data-pr-d', b.getAttribute('data-pr-d'));
-      $$('[data-pr-d]', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    });
-  }
-
-  /* As doze famílias: botão primário real de cada uma, nos dois tamanhos, com o contraste medido. */
-  function families() {
-    var box = $('#pr-botoes'); if (!box) return;
-    var cs = getComputedStyle(document.documentElement), h = '<div class="pr-tab-botoes"><span class="pr-cab">Família</span><span class="pr-cab">2.0 atual: 14 px/600</span><span class="pr-cab">Proposta: 19 px/700</span>';
-    FAM.forEach(function (f) {
-      var bg = cs.getPropertyValue('--primitive-color-' + f[0] + '-action').trim(), r = cr(solid(bg), 'rgb(255,255,255)');
-      var b = '<button class="botao botao-primario" type="button" style="--b-fundo:' + bg + '">Salvar</button>';
-      h += '<span class="pr-rot">' + f[1] + '<small class="pr-nota">' + bg.toUpperCase() + '</small></span><span class="pr-cel">' + b + verdict(r, false) + '</span><span class="pr-cel pr-grande">' + b + verdict(r, true) + '</span>';
-    });
-    box.innerHTML = h + '</div>';
-  }
-
-  /* Erro sobre superfície elevada: atual, vermelho mais claro, faixa de erro. */
-  function errors() {
-    var box = $('#pr-erro-amostras'); if (!box) return;
-    function field(kind) {
-      var msg = 'Esse nome já existe. Escolha outro.';
-      var m = kind === 'faixa' ? '<div class="pr-faixa-erro" id="pr-m-' + kind + '">' + ic('alert-circle') + '<span>' + msg + '</span></div>'
-        : '<span class="mensagem mensagem-erro" id="pr-m-' + kind + '"' + (kind === 'claro' ? ' style="color:#FF95A2"' : '') + '>' + ic('alert-circle') + '<span>' + msg + '</span></span>';
-      return '<div class="dialogo pr-dialogo-parado"><h2>Renomear jogador</h2><div class="campo" data-estado="erro" style="margin:0"><label for="pr-in-' + kind + '">Nome</label><input class="entrada" id="pr-in-' + kind + '" value="Ana" aria-invalid="true" aria-describedby="pr-m-' + kind + '"' + (kind === 'claro' ? ' style="border-color:#FF95A2"' : '') + '>' + m + '</div><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-primario" type="button">Salvar</button></div></div>';
-    }
-    var cols = [['atual', '2.0 atual', 'Vermelho de erro #FF6478'], ['claro', 'Opção A', 'Vermelho mais claro, #FF95A2, só em superfície elevada'], ['faixa', 'Opção B', 'Faixa de erro com texto branco']];
-    box.innerHTML = cols.map(function (c) { return '<div class="pr-lado"><span class="pr-selo' + (c[0] === 'atual' ? ' pr-selo-atual' : '') + '">' + c[1] + '</span><strong>' + c[2] + '</strong>' + field(c[0]) + '<small class="pr-nota" data-pr-medida="' + c[0] + '"></small></div>'; }).join('');
-    icons(box);
-    cols.forEach(function (c) {
-      var m = $('#pr-m-' + c[0]), dlg = m.closest('.dialogo'), txt = $('span', m) || m;
-      var bg = c[0] === 'faixa' ? getComputedStyle(m).backgroundColor : getComputedStyle(dlg).backgroundColor, r = cr(getComputedStyle(txt).color, bg);
-      $('[data-pr-medida="' + c[0] + '"]', box).innerHTML = 'Texto da mensagem: ' + n2(r) + ':1 · ' + (r >= 7 ? '<b class="pr-ok">AAA</b>' : r >= 4.5 ? '<b class="pr-meio">AA</b>' : '<b class="pr-falha">falha</b>');
-    });
-  }
-
-  function init() { context(); families(); errors(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 

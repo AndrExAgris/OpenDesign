@@ -1,6 +1,6 @@
 # Análise do Open Design 2.0 com a WCAG AAA como referência
 
-Dezembro de 2026, sobre a revisão 2.0.5. As decisões tomadas a partir dela estão logo abaixo e foram aplicadas na 2.0.6. Este documento traz a situação atual, o que a norma ou as boas práticas pedem, as opções e uma recomendação para cada ponto. As duas propostas ainda em decisão têm amostra no site, no capítulo **"Propostas em aberto"**, que só aparece com a versão 2.0 selecionada. Os números das seções abaixo descrevem a 2.0.5, antes das mudanças.
+Dezembro de 2026, sobre a revisão 2.0.5. As decisões tomadas a partir dela estão logo abaixo e foram aplicadas na 2.0.6. Este documento traz a situação atual, o que a norma ou as boas práticas pedem, as opções e uma recomendação para cada ponto. Os números das seções abaixo descrevem a 2.0.5, antes das mudanças.
 
 Como os números foram obtidos:
 
@@ -35,10 +35,10 @@ Aplicadas na revisão 2.0.6 (registro na seção 19 da especificação):
 - Regras de gráficos, com a ordem de cores refinada: com "Outros" em cinza no fim, 5 partes ficam em 2, 1, 3, 5, 7.
 - Tamanho de tela (9.1), matriz de estados (7.2), densidade e tipografia (5.3 e 5.4).
 
-Em decisão, com amostra no site (capítulo "Propostas em aberto"):
+Decididas depois de ver as amostras (revisão 2.0.7):
 
-- Rótulo dos botões preenchidos em 19 px/700.
-- Erro sobre superfície elevada: vermelho mais claro (`#FF95A2`) ou faixa de erro com texto branco.
+- Rótulo dos botões preenchidos continua em 14 px/600; o de 19 px/700 ficou grande demais. O branco sobre a cor de ação fica no AA, com Laranja, Verde-petróleo e Dourado como exceção.
+- Erro em diálogo e folha inferior: opção B, a faixa de erro com texto branco.
 
 ---
 

@@ -1,4 +1,4 @@
-# Open Design 2.0 (revisão 2.0.6)
+# Open Design 2.0 (revisão 2.0.7)
 
 A especificação está em `docs/open-design-2.0.md`. Esta pasta implementa as etapas 1 a 6 da seção 15 como uma camada separada: **nada muda na 1.3** enquanto `<html>` não tiver `data-od-versao="2.0"`.
 

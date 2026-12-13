@@ -25,7 +25,6 @@
 <script src="icones.js" defer></script>
 <script src="site.js" defer></script>
 <script src="componentes.js" defer></script>
-<script src="propostas.js" defer></script>
 </head>
 <body>
 <header class="am-topo">
@@ -317,6 +316,10 @@
         <div class="am-grade-2">
           <div class="am-palco"><div class="dialogo"><div class="dialogo-icone"><svg class="icone" data-i="trash"></svg></div><h2>Excluir srv-app-02?</h2><p>O servidor sai do painel e os alertas dele param. Os registros ficam guardados por 30 dias.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Excluir servidor</button></div></div></div>
           <div class="am-palco am-palco-folha"><div class="am-folha-parada"><button class="folha-alca" aria-label="Fechar" type="button"></button><h2>Tamanho</h2><p>Escolha o tamanho do tabuleiro.</p><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>6 × 6</div><div class="menu-item" role="menuitemradio" aria-checked="true" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>9 × 9<span class="empurra" style="flex:1"></span><svg class="icone" data-i="check"></svg></div><div class="menu-item" style="min-height:48px"><svg class="icone" data-i="grid-dots"></svg>Personalizado</div></div></div>
+        </div>
+        <div class="am-grade-2 so-v2i" style="margin-top: var(--e-4)">
+          <div class="am-palco"><div class="dialogo"><h2>Renomear jogador</h2><div class="campo" data-estado="erro" style="margin:0"><label for="am-dlg-nome">Nome</label><input class="entrada" id="am-dlg-nome" value="Ana" aria-invalid="true" aria-describedby="am-dlg-erro"><span class="mensagem mensagem-erro" id="am-dlg-erro"><svg class="icone" data-i="alert-circle"></svg><span>Esse nome já existe. Escolha outro.</span></span></div><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-primario" type="button">Salvar</button></div></div></div>
+          <p class="am-nota" style="align-self:center">Erro dentro de diálogo e folha (2.0.7): a mensagem vai numa faixa com o fundo de erro, ícone vermelho e texto branco. Sobre a superfície elevada, o vermelho como texto ficava em 3,6:1; na faixa, o texto fica com o contraste do texto principal. A borda vermelha do campo continua.</p>
         </div>
         <div class="am-linha" style="margin-top: var(--e-4)">
           <div class="toast"><svg class="icone" data-i="circle-check"></svg><span class="toast-texto">Alterações salvas.</span><button class="botao botao-terciario" type="button">Desfazer</button></div>
@@ -740,27 +743,6 @@ Com 10% de sobra: 25,43 m²</p>
       </div>
     </section>
 
-    <!-- ====================================================== PROPOSTAS (só na visão 2.0; não muda a 2.0) -->
-    <section class="am-capitulo so-v2i pr-capitulo" id="propostas-aaa">
-      <h2>Propostas em aberto</h2>
-      <p class="am-intro"><strong class="pr-aviso">Proposta: ainda não faz parte da 2.0.</strong> Duas decisões da análise AAA (<code>docs/analise-aaa-2.0.md</code>) esperam você ver antes. Os exemplos usam os componentes reais da 2.0 e mudam só o que está em discussão, dentro deste capítulo. Os outros itens da análise já foram aplicados na 2.0.6.</p>
-
-      <div class="am-secao" id="pr-acao">
-        <h3>Texto dos botões preenchidos: 14 px/600 ou 19 px/700</h3>
-        <p>Com 19 px em negrito, o rótulo conta como texto grande. Aí o branco precisa de 4,5:1 para o AAA, e nove famílias já passam sem mudar a cor. Laranja, Verde-petróleo e Dourado, já com os tons novos, passam no AA. O contraste de cada botão é medido nesta página. Troque a densidade para ver os botões de 32, 40 e 48 px.</p>
-        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-4)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
-        <div id="pr-contexto" data-pr-d="padrao"></div>
-        <h4 class="am-sub">As doze famílias</h4>
-        <div id="pr-botoes"></div>
-      </div>
-
-      <div class="am-secao" id="pr-erro">
-        <h3>Erro dentro de diálogos, menus e folhas</h3>
-        <p>Sobre a superfície elevada, o vermelho de erro fica em 3,6:1 e não chega aos 4,5:1 do AA. Duas saídas: um vermelho mais claro só nessas superfícies, ou a mensagem numa faixa de erro com o texto em branco. Na faixa, o ícone e a cor marcam o erro, e o texto fica com o contraste do texto principal.</p>
-        <div class="pr-par" id="pr-erro-amostras"></div>
-      </div>
-    </section>
-
     <!-- ====================================================== PRINCÍPIOS (só 2.0) -->
     <section class="am-capitulo so-v2i" id="principios">
       <h2>Princípios de produto</h2>
@@ -1162,6 +1144,8 @@ Com 10% de sobra: 25,43 m²</p>
           <tr><td>OLED</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>escala própria: #000000, #151515, #1F1F1F, #2E2E2E; contorno do que flutua a 16%</td><td>chave no topo</td></tr>
           <tr><td>Cores de ação</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>Laranja #E85D02, Verde-petróleo #01A796, Dourado #AC821F: branco acima de 3:1 (AA em texto grande)</td><td><a href="#cores">Famílias</a></td></tr>
           <tr><td>Contornos</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>contêiner separado pela superfície, sem contorno nem sombra; 2 px só em controles</td><td><a href="#texto-bordas">Bordas</a></td></tr>
+          <tr><td>Erro em diálogo e folha</td><td><span class="am-novo">Decidido (2.0.7)</span></td><td>mensagem numa faixa com fundo de erro e texto branco</td><td><a href="#sobreposicoes">Sobreposições</a></td></tr>
+          <tr><td>Rótulo dos botões</td><td>Decidido (2.0.7)</td><td>continua 14 px, peso 600</td><td><a href="#botoes">Botões</a></td></tr>
           <tr><td>Leitura</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>parágrafo 14/21 e 12/18; cabeçalho de tabela em 14 px; nada de 11 px</td><td><a href="#tipografia">Tipografia</a></td></tr>
           <tr><td>Foco</td><td><span class="am-novo">Confirmado (2.0.6)</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas, encostado na borda; os dois passam no AAA (2.4.13)</td><td><a href="#texto-bordas">Foco</a></td></tr>
           <tr><td>Texto desabilitado</td><td><span class="am-novo">Revisado</span></td><td>38% do texto, fundo neutro de 12%, sem borda nem cor</td><td><a href="#botoes">Botões</a>, <a href="#campos">Campos</a></td></tr>

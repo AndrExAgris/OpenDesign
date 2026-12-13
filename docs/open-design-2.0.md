@@ -1,7 +1,7 @@
 # Open Design 2.0
 ## Especificação geral do Design System
 
-**Versão:** 2.0, revisão 2.0.6 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
+**Versão:** 2.0, revisão 2.0.7 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
 
 **Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19, as notas de pesquisa na seção 20 as regras de produto e usabilidade na seção 21 e os componentes para apps na seção 22.
 
@@ -123,7 +123,9 @@ O texto branco é uma decisão visual intencional e deve ser mantido por consist
 | Teal | `#20C2AF` (2,23) | `#01A796` | 3,01 | 7,9 pontos |
 | Gold | `#B58B2B` (3,14) | `#AC821F` | 3,52 | 2,9 pontos |
 
-As três continuam exceções ao AAA, por decisão (levá-las a 4,5:1 mudaria a identidade). O tamanho do rótulo dos botões preenchidos (14 px/600 hoje, 19 px/700 em proposta) está em decisão no site, capítulo "Propostas em aberto".
+As três continuam exceções, por decisão (levá-las a 4,5:1 mudaria a identidade).
+
+**Rótulo dos botões preenchidos (decidido em 2.0.7): 14 px, peso 600.** O rótulo em 19 px/700 contaria como texto grande e levaria as nove famílias calibradas ao AAA sem mudar a cor, mas ficou grande demais nas telas. Com 14 px, o branco sobre a cor de ação é texto normal: as nove famílias passam no AA (4,5:1) e Laranja, Verde-petróleo e Dourado ficam como exceção declarada. Os outros tamanhos de fonte não mudam.
 
 
 ## 2.4 Cores de texto de acento
@@ -994,6 +996,7 @@ Não exige fundo ou borda.
 - Superfície elevada.
 - Borda e sombra.
 - Uso informativo, confirmativo ou para formulários.
+- Erro de campo dentro do diálogo (2.0.7): a mensagem vai numa faixa com `feedback.error.background`, ícone na cor de erro e texto em `text.primary`, com `body.sm.paragraph`. Sobre a superfície elevada, o vermelho como texto fica em 3,6:1, abaixo do AA; na faixa, o texto fica em 10,3:1 (AAA) e o ícone em 4:1. A borda de erro do campo continua (3,6:1, acima dos 3:1 pedidos para o limite do componente).
 - Escape/voltar.
 - Não fechar por clique fora quando houver risco de perda.
 
@@ -1027,6 +1030,7 @@ Não exige fundo ou borda.
 - Pode ser arrastável quando apropriado.
 - Fecha claramente.
 - Respeita teclado e áreas seguras.
+- Erro de campo: a mesma faixa de erro do diálogo.
 - Em desktop pode equivaler a painel lateral ou popover.
 
 ## 8.7 Dados e feedback
@@ -1642,7 +1646,7 @@ Situação depois da revisão 2.0.6 (a revisão geral, com o que ainda falta, es
 | OLED | Escala própria (2.0.6); validar em aparelho com brilho baixo | 3.2 |
 | Regras de produto e usabilidade | Criadas em 2.0.4; conflitos em aberto | 21.9 |
 | Componentes para apps | Alta em 2.0.5; quatro da média em 2.0.6; o resto fica para cada projeto | 22.3, 22.4 |
-| Análise AAA | Aplicada em 2.0.6, menos dois itens em decisão: rótulo grande nos botões preenchidos e erro sobre superfície elevada | `docs/analise-aaa-2.0.md` |
+| Análise AAA | Aplicada em 2.0.6 e 2.0.7; botões ficam em 14 px/600 (AA) e erro em diálogo e folha vai numa faixa | `docs/analise-aaa-2.0.md` |
 | Seletor de opção em lista com foco | Contorno de acento e anel no mesmo lugar (3.5); em aberto | 8.2 |
 
 Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
@@ -1691,6 +1695,12 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 ---
 
 # 19. Registro de mudanças
+
+## 2.0.7 (dezembro de 2026): decisões das amostras
+
+- **Rótulo dos botões preenchidos** (2.3): continua em 14 px, peso 600. O de 19 px/700 ficou grande demais. Nenhum outro tamanho de fonte muda. O branco sobre a cor de ação fica no AA, com Laranja, Verde-petróleo e Dourado como exceção.
+- **Erro em diálogo e folha inferior** (8.6): a mensagem vai numa faixa com o fundo de erro, ícone vermelho e texto branco, em `tema-2.0.css`. Antes, o vermelho sobre a superfície elevada ficava em 3,6:1.
+- **Site:** o capítulo "Propostas em aberto" saiu. A faixa de erro aparece num diálogo de exemplo em Sobreposições.
 
 ## 2.0.6 (dezembro de 2026): análise AAA aplicada
 

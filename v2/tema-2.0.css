@@ -1,4 +1,4 @@
-/* Open Design 2.0: tema (revisão 2.0.6). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
+/* Open Design 2.0: tema (revisão 2.0.7). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
    Só vale com <html data-od-versao="2.0">: sem o atributo, nada aqui se aplica e a versão atual fica intacta.
    Os componentes continuam os mesmos (classes e variáveis da versão atual); este arquivo mapeia as variáveis que eles
    consomem para os tokens semânticos da 2.0 e muda só o comportamento que a especificação muda.
@@ -288,3 +288,9 @@
 /* ============ Leitura (5.4, revisão 2.0.6) ============
    Espaço entre parágrafos de 1 em: com entrelinha de 1,5 dá 2,5 linhas de passo, acima de 1,5 × a entrelinha (WCAG 1.4.8). */
 [data-od-versao="2.0"] :is(.dialogo, .folha-inferior, .texto-editorial, .editorial-leitura) p + p { margin-top: 1em; }
+
+/* ============ Erro em diálogo e folha (8.6, revisão 2.0.7) ============
+   Sobre surface.elevated o vermelho de erro como texto fica em 3,6:1 (abaixo do AA). Ali a mensagem vai numa faixa com o
+   fundo de erro, ícone na cor de erro e texto principal; a borda de erro do campo continua (3,6:1, acima dos 3:1 de 1.4.11). */
+[data-od-versao="2.0"] :is(.dialogo, .folha-inferior) .mensagem-erro { margin-top: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--feedback-error-background); color: var(--text-primary); font: var(--type-body-sm-paragraph); }
+[data-od-versao="2.0"] :is(.dialogo, .folha-inferior) .mensagem-erro .icone { flex: none; margin-top: 1px; color: var(--feedback-error-foreground); }
