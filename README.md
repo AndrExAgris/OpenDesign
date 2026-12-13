@@ -57,7 +57,7 @@ O botão de configurações, no canto superior direito, abre a Aparência. As es
 | `data-movimento` | `completo`, `reduzido`, `nenhum` | segue o sistema: `reduzido` se ele pedir menos movimento, `completo` se não |
 | `data-densidade` | `compacta`, `equilibrada`, `arejada` | `equilibrada` |
 
-4. Para a tela de Aparência pronta, igual à do site, use um contêiner vazio: `<div class="pilha" data-od-aparencia></div>`. Ela traz a cor de destaque, o modo OLED, a profundidade ao toque, as animações, a densidade e "Restaurar o padrão".
+4. Para a tela de Aparência pronta, igual à do site, use um contêiner vazio: `<div class="pilha" data-od-aparencia></div>`. Ela traz a cor de destaque, o modo OLED, a profundidade ao toque, as animações, a densidade e "Restaurar o padrão". Os textos seguem o `lang` do `<html>` (português, ou inglês com `lang="en"`); a página que troca de idioma chama `OpenDesign.montarAparencia(true)` para montar de novo.
 5. `data-od-chave="meu-app"` no `<html>` separa as preferências de dois projetos servidos no mesmo endereço.
 
 ### Android
