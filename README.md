@@ -34,7 +34,7 @@ O botão de configurações, no canto superior direito, abre a Aparência. As es
 
 ### Web
 
-1. Copie para o projeto, sem editar: `tokens/`, `componentes/` e `fontes/` (com `fontes/licencas/`). Ícones: os SVG que o projeto usar, de `icones/tabler/`. Nada vem de CDN.
+1. Copie o Open Design para o projeto com o script de instalação, na raiz deste repositório: `python3 ferramentas/instalar.py web ../MeuSite/open-design` (acrescente `--icones` para trazer os SVG da Tabler). Ele copia `tokens/`, `componentes/` e `fontes/` e grava um `OPEN-DESIGN.md` com a versão e o commit de origem. Nada vem de CDN.
 2. Carregue nesta ordem, com o script no `<head>` e sem `defer` (ele aplica a aparência antes de a página aparecer, sem piscar):
 
 ```html
@@ -62,7 +62,11 @@ O botão de configurações, no canto superior direito, abre a Aparência. As es
 
 ### Android
 
-Veja `android/README.md`: copie o módulo `android/opendesign/` para o projeto e envolva o app em `OpenDesignTema(prefs) { … }`.
+Copie o módulo com `python3 ferramentas/instalar.py android ../MeuApp/opendesign` e envolva o app em `OpenDesignTema(prefs) { … }`. Detalhes em `android/README.md`.
+
+### Atualizar um projeto
+
+Os projetos não editam a cópia: as mudanças do design system são feitas aqui. Para atualizar, rode o mesmo comando a partir da versão nova. O script compara a cópia com o registro em `OPEN-DESIGN.md`, para se algum arquivo foi editado no projeto e remove o que a versão nova não tem mais.
 
 ### Outras plataformas
 
@@ -89,7 +93,7 @@ fontes/                        fontes woff2 e suas licenças
 icones/tabler/                 ícones SVG (contorno e preenchido)
 site/open-design-site.html     o site, em arquivo único (gerado)
 site/fonte/                    o código do site: HTML, CSS e JS
-ferramentas/                   geradores dos tokens e do site
+ferramentas/                   geradores dos tokens e do site, e o instalador
 ```
 
 ## Créditos

@@ -13,7 +13,7 @@ Um módulo de biblioteca Compose com o tema e os componentes de app do Open Desi
 
 ## Como usar num app
 
-1. Copie a pasta `opendesign/` para a raiz do projeto Android.
+1. Na raiz do repositório OpenDesign: `python3 ferramentas/instalar.py android ../MeuApp/opendesign`. Ele copia o módulo e grava `OPEN-DESIGN.md` com a versão de origem.
 2. Em `settings.gradle.kts`: `include(":opendesign")`.
 3. No `build.gradle.kts` do app: `implementation(project(":opendesign"))`. O projeto precisa dos plugins `com.android.library` e `org.jetbrains.kotlin.plugin.compose` declarados na raiz, e de `libs.androidx.compose.bom` no catálogo de versões.
 4. Na Activity:
