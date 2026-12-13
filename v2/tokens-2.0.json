@@ -1,29 +1,29 @@
 {
  "name": "Open Design 2.0",
- "status": "revisão 2.0.1: decisões da avaliação aplicadas",
+ "status": "revisão 2.0.6: decisões da análise AAA aplicadas",
  "source": "docs/open-design-2.0.md",
  "families": [
   {
    "id": "orange",
    "label": "Laranja",
-   "action": "#F56819",
+   "action": "#E85D02",
    "onAction": "#FFFFFF",
    "accent": "#FF996B",
    "container": "#823B15",
    "onContainer": "#FEDFD1",
-   "hover": "#F0630F",
-   "pressed": "#E55900"
+   "hover": "#E15A01",
+   "pressed": "#D55202"
   },
   {
    "id": "teal",
    "label": "Verde-petróleo",
-   "action": "#20C2AF",
+   "action": "#01A796",
    "onAction": "#FFFFFF",
    "accent": "#35D2BD",
    "container": "#215E55",
    "onContainer": "#BDEFE6",
-   "hover": "#13BDAA",
-   "pressed": "#00B4A1"
+   "hover": "#03A291",
+   "pressed": "#059888"
   },
   {
    "id": "violet",
@@ -83,13 +83,13 @@
   {
    "id": "gold",
    "label": "Dourado",
-   "action": "#B58B2B",
+   "action": "#AC821F",
    "onAction": "#FFFFFF",
    "accent": "#DAB250",
    "container": "#69542D",
    "onContainer": "#F7E3C3",
-   "hover": "#B08625",
-   "pressed": "#A77D16"
+   "hover": "#A77D18",
+   "pressed": "#9E7401"
   },
   {
    "id": "steel",
@@ -191,6 +191,75 @@
    "#E88A45",
    "#D94F45"
   ]
+ },
+ "chartAdjacentOrder": {
+  "withoutOthers": {
+   "2": [
+    1,
+    2
+   ],
+   "3": [
+    1,
+    2,
+    3
+   ],
+   "4": [
+    1,
+    2,
+    5,
+    3
+   ],
+   "5": [
+    1,
+    2,
+    5,
+    6,
+    3
+   ],
+   "6": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    6
+   ]
+  },
+  "withOthers": {
+   "3": [
+    2,
+    5,
+    7
+   ],
+   "4": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "5": [
+    2,
+    1,
+    3,
+    5,
+    7
+   ],
+   "6": [
+    1,
+    2,
+    5,
+    3,
+    4,
+    7
+   ]
+  }
+ },
+ "oled": {
+  "base": "#000000",
+  "container": "#151515",
+  "containerHigh": "#1F1F1F",
+  "elevated": "#2E2E2E",
+  "borderOverlay": "rgb(255 255 255 / 0.16)"
  },
  "fromCurrent": {
   "laranja": "orange",

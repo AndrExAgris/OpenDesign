@@ -1,7 +1,7 @@
 # Open Design 2.0
 ## Especificação geral do Design System
 
-**Versão:** 2.0, revisão 2.0.5 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
+**Versão:** 2.0, revisão 2.0.6 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
 
 **Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19, as notas de pesquisa na seção 20 as regras de produto e usabilidade na seção 21 e os componentes para apps na seção 22.
 
@@ -100,20 +100,30 @@ Valores aprovados para o Dark Theme:
 
 | Família | Cor de ação | Texto |
 |---|---|---|
-| Orange | `#F56819` | `#FFFFFF` |
-| Teal | `#20C2AF` | `#FFFFFF` |
+| Orange | `#E85D02` | `#FFFFFF` |
+| Teal | `#01A796` | `#FFFFFF` |
 | Violet | `#8462C6` | `#FFFFFF` |
 | Plum | `#AC579A` | `#FFFFFF` |
 | Emerald | `#18865B` | `#FFFFFF` |
 | Fern | `#657D50` | `#FFFFFF` |
 | Copper | `#AC604C` | `#FFFFFF` |
-| Gold | `#B58B2B` | `#FFFFFF` |
+| Gold | `#AC821F` | `#FFFFFF` |
 | Steel | `#5E7793` | `#FFFFFF` |
 | Graphite | `#6B7681` | `#FFFFFF` |
 | Wine | `#BE5169` | `#FFFFFF` |
 | Abyssal | `#3E7AA8` | `#FFFFFF` |
 
 O texto branco é uma decisão visual intencional e deve ser mantido por consistência.
+
+**Contraste do branco (2.0.6, análise AAA).** Nove famílias foram calibradas para ficar logo acima de 4,5:1 com o branco (4,56 a 4,63): passam no AA e passam no AAA quando o rótulo é texto grande (24 px, ou 18,66 px em negrito). Laranja, Verde-petróleo e Dourado eram exceções abaixo de 3,2:1; o Verde-petróleo (2,23:1) não passava em nenhum nível. Foram escurecidos o mínimo, sem trocar matiz nem croma, até o branco passar de 3:1 (AA para texto grande):
+
+| Família | Antes | Agora | Branco sobre a cor | Quanto escureceu (L de OKLCH) |
+|---|---|---|---:|---:|
+| Orange | `#F56819` (3,05) | `#E85D02` | 3,50 | 3,5 pontos |
+| Teal | `#20C2AF` (2,23) | `#01A796` | 3,01 | 7,9 pontos |
+| Gold | `#B58B2B` (3,14) | `#AC821F` | 3,52 | 2,9 pontos |
+
+As três continuam exceções ao AAA, por decisão (levá-las a 4,5:1 mudaria a identidade). O tamanho do rótulo dos botões preenchidos (14 px/600 hoje, 19 px/700 em proposta) está em decisão no site, capítulo "Propostas em aberto".
 
 
 ## 2.4 Cores de texto de acento
@@ -228,7 +238,16 @@ Regras:
 - **Mais alto = mais perto.** Uma superfície dentro de outra sobe um degrau (base → container → container-high). O que flutua usa `elevated` com contorno e sombra (3.6).
 - **Sem preto puro em áreas grandes.** O preto absoluto aumenta o contraste com o texto a ponto de causar brilho e arrasto na rolagem em telas OLED, e impede que as sombras apareçam. Por isso fica fora do app.
 - **Sem superfície de código.** Blocos de código usam `surface.container-high`.
-- **Opção OLED (2.0.2).** Com `data-superficie="oled"` (no Android, uma preferência equivalente), só `surface.base` vira `#000000`; container, elevada e o resto ficam iguais. É opcional e desligada por padrão: economiza bateria em telas OLED, mas reforça o brilho e o arrasto descritos acima.
+- **Opção OLED (2.0.2, escala própria em 2.0.6).** Com `data-superficie="oled"` (no Android, uma preferência equivalente) a base vira `#000000` e as outras camadas descem para uma escala própria. É opcional e desligada por padrão: economiza bateria em telas OLED, mas reforça o brilho e o arrasto descritos acima.
+
+  | Papel | Padrão | OLED | Degrau no OLED (padrão) |
+  |---|---|---|---|
+  | Base | `#181818` | `#000000` | — |
+  | Container | `#2A2A2A` | `#151515` | 1,15 (1,24) |
+  | Container alto | `#343434` | `#1F1F1F` | 1,11 (1,15) |
+  | Elevada | `#404040` | `#2E2E2E` | 1,21 (1,20) |
+
+  Por quê: trocar só a base deixava o primeiro degrau 18% mais forte que no padrão (1,46 contra 1,24) e o elevado a 2,03:1 do preto, um salto exagerado. Descer todas as camadas pela mesma diferença dava `#010101`, `#050505`, `#0E0E0E`: degraus de 1,01 a 1,06, invisíveis e engolidos pelo "preto esmagado" das telas OLED com brilho baixo. A escala própria repete os degraus do padrão a partir do preto e põe a primeira camada acima da faixa que a tela esmaga (o Material usa `#121212` pelo mesmo motivo). Todo texto fica com mais contraste que no padrão; `border.control` continua acima de 3:1 em todas as camadas (3,16 no elevado). Sem sombra visível no preto, o contorno do que flutua sobe para 16% (3.6). Validar nos aparelhos com brilho no mínimo: se `#151515` se confundir com o preto, usar `#181818`, `#222222`, `#313131`.
 
 ## 3.3 Superfícies flutuantes e modais
 
@@ -241,7 +260,7 @@ Modais e elementos flutuantes também utilizam bordas, sombras e scrim conforme 
 
 O scrim deve escurecer o conteúdo de fundo sem comprometer a legibilidade do modal.
 
-**Scrim (2.0.1): preto a 56%.** No tema escuro, o conteúdo de trás já é escuro, então o véu precisa ser mais denso que no claro: o Material 3 usa 32% como base. O modal se destaca pela soma de véu, superfície elevada, contorno translúcido e sombra alta. Abaixo de 50%, cartões coloridos de trás competiam com o diálogo; acima de 65%, o contexto some.
+**Scrim (2.0.1): preto a 56%.** No tema escuro, o conteúdo de trás já é escuro, então o véu precisa ser mais denso que no claro: o Material 3 usa 32% como base. O modal se destaca pela soma de véu, superfície elevada, contorno translúcido e sombra alta. Abaixo de 50%, cartões coloridos de trás competiam com o diálogo; acima de 65%, o contexto some. Medido em 2.0.6: o texto de trás fica em cerca de 3,7:1 (contexto que não compete) e o modal se separa do fundo escurecido com 1,8 a 1,9:1. Sobre uma cor de ação escurecida (um botão Laranja atrás), a luminância é a mesma do modal, e quem separa é o contorno; por isso ele subiu para 12% (3.5). O scrim é o mesmo no OLED.
 
 ## 3.4 Neutros de texto
 
@@ -271,18 +290,37 @@ A WCAG isenta componentes inativos de contraste mínimo, mas o texto continua le
 
 | Papel | Token | Valor | Contraste no container | Uso |
 |---|---|---|---:|---|
-| Divisor | `border.subtle` | `#3B3B3B` | 1,3 | Divisores de 1 px, contorno do cartão informativo |
+| Divisor | `border.subtle` | `#3B3B3B` | 1,3 | Divisores de 1 px; contorno de 1 px quando dois contêineres da mesma superfície se encostam |
 | Contorno | `border.default` | `#525252` | 1,8 | Separação visível, decorativa |
 | Controle | `border.control` | `#7A7A7A` | 3,3 | Limite de campo, caixa de seleção, opção, interruptor, botão contornado |
 | Ênfase | `border.emphasis` | `#9E9E9E` | 5,4 | Hover de controle |
-| Flutuante | `border.overlay` | branco a 8% | — | Contorno de 1 px de menu, diálogo, folha, snackbar |
+| Flutuante | `border.overlay` | branco a 12% (16% no OLED) | 1,98 | Contorno de 1 px de menu, diálogo, folha, snackbar |
 | Desabilitado | `border.disabled` | `#F4F4F4` a 12% | — | Caixa e opção desabilitadas |
 
 O papel novo é `border.control`. A WCAG 1.4.11 pede 3:1 para o que identifica um componente: sem a borda, não se sabe onde está o campo. Os valores antigos (`#494949` e `#686868`) davam de 1,6 a 2,6:1 e ficavam abaixo disso. Material e Carbon também usam um cinza médio forte no contorno dos campos.
 
-Espessuras: bordas de 2 px; divisores de 1 px; ênfase de 4 px (faixa dos avisos); foco de 2 px.
+Espessuras: bordas de controle de 2 px; divisores e contornos de contêiner de 1 px; ênfase de 4 px (faixa dos avisos); foco de 2 px.
 
-### Foco (2.0.1)
+### Quando contornar (2.0.6)
+
+A WCAG 1.4.11 só exige contorno (3:1) quando o limite identifica um componente interativo: campo, caixa, opção, botão sem preenchimento. Contêiner de conteúdo não precisa de contorno para ser acessível, e contorno em tudo apaga a hierarquia (U13). Use o primeiro recurso que resolve:
+
+| Situação | Recurso | Contorno |
+|---|---|---|
+| Itens relacionados na mesma superfície | Espaço: 8 a 12 px dentro do grupo, 24 a 32 px entre grupos | Não |
+| Bloco que se destaca do fundo (cartão, painel, lista de ajustes, tabela) | Superfície: `container` sobre `base` | Não |
+| Bloco dentro de bloco (cabeçalho de tabela, trilho, chip, bloco de código) | `container-high` sobre `container` | Não |
+| Itens em sequência (linhas de lista e de tabela) | Divisor de 1 px `border.subtle`, só entre itens | Só divisor |
+| Dois contêineres da mesma superfície encostados | Contorno de 1 px `border.subtle` | 1 px |
+| Cartão clicável | Superfície mais a camada de estado no hover | Só se estiver sobre a mesma superfície |
+| Controle cujo limite precisa ser visto | `border.control`, 3:1 | 2 px |
+| O que flutua (menu, diálogo, folha, snackbar, dica) | `elevated` + `border.overlay` + sombra | 1 px translúcido |
+| Imagem (capa, foto) | Nada; a imagem tem limite próprio | Não |
+| Estado vazio | Espaço e ícone | Não; o tracejado fica para "solte o arquivo aqui" |
+
+Regras curtas: contorno de contêiner é de 1 px, nunca 2; contêiner integrado não tem contorno e sombra juntos; no máximo um nível de contorno visível por região (contêiner contornado dentro de contêiner contornado pede espaço, não borda).
+
+### Foco (2.0.1, confirmado em 2.0.6)
 
 O foco foi refeito do zero. A versão anterior (anel de 4 px com separação preta) era pesada demais.
 
@@ -297,20 +335,21 @@ O foco foi refeito do zero. A versão anterior (anel de 4 px com separação pre
 
 Por que assim:
 
-- **Fino e visível ao mesmo tempo.** 2 px é a espessura mínima da WCAG 2.4.13 (aparência do foco, AAA) quando o indicador fica em volta do componente. Branco sobre as superfícies dá de 9:1 a 16:1, muito acima dos 3:1 exigidos entre o estado focado e o não focado.
+- **Fino e visível ao mesmo tempo, e AAA.** A WCAG 2.4.13 (aparência do foco, AAA) pede um indicador com área de pelo menos um perímetro de 2 px do componente e 3:1 entre os mesmos pixels com e sem foco. O anel por fora tem mais área que isso; o branco contra a superfície dá de 10:1 (elevada) a 21:1 (OLED).
 - **Independente da família.** O afastamento faz o anel ficar sobre a superfície, não sobre a cor do controle. Por isso a separação preta deixou de ser necessária: o próprio vão faz esse papel. É o mesmo princípio do Atlassian (2 px, afastado) e do Radix (anel de 2 px). O Carbon usa 2 px branco no tema escuro; o Fluent, 2 px com um traço interno.
 - **Combina com os estados.** Em erro, a borda vermelha fica e o anel aparece por fora. Em selecionado, o container fica e o anel aparece por fora. O anel nunca troca de cor.
-- **Para dentro só quando precisa.** Dentro de listas e menus que rolam, um anel para fora seria cortado. Nesses casos o anel vai para dentro, sobre o fundo do item. A WCAG considera um anel interno de 2 px mais fraco: aceitável no nível AA (2.4.7), não suficiente para o AAA.
+- **Para dentro só quando precisa.** Dentro de listas e menus que rolam, um anel para fora seria cortado. Nesses casos o anel vai para dentro, encostado na borda externa do item (−2 px com 2 px de espessura). Segundo o documento de entendimento da 2.4.13, esse é o menor indicador de 2 px que passa no AAA: o que não passaria é um anel afastado da borda para dentro, que precisaria de 3 px. A troca de pixels vai do fundo do item para o branco: 14:1 no container, 10:1 na elevada, 7 a 8:1 nos containers de família.
+- **Nada desenhado onde o anel entra.** Um contorno colorido no mesmo lugar do anel para dentro faz a troca ficar abaixo de 3:1 (acento para branco dá 1,9 a 2,1:1). Por isso o item de menu marcado usa só o ✓ (8.4). O seletor de opção em lista (contorno de 2 px no acento, 8.2) tem o mesmo problema e está em aberto.
 - **Campos.** Além do anel, a borda do campo vai para `border.emphasis`.
 - **Alto contraste do sistema.** O anel usa `outline`, que o modo de cores forçadas troca sozinho pela cor de destaque do sistema.
-- **Nunca coberto.** Barras fixas e folhas não podem esconder o elemento focado (WCAG 2.4.11): role com margem (`scroll-padding`).
+- **Nunca coberto (2.4.11 e 2.4.12).** Nenhuma parte do elemento focado fica sob barra fixa, folha, snackbar ou FAB. No contêiner que rola: `scroll-padding-top` = altura da barra superior + 8 px; `scroll-padding-bottom` = barra inferior (ou folha aberta) + 8 px. Snackbar e FAB não cobrem item focado: ao focar algo embaixo deles, a página rola.
 
 ## 3.6 Profundidade e sombras
 
 Modelo de profundidade:
 
 - Integrada: superfície base, sem sombra.
-- Contida: container. O cartão informativo tem contorno de 1 px e sombra baixa (vem da 1.3); os outros cartões não têm sombra.
+- Contida: container, sem contorno e sem sombra (2.0.6; antes o cartão informativo tinha contorno e sombra baixa, vindos da 1.3).
 - Flutuante: superfície elevada, contorno translúcido de 1 px, fio de luz no topo e sombra média.
 - Modal: scrim, superfície elevada, contorno, fio de luz e sombra alta.
 
@@ -318,12 +357,12 @@ Modelo de profundidade:
 
 | Nível | Token | Valor | Uso |
 |---|---|---|---|
-| Baixa | `shadow.low` | `0 1px 2px` 40% + `0 2px 6px` 32% | Cartão informativo |
-| Média | `shadow.medium` | `0 2px 4px` 40% + `0 8px 16px` 40% | Menu, popover, snackbar, dica, FAB |
-| Alta | `shadow.high` | `0 4px 8px` 45% + `0 16px 32px` 50% | Diálogo, folha inferior |
+| Baixa | `shadow.low` | `0 1px 2px` 40% + `0 2px 6px` 32% | Opção escolhida do segmentado, item arrastado |
+| Média | `shadow.medium` | `0 2px 4px` 40% + `0 8px 16px` 40% | Menu, popover, dica, FAB |
+| Alta | `shadow.high` | `0 4px 8px` 45% + `0 16px 32px` 50% | Diálogo, folha inferior, snackbar (aparece sobre qualquer coisa, inclusive cartões) |
 | Fio de luz | `shadow.highlight` | `inset 0 1px 0` branco a 6% | Topo do que é elevado |
 
-No escuro, a sombra sozinha não basta: sobre `#181818` há pouca luminosidade para escurecer. Por isso o que flutua soma superfície mais clara, contorno translúcido e o fio de luz no topo, como fazem Apple, Radix e Linear. A 1.3 já usava esse fio nos cartões.
+No escuro, a sombra sozinha não basta: sobre `#181818` há pouca luminosidade para escurecer (o pixel da sombra curta fica a 1,08:1 do fundo). No OLED ela não aparece nenhuma (1,00): ali a separação vem só do degrau de superfície e do contorno de 16%, e a sombra é decorativa. Por isso o que flutua soma superfície mais clara, contorno translúcido e o fio de luz no topo, como fazem Apple, Radix e Linear. A 1.3 já usava esse fio nos cartões.
 
 Evitar:
 
@@ -535,10 +574,16 @@ Inter pode utilizar numerais tabulares para métricas.
 | `label.lg` | 14 / 20 | 500 |
 | `label.md` | 12 / 16 | 500 |
 | `label.sm` | 11 / 16 | 500 |
+| `body.md.paragraph` | 14 / 21 | 400 |
+| `body.sm.paragraph` | 12 / 18 | 400 |
 
 O texto padrão deve privilegiar 16 px.
 
 14 px pode ser utilizado em contextos compactos e 12 px em informações auxiliares, com cautela.
+
+**Parágrafo (2.0.6).** `body.md` e `body.sm` têm entrelinha de rótulo (1,43 e 1,33). Texto que pode quebrar linha usa as variantes de parágrafo, com 1,5: ajuda e mensagem de campo, descrição de item de lista, snackbar, corpo de diálogo em 14 px. Rótulos de uma linha continuam com 14/20 e 12/16.
+
+**Menor texto (2.0.6).** 12 px só para metadado de uma linha. `label.sm` (11 px) fica restrito a selos e contadores que repetem uma informação dita em outro lugar; nunca em informação necessária, como eixo de gráfico ou dia da semana do calendário.
 
 ## 5.4 Legibilidade
 
@@ -549,6 +594,25 @@ O texto padrão deve privilegiar 16 px.
 - Label: 1,30 a 1,40.
 
 Texto corrido deve buscar aproximadamente 45–90 caracteres por linha, com cerca de 66 como referência para leitura longa.
+
+**Blocos de texto (2.0.6, WCAG 1.4.8, AAA).** Vale para parágrafos, não para rótulos de interface:
+
+- Entrelinha de pelo menos 1,5 dentro do parágrafo (16/24, 14/21, 12/18, editorial 18/27).
+- Espaço entre parágrafos de 1 em (16 px no corpo), o que dá 40 px de passo, acima de 1,5 × a entrelinha (36 px).
+- No máximo 80 caracteres por linha (o limite da 2.0 é 66).
+- Sem texto justificado.
+- A 200%, sem rolagem horizontal (o layout cai para a classe de janela menor, 9.1).
+
+**Telas densas (2.0.6).** A densidade muda espaços e alturas, nunca o tamanho do texto:
+
+| Elemento | Compacta | Padrão | Confortável |
+|---|---|---|---|
+| Corpo de tabela | 16/24, linha de 36 px | 16/24, linha de 40 px | 16/24, linha de 44 px |
+| Cabeçalho de tabela | `label.md` (12 px) | `label.lg` (14 px) | `label.lg` (14 px) |
+| Item de lista de uma linha | 40 px | 48 px | 56 px |
+| Item de lista de duas linhas | 56 px | 56 px | 56 px |
+
+Texto de dados em tela densa usa `text.secondary` (8,5:1 no container), nunca `text.tertiary`; o terciário fica para placeholder e metadado sobre a base. Números em tabela e métrica com algarismos tabulares, alinhados à direita.
 
 ---
 
@@ -621,18 +685,37 @@ Exemplos:
 - Disabled: não recebe hover, pressed ou focus.
 - Readonly: diferente de disabled; pode receber foco e permitir leitura.
 
-**Ordem de prioridade (2.0.1):** desabilitado > erro > foco > selecionado > pressionado > hover. Como cada um aparece:
+**Ordem de prioridade (2.0.1):** desabilitado > erro > foco > selecionado > pressionado > hover.
 
-| Combinação | Resultado |
-|---|---|
-| Selecionado + hover | Fundo de seleção com a camada de estado de 8% por cima |
-| Selecionado + pressionado | Fundo de seleção com camada de 12% |
-| Selecionado + foco | Seleção preservada, anel branco por fora |
-| Erro + foco | Borda de erro preservada, anel branco por fora |
-| Erro + hover | Borda de erro preservada (não vai para `border.emphasis`) |
-| Desabilitado + selecionado | Película neutra; a marca (✓) fica, sem a cor da família |
-| Readonly | Borda tracejada `border.subtle`, sem fundo; recebe foco |
-| Carregando | Conteúdo substituído pelo indicador; largura mantida; sem hover |
+**Camadas, de baixo para cima (2.0.6).** Cada estado ocupa uma camada, e um estado nunca apaga o de outra camada:
+
+1. Preenchimento do componente.
+2. Seleção: container da família ou marca (✓, indicador).
+3. Interação: hover 8%, pressionado 12%.
+4. Borda: erro > ênfase (hover) > controle. O hover nunca troca a borda de erro.
+5. Anel de foco, branco, 2 px.
+6. Carregando: indicador por cima do conteúdo ou no lugar dele, com a largura mantida.
+7. Desabilitado: neutraliza tudo abaixo, menos o valor e a marca de seleção, que ficam visíveis em neutro.
+
+**Matriz de combinações (2.0.6).** O que aparece quando os dois estados valem ao mesmo tempo:
+
+| | Hover | Pressionado | Foco | Selecionado | Erro | Carregando | Somente leitura |
+|---|---|---|---|---|---|---|---|
+| **Desabilitado** | Nada muda | Nada muda | Não recebe foco; se precisar explicar o motivo, usa `aria-disabled` e recebe | Película neutra; ✓ visível em cinza | Mensagem mantida em texto neutro; borda neutra | Não acontece: desabilitar cancela | Não combinam: escolher um |
+| **Hover** | — | Pressionado vence | Camada de 8% + anel | Seleção + camada de 8% | Borda de erro fica; camada de 8% no fundo | Sem hover | Camada só em cartão ou linha clicável; campo não muda |
+| **Pressionado** | | — | Camada de 12% + anel | Seleção + camada de 12% | Borda de erro fica | Não acontece | Não acontece |
+| **Foco** | | | — | Seleção + anel | Borda de erro + anel | Anel fica no controle enquanto carrega; o foco não se perde | Anel; borda tracejada fica |
+| **Selecionado** | | | | — | Seleção + borda e mensagem de erro (opção escolhida que ficou inválida) | Seleção nova aparece já, com indicador até confirmar; se falhar, volta e explica | Seleção visível, sem camada de interação |
+| **Erro** | | | | | — | Validando: a borda de erro fica até o resultado; "Verificando…" troca a mensagem | Não combinam: somente leitura não valida |
+| **Carregando** | | | | | | — | Pode: dado chegando num campo só de leitura (esqueleto no valor) |
+
+Atributos que acompanham cada estado: desabilitado com `disabled` ou `aria-disabled="true"`; erro com `aria-invalid="true"` e `aria-describedby` apontando a mensagem; selecionado com `aria-selected`, `aria-pressed` ou `aria-checked`, conforme o papel; carregando com `aria-busy="true"` no contêiner e o texto numa região `role="status"`; somente leitura com `readonly` ou `aria-readonly="true"`.
+
+Exemplos:
+
+- **Salvar carregando, com foco.** Largura mantida, rótulo trocado pela roda, anel visível, clique repetido ignorado. Ao terminar, o foco continua no botão.
+- **Opção escolhida que ficou inválida** (um horário que deixou de estar livre). A seleção continua, aparece a borda de erro e a mensagem diz "Esse horário não está mais livre".
+- **Campo com erro que fica desabilitado** (um campo dependente quando outra opção é desmarcada). O erro deixa de valer: some a borda e a mensagem vira ajuda neutra, se ainda explicar algo.
 
 Camadas de estado: `state.hover` é branco a 8% e `state.pressed` é branco a 12%. As ações preenchidas usam os valores explícitos de 7.4.
 
@@ -656,20 +739,20 @@ Referências experimentais:
 
 | Família | Hover | Pressed |
 |---|---|---|
-| Orange | `#F0630F` | `#E55900` |
-| Teal | `#13BDAA` | `#00B4A1` |
+| Orange | `#E15A01` | `#D55202` |
+| Teal | `#03A291` | `#059888` |
 | Violet | `#805DC1` | `#7754B7` |
 | Plum | `#A75395` | `#9D4A8C` |
 | Emerald | `#0E8157` | `#00784F` |
 | Fern | `#61794C` | `#587043` |
 | Copper | `#A75C48` | `#9D533F` |
-| Gold | `#B08625` | `#A77D16` |
+| Gold | `#A77D18` | `#9E7401` |
 | Steel | `#5A738E` | `#516A85` |
 | Graphite | `#67727D` | `#5E6974` |
 | Wine | `#B94C65` | `#AF435C` |
 | Abyssal | `#3976A3` | `#306D9A` |
 
-A matriz deve ser validada durante a implementação.
+Hover e pressionado mantêm a distância de luminosidade que cada família já tinha do repouso. Laranja, Verde-petróleo e Dourado foram recalculados em 2.0.6 a partir das cores novas.
 
 ---
 
@@ -850,6 +933,8 @@ Ações e opções adicionais.
 
 Menus devem suportar teclado e Escape. Ações destrutivas devem ficar visualmente separadas quando necessário.
 
+Item marcado (opção escolhida num menu de opções, 2.0.6): ✓ no fim do item, em acento, e o texto em 600, sem contorno. O contorno ficava nos mesmos pixels do anel de foco para dentro (3.5).
+
 ### Navigation Rail
 
 Alternativa compacta à navegação lateral, especialmente em telas intermediárias.
@@ -860,7 +945,7 @@ Alternativa compacta à navegação lateral, especialmente em telas intermediár
 
 O Card é flexível e possui quatro usos principais:
 
-1. Informativo: superfície neutra (`surface.container`) com contorno de 1 px (`border.subtle`) e sombra baixa, como na 1.3, com descrição e ações.
+1. Informativo: superfície neutra (`surface.container`), sem contorno e sem sombra (2.0.6, critérios de 3.5), com descrição e ações.
 2. Categoria: container tonal colorido, ícone de acento e título.
 3. Seleção: opção selecionável com estado persistente. Selecionado com fundo no container da família e contorno de 2 px no acento.
 4. Conteúdo: imagem, metadados, descrição e ações.
@@ -874,6 +959,7 @@ Cards de categoria são variantes do Card, não um componente separado obrigató
 - Ícone, imagem, título, descrição e ações.
 - Separadores opcionais.
 - Seleção tonal.
+- Item de duas linhas (título e descrição) com pelo menos 56 px em qualquer densidade; a descrição usa `body.md.paragraph`.
 - Virtualização ou paginação quando necessário.
 
 ### Accordion
@@ -929,6 +1015,7 @@ Não exige fundo ou borda.
 ### Snackbar
 
 - Mensagem temporária não bloqueante.
+- Superfície elevada, contorno translúcido e sombra alta (3.6); texto em `body.md.paragraph`.
 - Pode oferecer desfazer.
 - Tempo de leitura adequado.
 - Dispensável.
@@ -946,7 +1033,8 @@ Não exige fundo ou borda.
 
 ### Table
 
-- Cabeçalho distinto.
+- Cabeçalho distinto, em `label.lg` (14 px); `label.md` só na densidade compacta.
+- Envólucro sem contorno: a superfície separa (3.5).
 - Números alinhados à direita.
 - Ordenação.
 - Seleção opcional.
@@ -957,6 +1045,7 @@ Não exige fundo ou borda.
 ### Chart
 
 - Paletas próprias de visualização de dados.
+- Partes encostadas (rosca, barra empilhada) seguem a ordem de cores e o separador de 10.6.
 - Não reutilizar automaticamente cores de ação.
 - Não depender apenas de cor para comunicar informação.
 
@@ -996,6 +1085,7 @@ Não exige fundo ou borda.
 - Filtros sem resultados.
 - Indisponibilidade.
 - Conclusão.
+- Sem contorno nem tracejado: espaço e ícone bastam (o tracejado é da área de soltar arquivo).
 
 ### Loading
 
@@ -1077,6 +1167,45 @@ A composição deve ser orientada pelo conteúdo, e não por breakpoints rígido
 | Extra grande | ≥ 1600 px | 12 | 32 px, conteúdo limitado | Lateral fixa |
 
 Espaço entre colunas: 16 px nas compactas e 24 px nas demais. Texto longo limitado a cerca de 66 caracteres por linha. Componentes reagem à largura do próprio contêiner (container queries) sempre que possível, e não à da janela.
+
+**O que decide a estrutura (2.0.6).**
+
+| Sinal | Como ler (Web / Android) | Para que serve |
+|---|---|---|
+| Largura da janela | Media query em px / `WindowSizeClass` | Navegação global, número de painéis |
+| Largura do contêiner | Container query / `BoxWithConstraints` | Tudo o que é componente: cartão, formulário, tabela, gráfico |
+| Altura da janela | `max-height: 479px` / altura compacta | Celular deitado: barras mais baixas, trilho em vez de barra inferior |
+| Tipo de ponteiro | `(pointer: coarse)` e `(hover: none)` | Alvos, densidade padrão, nada que dependa de hover |
+| Teclado físico | Primeira tecla recebida / `Configuration.keyboard` | Mostrar atalhos |
+| Dobra (dobráveis) | Segmentos da viewport / `WindowLayoutInfo` | Dividir os painéis na dobra |
+| Orientação | Não usar sozinha | A mesma orientação pode ser um celular ou um tablet; largura e altura já dizem o necessário |
+
+O zoom muda a largura em px CSS: a 200%, um computador cai numa classe menor e o layout se adapta sozinho (WCAG 1.4.10).
+
+**O que muda em cada classe (2.0.6).**
+
+| | Compacta < 600 | Média 600–839 | Expandida 840–1199 | Grande 1200–1599 | Extra grande ≥ 1600 |
+|---|---|---|---|---|---|
+| Navegação global | Barra inferior (3 a 5 destinos) | Trilho | Trilho; lateral recolhível | Lateral fixa | Lateral fixa |
+| Com altura < 480 | Trilho no lugar da barra inferior | Trilho | — | — | — |
+| Barra superior | Título + até 2 ações; o resto em ⋮ | Título + até 3 ações | Busca visível no campo | Busca no campo | Busca no campo |
+| Painéis (lista e detalhe) | 1: a lista abre o detalhe em outra tela | 1 (2 só se os dois tiverem ≥ 360 px) | 2: lista de 360 px + detalhe | 2 + painel de apoio (filtros) opcional | 3: navegação, lista e detalhe |
+| Colunas | 4 | 8 | 12 | 12 | 12, conteúdo limitado a 1.200–1.400 px |
+| Formulário | 1 coluna | 1 coluna | 1 coluna; 2 só para campos curtos relacionados (cidade e UF) | Igual | Igual |
+| Tabela | Lista de cartões, ou rolagem horizontal com a 1ª coluna fixa | Tabela com rolagem | Tabela | Tabela | Tabela |
+| Diálogo com formulário | Tela cheia | Centralizado, até 560 px | Centralizado | Centralizado | Centralizado |
+| Menu com muitas opções | Folha inferior | Popover | Popover | Popover | Popover |
+| Ação principal flutuante | Canto inferior direito, acima da barra | No topo do trilho | No trilho ou na barra superior | Na lateral ou na barra superior | Igual |
+| Snackbar | Largura total − 16 px, acima da barra inferior | Até 560 px, centralizado | Inferior esquerdo, 344 a 672 px | Igual | Igual |
+| Densidade padrão | Padrão (toque) | Padrão | Padrão; compacta se `pointer: fine` | Igual | Igual |
+| Gráficos | Legenda embaixo, menos marcas no eixo, toque para ver o valor | Igual | Legenda ao lado (contêiner ≥ 360 px), hover mostra o valor | Igual | Igual |
+
+Regras de transição:
+
+- Trocar de classe nunca perde estado: item escolhido, rolagem e texto digitado ficam.
+- Indo de 2 painéis para 1, o detalhe aberto vira a tela atual, e Voltar leva à lista.
+- Girar o aparelho recalcula a classe uma vez, depois da rotação, sem salto intermediário.
+- Nada some só porque a tela é pequena: vai para outra tela, folha ou menu, e continua alcançável.
 
 ## 9.2 Alinhamento
 
@@ -1180,11 +1309,42 @@ Regras adicionais:
 
 - Não usar cor como único canal de informação.
 - Gráficos de linhas devem utilizar marcadores ou estilos complementares.
-- Pizza e rosca devem preferir até 5–6 fatias.
 - Heatmaps devem utilizar paleta sequencial ou divergente.
 - Waterfall pode utilizar neutro, positivo e negativo quando houver semântica financeira ou direcional.
 
-**Pendente:** validar as paletas em fundos escuros, daltonismo e diferentes tipos de gráfico.
+**Validação (2.0.6).** Feita com simulação de protanopia, deuteranopia e tritanopia (Machado, 2009) e distância em OKLab. As cores ficam; o que muda é como usá-las:
+
+- Todas as cores categóricas passam de 3:1 sobre base, container e OLED. As séries 2 e 5 ficam no limite sobre o container (3,2:1): em marca pequena, prefira 3, 7 e 1.
+- Em linhas e barras com legenda a paleta funciona: posição e rótulo ajudam. O risco está nas partes encostadas na ordem 1, 2, 3…: as séries 4 e 5 são quase iguais na tritanopia (distância 3,7).
+- Trocar uma cor não resolve (testadas cinco substitutas para a 5). A ordem resolve.
+
+**Partes encostadas: rosca, pizza e barra empilhada.**
+
+| Partes | Sem "Outros" | Com "Outros" (cinza, no fim) | Menor distância entre vizinhas |
+|---|---|---|---|
+| 2 | 1, 2 | — | 23 |
+| 3 | 1, 2, 3 | 2, 5, 7 | 17 / 22 |
+| 4 | 1, 2, 5, 3 | 2, 3, 5, 7 | 23 / 17 |
+| 5 | 1, 2, 5, 6, 3 | 2, 1, 3, 5, 7 | 14 / 22 |
+| 6 | 1, 2, 4, 3, 5, 6 | 1, 2, 5, 3, 4, 7 | 10 / 15 |
+
+A distância vale para os quatro tipos de visão e conta o fechamento do círculo na rosca. Na ordem 1, 2, 3…, com 5 partes, ela cai para 3,7. A tabela também está em `v2/tokens-2.0.json` (`chartAdjacentOrder`).
+
+- Até 5 partes. O resto vira "Outros", em cinza (categórica 7), sempre por último.
+- A maior parte primeiro; na barra empilhada, a mesma ordem de partes e de cores em todas as barras.
+- Separador de 2 px na cor do fundo entre partes: duas cores parecidas encostadas viram uma.
+- Valor e % na legenda, ou no próprio pedaço quando ele tiver mais de 8% do total.
+- Pedaço selecionado: afastado 4 px ou com contorno branco de 2 px, sem trocar a cor.
+- Rosca de preferência à pizza, com o total no centro.
+
+**Marcas pequenas e gráficos densos.**
+
+- Linha com pelo menos 2 px; ponto com pelo menos 6 px. Abaixo disso, matizes próximas viram "uma linha colorida".
+- Mais de 5 séries: a cor deixa de ser a pista principal; use rótulo direto, forma do marcador ou tracejado. Mais de 7: agrupar em "Outros" ou usar um gráfico por série.
+- Mapa de calor: o passo 1 da sequencial tem só 1,42:1 contra a base e parece vazio. Use-o só para zero; "sem dado" é célula vazia com contorno de 1 px, nunca uma cor da escala.
+- Divergente: os extremos ficam a distância 24 a 31 do centro nos quatro tipos de visão; o par mais próximo (meios-tons na protanopia, 12,6) é aceitável.
+- Texto de eixo e legenda com 12 px no mínimo.
+- Em contêiner estreito (< 360 px), a legenda vai para baixo do gráfico e os rótulos ficam em linha própria (9.1).
 
 ---
 
@@ -1201,6 +1361,8 @@ Referências:
 - Elementos gráficos e componentes relevantes: pelo menos 3:1 quando aplicável.
 - Estados de foco devem ser perceptíveis.
 - Não usar apenas cor para comunicar estados.
+
+O AAA é usado como referência onde não muda a identidade (análise de dezembro de 2026, `docs/analise-aaa-2.0.md`): foco (2.4.13), leitura de blocos de texto (1.4.8), foco não coberto (2.4.12) e alvos de 44 px. As cores de ação ficam no AA, com Laranja, Verde-petróleo e Dourado como exceções declaradas (2.3).
 
 
 ## 11.2 Alvos interativos
@@ -1459,7 +1621,7 @@ A ordem recomendada é:
 
 # 16. Pendências conhecidas
 
-Situação depois da revisão 2.0.3 (a revisão geral, com o que ainda falta, está em `docs/revisao-2.0.md`):
+Situação depois da revisão 2.0.6 (a revisão geral, com o que ainda falta, está em `docs/revisao-2.0.md`):
 
 | Item | Situação | Onde |
 |---|---|---|
@@ -1477,9 +1639,11 @@ Situação depois da revisão 2.0.3 (a revisão geral, com o que ainda falta, es
 | Scrim | 56% | 3.3 |
 | Breakpoints e grades | Classes de janela definidas | 9.1 |
 | Light Theme | Fora do escopo ativo | — |
-| OLED | Opção de base preta (2.0.2), confirmada | 3.2 |
+| OLED | Escala própria (2.0.6); validar em aparelho com brilho baixo | 3.2 |
 | Regras de produto e usabilidade | Criadas em 2.0.4; conflitos em aberto | 21.9 |
-| Componentes para apps | Alta implementada em 2.0.5; média e baixa à espera de decisão | 22.3, 22.4 |
+| Componentes para apps | Alta em 2.0.5; quatro da média em 2.0.6; o resto fica para cada projeto | 22.3, 22.4 |
+| Análise AAA | Aplicada em 2.0.6, menos dois itens em decisão: rótulo grande nos botões preenchidos e erro sobre superfície elevada | `docs/analise-aaa-2.0.md` |
+| Seletor de opção em lista com foco | Contorno de acento e anel no mesmo lugar (3.5); em aberto | 8.2 |
 
 Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
 
@@ -1527,6 +1691,26 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 ---
 
 # 19. Registro de mudanças
+
+## 2.0.6 (dezembro de 2026): análise AAA aplicada
+
+A análise completa, com números e opções, está em `docs/analise-aaa-2.0.md`.
+
+- **Cores de ação** (2.3 e 7.4): Laranja `#E85D02`, Verde-petróleo `#01A796` e Dourado `#AC821F`, escurecidos o mínimo para o branco passar de 3:1; hover e pressionado recalculados. As três continuam exceções ao AAA.
+- **Foco** (3.5): confirmado. Os dois anéis passam no AAA (2.4.13); o texto que dizia o contrário do anel para dentro foi corrigido. Regra de `scroll-padding` para o foco nunca ficar coberto (2.4.12).
+- **Item de menu marcado** (8.4): só o ✓ em acento, sem contorno, que ficava sob o anel de foco.
+- **Contornos** (3.5): critérios de quando contornar. Cartão informativo, métrica, tabela, capa de mídia, bloco de código, região e caixa de leitura deixaram de ter contorno; cartão e métrica, também a sombra; estado vazio sem tracejado.
+- **O que flutua** (3.5 e 3.6): contorno de 12% (era 8%); snackbar com sombra alta.
+- **OLED** (3.2): escala própria, `#000000`, `#151515`, `#1F1F1F`, `#2E2E2E`, com contorno do que flutua a 16%.
+- **Leitura** (5.3 e 5.4): variantes de parágrafo 14/21 e 12/18 (ajuda, mensagem, descrição de lista, snackbar); espaço de 1 em entre parágrafos; cabeçalho de tabela em 14 px (12 px só na compacta); item de duas linhas com 56 px; dia da semana do calendário e texto de gráfico em 12 px, no secundário.
+- **Estados** (7.2): ordem das camadas e matriz completa de combinações, com atributos e exemplos.
+- **Layout** (9.1): o que decide a estrutura (largura, altura, ponteiro, dobra; orientação não decide sozinha) e o que muda em cada classe de janela.
+- **Gráficos** (10.6): paletas validadas para daltonismo; ordem de cores para partes encostadas, separador de 2 px, até 5 partes, mínimos de 2 px para linha e 6 px para ponto. A rosca do site segue a regra, e há um exemplo de barra empilhada; os dois se adaptam à largura do cartão.
+- **Componentes** (22.3 e 22.4): salvamento automático, backup, copiar e compartilhar, e primeira utilização. Os outros itens de prioridade média e baixa ficam para cada projeto.
+- **Rotas** (22.2.10): a navegação curva a curva fica fora do sistema.
+- **Nomes:** "Dourado" no lugar de "Gold" em tudo o que aparece ao usuário; o identificador continua `gold`.
+- **Em decisão, com amostra no site** (capítulo "Propostas em aberto"): rótulo dos botões preenchidos em 19 px/700 e erro sobre superfície elevada (3,6:1 hoje).
+
 
 ## 2.0.5 (dezembro de 2026): componentes para apps e site em um arquivo
 
@@ -2405,7 +2589,7 @@ Implementados no site de amostra (2.0) com exemplo e todos os estados.
   - Opção "Voltar à partida".
 - Ações:
   - Navegar (primário) e Otimizar ordem (secundário) na folha de baixo, ao alcance do polegar (U15, U16).
-  - Navegar abre o app de mapas do aparelho; a navegação curva a curva fica fora do sistema.
+  - Navegar abre o app de mapas do aparelho; a navegação curva a curva fica fora do sistema (decidido em 2.0.6).
 - Otimizar:
   - Mostra o progresso ("12 de 24 ordens") e Cancelar (U20).
   - Depois troca a ordem e oferece Desfazer (U4).
@@ -2446,32 +2630,58 @@ Implementados no site de amostra (2.0) com exemplo e todos os estados.
 - Estados: normal, bom, ruim, neutro, com meta, desatualizado, carregando.
 - Classes: `.metric-trend`, `.trend` (`data-good="true|false|neutral"`), `.spark`, `.goal`.
 
-## 22.3 Prioridade média (propostos, à espera de decisão)
+## 22.3 Prioridade média (implementados em 2.0.6)
 
-| Item | Por quê | Serve a |
-|---|---|---|
-| Tabela editável (célula editável, somar coluna, linha nova) | Orçamentos e listas de material são tabelas; no celular, cada linha vira um cartão | Apoio ao trabalho, finanças, estoque |
-| Leitura de código QR e de barras | Cadastrar item ou abrir link sem digitar; o Ferramentas já tem leitor de QR | Estoque, Ferramentas, entregas |
-| Cronômetro e temporizador (com tela acesa e aviso no fim) | Padrão repetido em vários apps, com estados de pausa e fim | Assistente de Tabuleiro, Ferramentas, jogos, trabalho |
-| Contador grande por jogador (toque para +1, segurar para +10, cor do jogador) | Placares e vidas são o centro do Assistente | Assistente de Tabuleiro, Minijogos |
-| Resultado de cálculo copiável, com a fórmula ("como chegamos") | Confiança no número e reuso em outro app | Ferramentas, apoio ao trabalho, finanças |
-| Importar e exportar (backup em arquivo, CSV) | Apps sem conta precisam de um jeito de trocar de celular sem perder dados | Todos os offline: Assistente, Minijogos, finanças, estoque |
-| Compartilhar (resultado, rota, orçamento) | Mandar para outra pessoa é o fim natural de muitos fluxos | Apoio ao trabalho, rotas, Minijogos (recorde) |
-| Primeira utilização (até 3 telas, pulável) | Já tem regra (U22); falta o componente | Todos os apps novos |
-| Salvamento automático com indicador ("Salvo") | O Assistente salva a cada mudança; dizer isso tranquiliza | Assistente, editores de texto, formulários longos |
-| Histórico com desfazer (lista de ações recentes) | Placares e estoque mudam rápido; voltar várias ações | Assistente de Tabuleiro, estoque |
-| Entrada por expressão (2,5 × 3 + 1) num campo numérico | Quem calcula material soma medidas no próprio campo | Apoio ao trabalho, finanças |
-| Metas com anel de progresso | Variante circular do progresso para metas e hábitos | Finanças, hábitos, Minijogos |
+O sistema só guarda o que se repete entre apps. Da lista de prioridade média, entraram os quatro que quase todo app vai ter; os outros ficam para cada projeto (22.4).
 
-## 22.4 Prioridade baixa (propostos, à espera de decisão)
+### 22.3.1 Salvamento automático
 
-| Item | Por quê | Serve a |
-|---|---|---|
-| Seletor de jogador e cor (avatar com inicial e cor) | Útil, mas cada app pode resolver com chips por enquanto | Assistente de Tabuleiro, Minijogos |
-| Lembretes e notificações agendadas | Exige regra de permissão (22.2.8) e cuidado com interrupção (U27) | Agenda, hábitos, estoque |
-| Assinatura e desenho livre | Raro; o Assistente já tem quadro branco próprio | Apoio ao trabalho (aceite), Assistente |
-| Player de áudio curto | Só se aparecer um app de áudio | Leitor, jogos |
-| Widget da tela inicial | Depende de cada app Android; fica fora do CSS | Rotas, finanças, Minijogos |
+- O app salva a cada mudança; não há botão Salvar (U1, U27).
+- O indicador é o mesmo da sincronização (`.sync-status`), perto do título do que está sendo editado: "Salvando…", "Salvo", "Salvo no aparelho" (sem internet) e "Não salvou" com "Tentar de novo" (U10).
+- "Salvo" fica visível; erro nunca some sozinho.
+- Região `role="status"`, para o leitor de tela anunciar sem roubar o foco.
+
+### 22.3.2 Backup: exportar e importar
+
+- Para apps sem conta trocarem de celular sem perder dados.
+- Exportar gera um arquivo com o nome do app e a data (`partidas-2026-12-13.json`), mostra onde salvou e atualiza "Último backup".
+- Importar mostra o que o arquivo tem antes de substituir: quantidade e data dos dois lados, e o que vai sumir. Só troca depois da confirmação, com o botão destrutivo (U4).
+- Arquivo de outro app, de versão incompatível ou corrompido: diz o problema e não altera nada (U10).
+- CSS: `.backup-panel`, `.backup-row`, `.backup-compare`.
+
+### 22.3.3 Copiar e compartilhar
+
+- Copiar confirma no próprio botão: "Copiado" com ✓ por 2 s, anunciado, sem snackbar (U19).
+- Compartilhar abre a folha do sistema (U5). Onde ela não existe, copia e avisa.
+- O texto sai pronto para colar numa conversa: resultado com unidade, os dados que o geraram e o contexto (`.share-preview`).
+
+### 22.3.4 Primeira utilização
+
+- Até 3 telas, só na primeira vez; "Pular" sempre visível; "Voltar" a partir da segunda (U22, U32).
+- Cada tela diz uma coisa que a pessoa ganha, com uma ilustração ou ícone; não lista funções.
+- Nada é pedido aqui: permissão só quando a função for usada (22.2.8), conta só se o app precisar.
+- A última tela termina em "Começar" e leva ao app, não a um formulário.
+- Indicador de posição com o passo atual mais largo (não só pela cor) e o texto "tela 2 de 3" para o leitor de tela. Ao trocar de tela, o foco vai para o título.
+- CSS: `.onboarding`, `.onboarding-page`, `.onboarding-dots`.
+
+## 22.4 Ficam para cada projeto
+
+Avaliados em 2.0.6 e deixados no projeto que precisar, montados com os componentes que já existem. Se um deles aparecer em dois apps, ele sobe para o sistema.
+
+| Item | Onde provavelmente aparece |
+|---|---|
+| Tabela editável | Apoio ao trabalho, finanças |
+| Leitura de código QR e de barras | Ferramentas, estoque |
+| Cronômetro e temporizador | Assistente de Tabuleiro, Ferramentas |
+| Contador grande por jogador | Assistente de Tabuleiro |
+| Histórico com desfazer | Assistente de Tabuleiro, estoque |
+| Entrada por expressão (2,5 × 3 + 1) | Apoio ao trabalho |
+| Metas com anel de progresso | Finanças, hábitos |
+| Seletor de jogador e cor | Assistente de Tabuleiro, Minijogos |
+| Lembretes e notificações agendadas | Agenda, hábitos |
+| Assinatura e desenho livre | Apoio ao trabalho |
+| Player de áudio curto | Leitor, jogos |
+| Widget da tela inicial | Depende de cada app Android |
 
 ## 22.5 Como verificar
 

@@ -5,16 +5,17 @@ from pathlib import Path
 
 V2 = Path(__file__).resolve().parent.parent
 
-# Seções 2.2 a 2.5 e 7.4 (containers da revisão 2.0.2: tom L* 31 a 37, croma moderado, texto do container em L* 91). id, nome, ação, texto sobre a ação, acento, container, texto do container, hover, pressed
+# Seções 2.2 a 2.5 e 7.4 (containers da revisão 2.0.2: tom L* 31 a 37, croma moderado, texto do container em L* 91).
+# Revisão 2.0.6 (análise AAA): Orange, Teal e Gold escurecidos o mínimo para o branco passar de 3:1 (AA em texto grande); hover e pressed com o mesmo passo de antes. id, nome, ação, texto sobre a ação, acento, container, texto do container, hover, pressed
 FAMILIAS = [
-    ("orange", "Laranja", "#F56819", "#FFFFFF", "#FF996B", "#823B15", "#FEDFD1", "#F0630F", "#E55900"),
-    ("teal", "Verde-petróleo", "#20C2AF", "#FFFFFF", "#35D2BD", "#215E55", "#BDEFE6", "#13BDAA", "#00B4A1"),
+    ("orange", "Laranja", "#E85D02", "#FFFFFF", "#FF996B", "#823B15", "#FEDFD1", "#E15A01", "#D55202"),
+    ("teal", "Verde-petróleo", "#01A796", "#FFFFFF", "#35D2BD", "#215E55", "#BDEFE6", "#03A291", "#059888"),
     ("violet", "Violeta", "#8462C6", "#FFFFFF", "#C1A5FF", "#564671", "#EDE0FF", "#805DC1", "#7754B7"),
     ("plum", "Ameixa", "#AC579A", "#FFFFFF", "#EE94DA", "#6A4060", "#FEDBF5", "#A75395", "#9D4A8C"),
     ("emerald", "Esmeralda", "#18865B", "#FFFFFF", "#6ECEA0", "#265740", "#C7EED9", "#0E8157", "#00784F"),
     ("fern", "Samambaia", "#657D50", "#FFFFFF", "#A9C095", "#435234", "#DAEBCA", "#61794C", "#587043"),
     ("copper", "Cobre", "#AC604C", "#FFFFFF", "#F19F8A", "#77493C", "#FFDED5", "#A75C48", "#9D533F"),
-    ("gold", "Dourado", "#B58B2B", "#FFFFFF", "#DAB250", "#69542D", "#F7E3C3", "#B08625", "#A77D16"),
+    ("gold", "Dourado", "#AC821F", "#FFFFFF", "#DAB250", "#69542D", "#F7E3C3", "#A77D18", "#9E7401"),
     ("steel", "Aço", "#5E7793", "#FFFFFF", "#9EBBD9", "#475668", "#D5E7FF", "#5A738E", "#516A85"),
     ("graphite", "Grafite", "#6B7681", "#FFFFFF", "#ADB9C5", "#444A4F", "#DDE6F0", "#67727D", "#5E6974"),
     ("wine", "Vinho", "#BE5169", "#FFFFFF", "#E58A9F", "#7D444E", "#FFDDE1", "#B94C65", "#AF435C"),
@@ -87,7 +88,7 @@ r += [
     "  --border-control: var(--primitive-color-gray-550); /* limite de controle: campo, caixa, botão contornado (3:1 sobre container) */",
     "  --border-emphasis: var(--primitive-color-gray-450); /* hover de controle */",
     "  --border-disabled: rgb(244 244 244 / 0.12);",
-    "  --border-overlay: rgb(255 255 255 / 0.08); /* contorno de 1 px do que flutua */",
+    "  --border-overlay: rgb(255 255 255 / 0.12); /* contorno de 1 px do que flutua (2.0.6: 12%; 16% no OLED) */",
     "  --border-focus: #FFFFFF;",
     "  --border-width-subtle: 2px;", "  --border-width-default: 2px;", "  --border-width-emphasis: 4px;", "  --border-width-focus: 2px;", "  --divider-width: 1px;",
     "  --focus-ring-offset: 2px; /* anel por fora, com o fundo aparecendo entre ele e o controle */",
@@ -134,6 +135,9 @@ ESCALA = [("display-lg", 48, 56, 600), ("display-md", 40, 48, 600), ("headline-l
           ("label-lg", 14, 20, 500), ("label-md", 12, 16, 500), ("label-sm", 11, 16, 500)]
 for n, t, l, p in ESCALA:
     r.append(f"  --type-{n}: {p} {t}px/{l}px var(--font-family-sans);")
+r.append("  /* Parágrafo (5.4, revisão 2.0.6): entrelinha de 1,5 para texto que quebra linha (WCAG 1.4.8). */")
+r.append("  --type-body-md-paragraph: 400 14px/21px var(--font-family-sans);")
+r.append("  --type-body-sm-paragraph: 400 12px/18px var(--font-family-sans);")
 r.append("}")
 css += r
 # Famílias escolhidas
@@ -144,8 +148,9 @@ for f in FAMILIAS:
                f'--accent-primary-foreground: var(--primitive-color-{i}-accent); --container-primary-background: var(--primitive-color-{i}-container); '
                f'--container-primary-foreground: var(--primitive-color-{i}-on-container); }}')
 # Categorias (data-categoria com nome da 2.0 ou da 1.3)
-css.append('/* Opção OLED: <html data-superficie="oled"> deixa só a base preta; container, elevada e o resto ficam iguais. */')
-css.append(':root[data-superficie="oled"] { --surface-base: #000000; }')
+css.append('/* Opção OLED (3.2, revisão 2.0.6): escala própria, com degraus como os do padrão (1,15; 1,11; 1,21) a partir do preto.')
+css.append('   A primeira camada fica acima da faixa em que a tela OLED esmaga os pretos. Sem sombra visível no preto, o contorno do que flutua sobe para 16%. */')
+css.append(':root[data-superficie="oled"] { --surface-base: #000000; --surface-container: #151515; --surface-container-high: #1F1F1F; --surface-elevated: #2E2E2E; --border-overlay: rgb(255 255 255 / 0.16); }')
 css.append("/* Cor de categoria: data-categoria com o id da 2.0 (violet) ou o nome da 1.3 (roxo, mapeado para a família mais próxima). */")
 for f in FAMILIAS:
     i = f[0]
@@ -154,10 +159,11 @@ for f in FAMILIAS:
                f'--category-accent: var(--primitive-color-{i}-accent); --category-action: var(--primitive-color-{i}-action); }}')
 (V2 / "tokens-2.0.css").write_text("\n".join(css) + "\n")
 
-dados = {"name": "Open Design 2.0", "status": "revisão 2.0.1: decisões da avaliação aplicadas", "source": "docs/open-design-2.0.md",
+dados = {"name": "Open Design 2.0", "status": "revisão 2.0.6: decisões da análise AAA aplicadas", "source": "docs/open-design-2.0.md",
          "families": [dict(zip(["id", "label", "action", "onAction", "accent", "container", "onContainer", "hover", "pressed"], f)) for f in FAMILIAS],
          "semantic": {k: {"label": v[0], "color": v[1]} for k, v in SEMANTICAS.items()},
-         "charts": PALETAS, "fromCurrent": DE_ATUAL,
+         "charts": PALETAS, "chartAdjacentOrder": {"withoutOthers": {"2": [1, 2], "3": [1, 2, 3], "4": [1, 2, 5, 3], "5": [1, 2, 5, 6, 3], "6": [1, 2, 4, 3, 5, 6]}, "withOthers": {"3": [2, 5, 7], "4": [2, 3, 5, 7], "5": [2, 1, 3, 5, 7], "6": [1, 2, 5, 3, 4, 7]}},
+         "oled": {"base": "#000000", "container": "#151515", "containerHigh": "#1F1F1F", "elevated": "#2E2E2E", "borderOverlay": "rgb(255 255 255 / 0.16)"}, "fromCurrent": DE_ATUAL,
          "typeScale": [{"token": n.replace("-", "."), "size": t, "lineHeight": l, "weight": p} for n, t, l, p in ESCALA]}
 (V2 / "tokens-2.0.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n")
 print("tokens-2.0.css e tokens-2.0.json gerados")

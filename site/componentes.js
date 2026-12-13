@@ -551,15 +551,20 @@
     var cats = [['Moradia', 1450], ['Mercado', 1120], ['Transporte', 380], ['Lazer', 290], ['Saúde', 210]], bar = '<svg viewBox="0 0 300 150" role="img" aria-label="Gastos por categoria em dezembro">';
     cats.forEach(function (c, i) { var y = 6 + i * 28, w = c[1] / 1450 * 170; bar += '<text x="0" y="' + (y + 14) + '">' + c[0] + '</text><rect x="74" y="' + y + '" width="' + w + '" height="20" rx="3" fill="' + C(1) + '"/><text x="' + (80 + w) + '" y="' + (y + 14) + '" style="fill:var(--text-primary)">R$ ' + fmt(c[1], 0) + '</text>'; });
     bar += '</svg>';
-    /* Rosca: até 5 fatias, total no centro, legenda com valor e %. */
-    var parts = [['Ferragens', 162], ['Elétrica', 25], ['Pintura', 8], ['Hidráulica', 41], ['Outros', 14]], tot = parts.reduce(function (s, p) { return s + p[1]; }, 0), a0 = -Math.PI / 2, donut = '<svg viewBox="0 0 140 140" role="img" aria-label="Estoque por setor" style="max-width:150px;justify-self:center">';
+    /* Rosca (10.6, 2.0.6): até 5 partes, a maior primeiro, "Outros" em cinza no fim; cores na ordem para partes encostadas
+       (com "Outros", 5 partes: 2, 1, 3, 5, 7) e separador de 2 px na cor do fundo. Total no centro, valor e % na legenda. */
+    var ORD5 = [2, 1, 3, 5, 7];
+    var parts = [['Ferragens', 162], ['Hidráulica', 41], ['Elétrica', 25], ['Pintura', 8], ['Outros', 14]], tot = parts.reduce(function (s, p) { return s + p[1]; }, 0), a0 = -Math.PI / 2, donut = '<svg viewBox="0 0 140 140" role="img" aria-label="Estoque por setor">';
     parts.forEach(function (p, i) {
-      var a1 = a0 + p[1] / tot * Math.PI * 2, R = 62, r = 40, big = a1 - a0 > Math.PI ? 1 : 0, g = 0.012;
+      var a1 = a0 + p[1] / tot * Math.PI * 2, R = 64, r = 40, big = a1 - a0 > Math.PI ? 1 : 0;
       var P = function (ang, rad) { return (70 + rad * Math.cos(ang)).toFixed(2) + ' ' + (70 + rad * Math.sin(ang)).toFixed(2); };
-      donut += '<path d="M' + P(a0 + g, R) + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + P(a1 - g, R) + ' L' + P(a1 - g, r) + ' A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + P(a0 + g, r) + 'Z" fill="' + C(i + 1) + '"/>';
+      donut += '<path d="M' + P(a0, R) + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + P(a1, R) + ' L' + P(a1, r) + ' A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + P(a0, r) + 'Z" fill="' + C(ORD5[i]) + '" stroke="var(--surface-container)" stroke-width="2" stroke-linejoin="round"/>';
       a0 = a1;
     });
     donut += '<text x="70" y="68" text-anchor="middle" style="fill:var(--text-primary);font:600 18px var(--font-family-sans)">' + tot + '</text><text x="70" y="84" text-anchor="middle">itens</text></svg>';
+    /* Barra empilhada (10.6): mesma ordem de cores e de partes em todas as barras, a maior parte primeiro, separador de 2 px. */
+    var stackCats = ['Moradia', 'Mercado', 'Transporte', 'Lazer', 'Outros'], months = [['Out', [1450, 980, 360, 240, 150]], ['Nov', [1450, 1040, 410, 180, 120]], ['Dez', [1450, 1120, 380, 290, 210]]];
+    var stack = '<div class="chart-stack" role="img" aria-label="Gastos de outubro a dezembro por categoria">' + months.map(function (m) { return '<span>' + m[0] + '</span><span class="bar">' + m[1].map(function (v, i) { return '<i style="--c:' + C(ORD5[i]) + ';flex:' + v + '" title="' + stackCats[i] + ': R$ ' + fmt(v, 0) + '"></i>'; }).join('') + '</span>'; }).join('') + '</div>';
     /* Mapa de calor: sequencial de 7 passos. */
     var days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], heat = '<div class="heatmap" style="--cols:12" role="img" aria-label="Entregas por dia da semana e hora em novembro; mais entregas nas tardes de sexta e sábado">', vals = [];
     days.forEach(function (dd, r) {
@@ -574,10 +579,86 @@
     box.innerHTML =
       '<div class="chart-card"><header><strong>Temperatura do servidor</strong><small>hoje, 8h às 20h · °C</small></header>' + line + '<ul class="chart-legend"><li><i style="--c:' + C(1) + '"></i>CPU <b>40 °C</b></li><li><i style="--c:' + C(2) + '"></i>Disco <b>36 °C</b></li></ul><span class="am-nota">Categórica: uma cor por série; a legenda traz o último valor.</span>' + table(['Hora', 'CPU', 'Disco'], hrs.map(function (h, i) { return [h + 'h', cpu[i] + ' °C', disk[i] + ' °C']; })) + '</div>' +
       '<div class="chart-card"><header><strong>Gastos por categoria</strong><small>dezembro · R$</small></header>' + bar + '<span class="am-nota">Uma série só: uma cor só. O valor fica na ponta da barra, sem eixo.</span>' + table(['Categoria', 'Valor'], cats.map(function (c) { return [c[0], 'R$ ' + fmt(c[1], 0)]; })) + '</div>' +
-      '<div class="chart-card"><header><strong>Estoque por setor</strong><small>hoje · itens</small></header><div style="display:grid;grid-template-columns:auto 1fr;gap:var(--space-4);align-items:center">' + donut + '<ul class="chart-legend" style="display:grid">' + parts.map(function (p, i) { return '<li><i style="--c:' + C(i + 1) + '"></i>' + p[0] + ' <b>' + p[1] + '</b> (' + Math.round(p[1] / tot * 100) + '%)</li>'; }).join('') + '</ul></div><span class="am-nota">Até 5 fatias; o resto vira "Outros". Valor e % na legenda.</span>' + table(['Setor', 'Itens', '%'], parts.map(function (p) { return [p[0], p[1], Math.round(p[1] / tot * 100) + '%']; })) + '</div>' +
+      '<div class="chart-card"><header><strong>Estoque por setor</strong><small>hoje · itens</small></header><div class="chart-split">' + donut + '<ul class="chart-legend">' + parts.map(function (p, i) { return '<li><i style="--c:' + C(ORD5[i]) + '"></i>' + p[0] + ' <b>' + p[1] + '</b> (' + Math.round(p[1] / tot * 100) + '%)</li>'; }).join('') + '</ul></div><span class="am-nota">Até 5 partes, a maior primeiro; o resto vira "Outros", em cinza e no fim. Cores na ordem para partes encostadas, com separador de 2 px.</span>' + table(['Setor', 'Itens', '%'], parts.map(function (p) { return [p[0], p[1], Math.round(p[1] / tot * 100) + '%']; })) + '</div>' +
+      '<div class="chart-card"><header><strong>Gastos por categoria, mês a mês</strong><small>out a dez · R$</small></header>' + stack + '<ul class="chart-legend">' + stackCats.map(function (c, i) { return '<li><i style="--c:' + C(ORD5[i]) + '"></i>' + c + '</li>'; }).join('') + '</ul><span class="am-nota">Barra empilhada: mesma ordem de partes e de cores em todas as barras, a maior primeiro.</span>' + table(['Mês'].concat(stackCats), months.map(function (m) { return [m[0]].concat(m[1].map(function (v) { return 'R$ ' + fmt(v, 0); })); })) + '</div>' +
       '<div class="chart-card"><header><strong>Entregas por dia e hora</strong><small>novembro</small></header>' + heat + '<span class="am-nota">Sequencial: quanto mais claro, mais entregas. Passe o mouse para ver o número.</span></div>';
   }
 
-  function init() { setupArea(); setupStock(); setupDate(); setupFile(); setupFilters(); setupList(); setupWizard(); setupPermission(); setupConnection(); setupRoutes(); setupCharts(); icons(document); }
+  /* ---------- 22.3.1 Salvamento automático ---------- */
+  function setupSave() {
+    var box = $('#kx-salvar'); if (!box) return;
+    var st = $('#kx-s-status'), txt = $('#kx-s-texto'), fail = $('#kx-s-falha'), t, d;
+    function set(state, html) { st.setAttribute('data-state', state); st.innerHTML = html; icons(st); }
+    function save() {
+      set('busy', ic('refresh') + 'Salvando…');
+      clearTimeout(t); t = setTimeout(function () {
+        if (fail.checked) { set('error', ic('alert-triangle') + 'Não salvou<button class="botao botao-terciario" type="button">Tentar de novo</button>'); $('button', st).addEventListener('click', save); }
+        else set('ok', ic('check') + 'Salvo');
+      }, 700);
+    }
+    txt.addEventListener('input', function () { clearTimeout(d); d = setTimeout(save, 500); });
+    fail.addEventListener('change', save);
+  }
+
+  /* ---------- 22.3.2 Backup ---------- */
+  function setupBackup() {
+    var box = $('#kx-backup'); if (!box) return;
+    var conf = $('#kx-b-conf'), imp = $('#kx-b-imp'), impTxt = $('#kx-b-imp-txt'), kind = 'ok', idle = 'Substitui os dados deste aparelho pelos do arquivo';
+    $('#kx-b-exp-btn').addEventListener('click', function () {
+      var b = this; b.disabled = true; b.textContent = 'Exportando…';
+      setTimeout(function () { b.disabled = false; b.textContent = 'Exportar'; $('#kx-b-exp-txt').textContent = 'Último backup: hoje · partidas-2026-12-13.json, 84 KB'; toast('Backup salvo em Downloads.'); }, 800);
+    });
+    $('#kx-b-imp-btn').addEventListener('click', function () {
+      if (kind === 'erro') { imp.setAttribute('data-state', 'error'); impTxt.textContent = 'Esse arquivo não é um backup deste app. Nada foi alterado.'; conf.hidden = true; return; }
+      imp.removeAttribute('data-state'); impTxt.textContent = 'partidas-2026-12-02.json'; conf.hidden = false; $('#kx-b-cancelar').focus();
+    });
+    $('#kx-b-cancelar').addEventListener('click', function () { conf.hidden = true; impTxt.textContent = idle; $('#kx-b-imp-btn').focus(); });
+    $('#kx-b-substituir').addEventListener('click', function () { conf.hidden = true; impTxt.textContent = 'Importado hoje: 57 partidas'; toast('Backup importado: 57 partidas.'); $('#kx-b-imp-btn').focus(); });
+    $('#kx-b-arquivo').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; kind = b.getAttribute('data-f');
+      $$('button', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      imp.removeAttribute('data-state'); conf.hidden = true; impTxt.textContent = idle;
+    });
+  }
+
+  /* ---------- 22.3.3 Copiar e compartilhar ---------- */
+  function setupShare() {
+    var box = $('#kx-share'); if (!box) return;
+    var text = $('#kx-sh-texto').textContent, cp = $('#kx-sh-copiar'), t;
+    function copied() {
+      cp.setAttribute('data-state', 'done'); cp.innerHTML = ic('check') + '<span>Copiado</span>'; icons(cp);
+      clearTimeout(t); t = setTimeout(function () { cp.removeAttribute('data-state'); cp.innerHTML = ic('copy') + '<span>Copiar</span>'; icons(cp); }, 2000);
+    }
+    function copy() { (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject()).then(copied, copied); }
+    cp.addEventListener('click', copy);
+    $('#kx-sh-comp').addEventListener('click', function () {
+      if (navigator.share) navigator.share({ text: text }).catch(function () {});
+      else { copy(); toast('Este navegador não compartilha direto. O texto foi copiado.'); }
+    });
+  }
+
+  /* ---------- 22.3.4 Primeira utilização ---------- */
+  function setupOnboarding() {
+    var box = $('#kx-onb'); if (!box) return;
+    var pages = [['calculator', 'Contas sem papel', 'Placar, dinheiro e vidas de cada jogador somados na hora.'], ['device-floppy', 'Nada se perde', 'A partida fica salva sozinha, mesmo se o celular desligar.'], ['users', 'Do seu jeito', 'Nomes e cores dos jogadores para achar cada um de relance.']], i = 0;
+    function draw(focus) {
+      var last = i === pages.length - 1, p = pages[i];
+      box.innerHTML = '<div class="onboarding" role="group" aria-roledescription="apresentação" aria-label="Primeira utilização, tela ' + (i + 1) + ' de ' + pages.length + '">' +
+        '<div class="onboarding-top">' + (last ? '<span style="height:40px"></span>' : '<button class="botao botao-terciario" type="button" data-a="skip">Pular</button>') + '</div>' +
+        '<div class="onboarding-page"><span class="art">' + ic(p[0]) + '</span><h4 tabindex="-1">' + p[1] + '</h4><p>' + p[2] + '</p></div>' +
+        '<div class="onboarding-foot"><ol class="onboarding-dots">' + pages.map(function (_, k) { return '<li' + (k === i ? ' aria-current="step"' : '') + '><span class="am-oculto">Tela ' + (k + 1) + '</span></li>'; }).join('') + '</ol>' +
+        '<span class="grupo-acoes" style="margin:0">' + (i ? '<button class="botao" type="button" data-a="back">Voltar</button>' : '') + '<button class="botao botao-primario" type="button" data-a="next">' + (last ? 'Começar' : 'Próximo') + '</button></span></div></div>';
+      icons(box); if (focus) $('h4', box).focus();
+    }
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-a]'); if (!a) return; a = a.getAttribute('data-a');
+      if (a === 'next' && i < pages.length - 1) { i++; draw(true); }
+      else if (a === 'back') { i--; draw(true); }
+      else { i = 0; toast(a === 'skip' ? 'Apresentação pulada. O app abre direto.' : 'Pronto. O app abre na tela inicial.'); draw(false); }
+    });
+    draw(false);
+  }
+
+  function init() { setupArea(); setupStock(); setupDate(); setupFile(); setupFilters(); setupList(); setupWizard(); setupPermission(); setupConnection(); setupRoutes(); setupCharts(); setupSave(); setupBackup(); setupShare(); setupOnboarding(); icons(document); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

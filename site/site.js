@@ -256,7 +256,7 @@
       : [['--borda', 'borda', 'Divisória'], ['--borda-controle', 'borda-controle', 'Controle'], ['--borda-enfatizada', 'borda-enfatizada', 'Ênfase']];
     $('#am-bordas').innerHTML = '<h4 class="am-sub" style="margin-top:0">Bordas</h4>' + borders.map(function (b) {
       return '<div class="am-linha" style="justify-content:space-between;padding:6px 0"><span style="display:inline-block;width:120px;height:32px;border-radius:var(--raio-controle);border:var(--borda-fina) solid var(' + b[0] + ')"></span><span class="am-codigo">' + b[1] + ' ' + hex(rgbOf('var(' + b[0] + ')')) + ' · ' + ratio(rgbOf('var(' + b[0] + ')'), rgbOf('var(--superficie)')).toFixed(1).replace('.', ',') + ':1 no container</span></div>';
-    }).join('') + '<p class="am-nota" style="margin:var(--e-2) 0 0">' + (isV2() ? 'Bordas de 2 px, divisores de 1 px, foco de 2 px. Campos, caixas e botões contornados usam border.control (3:1, WCAG 1.4.11).' : 'Largura única de 1 px.') + '</p>';
+    }).join('') + '<p class="am-nota" style="margin:var(--e-2) 0 0">' + (isV2() ? 'Bordas de 2 px só em controles; contêineres se separam pela superfície, sem contorno (2.0.6). Divisores de 1 px, foco de 2 px. Campos, caixas e botões contornados usam border.control (3:1, WCAG 1.4.11).' : 'Largura única de 1 px.') + '</p>';
   }
 
   function renderPalettes() {

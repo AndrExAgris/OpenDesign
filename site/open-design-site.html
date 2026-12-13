@@ -1437,20 +1437,20 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
   --primitive-color-gray-650: #525252;
   --primitive-color-gray-750: #3B3B3B;
   /* Primitivas: famílias de identidade (2.3 a 2.5 e 7.4) */
-  --primitive-color-orange-action: #F56819;
+  --primitive-color-orange-action: #E85D02;
   --primitive-color-orange-on-action: #FFFFFF;
   --primitive-color-orange-accent: #FF996B;
   --primitive-color-orange-container: #823B15;
   --primitive-color-orange-on-container: #FEDFD1;
-  --primitive-color-orange-action-hover: #F0630F;
-  --primitive-color-orange-action-pressed: #E55900;
-  --primitive-color-teal-action: #20C2AF;
+  --primitive-color-orange-action-hover: #E15A01;
+  --primitive-color-orange-action-pressed: #D55202;
+  --primitive-color-teal-action: #01A796;
   --primitive-color-teal-on-action: #FFFFFF;
   --primitive-color-teal-accent: #35D2BD;
   --primitive-color-teal-container: #215E55;
   --primitive-color-teal-on-container: #BDEFE6;
-  --primitive-color-teal-action-hover: #13BDAA;
-  --primitive-color-teal-action-pressed: #00B4A1;
+  --primitive-color-teal-action-hover: #03A291;
+  --primitive-color-teal-action-pressed: #059888;
   --primitive-color-violet-action: #8462C6;
   --primitive-color-violet-on-action: #FFFFFF;
   --primitive-color-violet-accent: #C1A5FF;
@@ -1486,13 +1486,13 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
   --primitive-color-copper-on-container: #FFDED5;
   --primitive-color-copper-action-hover: #A75C48;
   --primitive-color-copper-action-pressed: #9D533F;
-  --primitive-color-gold-action: #B58B2B;
+  --primitive-color-gold-action: #AC821F;
   --primitive-color-gold-on-action: #FFFFFF;
   --primitive-color-gold-accent: #DAB250;
   --primitive-color-gold-container: #69542D;
   --primitive-color-gold-on-container: #F7E3C3;
-  --primitive-color-gold-action-hover: #B08625;
-  --primitive-color-gold-action-pressed: #A77D16;
+  --primitive-color-gold-action-hover: #A77D18;
+  --primitive-color-gold-action-pressed: #9E7401;
   --primitive-color-steel-action: #5E7793;
   --primitive-color-steel-on-action: #FFFFFF;
   --primitive-color-steel-accent: #9EBBD9;
@@ -1578,7 +1578,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
   --border-control: var(--primitive-color-gray-550); /* limite de controle: campo, caixa, botão contornado (3:1 sobre container) */
   --border-emphasis: var(--primitive-color-gray-450); /* hover de controle */
   --border-disabled: rgb(244 244 244 / 0.12);
-  --border-overlay: rgb(255 255 255 / 0.08); /* contorno de 1 px do que flutua */
+  --border-overlay: rgb(255 255 255 / 0.12); /* contorno de 1 px do que flutua (2.0.6: 12%; 16% no OLED) */
   --border-focus: #FFFFFF;
   --border-width-subtle: 2px;
   --border-width-default: 2px;
@@ -1680,6 +1680,9 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
   --type-label-lg: 500 14px/20px var(--font-family-sans);
   --type-label-md: 500 12px/16px var(--font-family-sans);
   --type-label-sm: 500 11px/16px var(--font-family-sans);
+  /* Parágrafo (5.4, revisão 2.0.6): entrelinha de 1,5 para texto que quebra linha (WCAG 1.4.8). */
+  --type-body-md-paragraph: 400 14px/21px var(--font-family-sans);
+  --type-body-sm-paragraph: 400 12px/18px var(--font-family-sans);
 }
 :root[data-familia="orange"] { --action-primary-background: var(--primitive-color-orange-action); --action-primary-background-hover: var(--primitive-color-orange-action-hover); --action-primary-background-pressed: var(--primitive-color-orange-action-pressed); --action-primary-foreground: var(--primitive-color-orange-on-action); --accent-primary-foreground: var(--primitive-color-orange-accent); --container-primary-background: var(--primitive-color-orange-container); --container-primary-foreground: var(--primitive-color-orange-on-container); }
 :root[data-familia="teal"] { --action-primary-background: var(--primitive-color-teal-action); --action-primary-background-hover: var(--primitive-color-teal-action-hover); --action-primary-background-pressed: var(--primitive-color-teal-action-pressed); --action-primary-foreground: var(--primitive-color-teal-on-action); --accent-primary-foreground: var(--primitive-color-teal-accent); --container-primary-background: var(--primitive-color-teal-container); --container-primary-foreground: var(--primitive-color-teal-on-container); }
@@ -1693,8 +1696,9 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 :root[data-familia="graphite"] { --action-primary-background: var(--primitive-color-graphite-action); --action-primary-background-hover: var(--primitive-color-graphite-action-hover); --action-primary-background-pressed: var(--primitive-color-graphite-action-pressed); --action-primary-foreground: var(--primitive-color-graphite-on-action); --accent-primary-foreground: var(--primitive-color-graphite-accent); --container-primary-background: var(--primitive-color-graphite-container); --container-primary-foreground: var(--primitive-color-graphite-on-container); }
 :root[data-familia="wine"] { --action-primary-background: var(--primitive-color-wine-action); --action-primary-background-hover: var(--primitive-color-wine-action-hover); --action-primary-background-pressed: var(--primitive-color-wine-action-pressed); --action-primary-foreground: var(--primitive-color-wine-on-action); --accent-primary-foreground: var(--primitive-color-wine-accent); --container-primary-background: var(--primitive-color-wine-container); --container-primary-foreground: var(--primitive-color-wine-on-container); }
 :root[data-familia="abyssal"] { --action-primary-background: var(--primitive-color-abyssal-action); --action-primary-background-hover: var(--primitive-color-abyssal-action-hover); --action-primary-background-pressed: var(--primitive-color-abyssal-action-pressed); --action-primary-foreground: var(--primitive-color-abyssal-on-action); --accent-primary-foreground: var(--primitive-color-abyssal-accent); --container-primary-background: var(--primitive-color-abyssal-container); --container-primary-foreground: var(--primitive-color-abyssal-on-container); }
-/* Opção OLED: <html data-superficie="oled"> deixa só a base preta; container, elevada e o resto ficam iguais. */
-:root[data-superficie="oled"] { --surface-base: #000000; }
+/* Opção OLED (3.2, revisão 2.0.6): escala própria, com degraus como os do padrão (1,15; 1,11; 1,21) a partir do preto.
+   A primeira camada fica acima da faixa em que a tela OLED esmaga os pretos. Sem sombra visível no preto, o contorno do que flutua sobe para 16%. */
+:root[data-superficie="oled"] { --surface-base: #000000; --surface-container: #151515; --surface-container-high: #1F1F1F; --surface-elevated: #2E2E2E; --border-overlay: rgb(255 255 255 / 0.16); }
 /* Cor de categoria: data-categoria com o id da 2.0 (violet) ou o nome da 1.3 (roxo, mapeado para a família mais próxima). */
 [data-categoria="orange"], [data-categoria="laranja"] { --category-background: var(--primitive-color-orange-container); --category-foreground: var(--primitive-color-orange-on-container); --category-accent: var(--primitive-color-orange-accent); --category-action: var(--primitive-color-orange-action); }
 [data-categoria="teal"], [data-categoria="teal"] { --category-background: var(--primitive-color-teal-container); --category-foreground: var(--primitive-color-teal-on-container); --category-accent: var(--primitive-color-teal-accent); --category-action: var(--primitive-color-teal-action); }
@@ -1711,7 +1715,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 
 </style>
 <style data-origem="../v2/tema-2.0.css">
-/* Open Design 2.0: tema (revisão 2.0.1). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
+/* Open Design 2.0: tema (revisão 2.0.6). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
    Só vale com <html data-od-versao="2.0">: sem o atributo, nada aqui se aplica e a versão atual fica intacta.
    Os componentes continuam os mesmos (classes e variáveis da versão atual); este arquivo mapeia as variáveis que eles
    consomem para os tokens semânticos da 2.0 e muda só o comportamento que a especificação muda.
@@ -1785,7 +1789,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
   /* Sombras (3.6): integrada e contida sem sombra; flutuante e modal com sombra. */
   --sombra-relevo: none;
   --sombra-afundado: none;
-  --sombra-painel: var(--shadow-low);
+  --sombra-painel: none; /* 2.0.6: contêiner integrado não tem sombra (3.5, critérios de contorno) */
   --sombra-cartao: none;
   --sombra-menu: var(--shadow-medium), var(--shadow-highlight);
   --sombra-dialogo: var(--shadow-high), var(--shadow-highlight);
@@ -1902,7 +1906,8 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 [data-od-versao="2.0"] :is(.entrada, .area-texto):disabled::placeholder { color: var(--text-disabled); }
 [data-od-versao="2.0"] .entrada[readonly] { background-color: transparent; border-style: dashed; border-color: var(--border-subtle); }
 [data-od-versao="2.0"] .campo > label, [data-od-versao="2.0"] .rotulo { font: var(--type-label-lg); }
-[data-od-versao="2.0"] .ajuda, [data-od-versao="2.0"] .mensagem { font: var(--type-body-sm); }
+/* Ajuda e mensagem podem quebrar linha: entrelinha de parágrafo (12/18, 2.0.6). */
+[data-od-versao="2.0"] .ajuda, [data-od-versao="2.0"] .mensagem { font: var(--type-body-sm-paragraph); }
 /* Seleção (8.2): caixa e opção na cor de ação, com o traço do indeterminado; chip e segmentado tonais. */
 [data-od-versao="2.0"] .escolha input:not(.interruptor) { width: 20px; height: 20px; border-width: 2px; border-color: var(--border-control); background: var(--surface-base); }
 [data-od-versao="2.0"] .escolha input:not(.interruptor)[type="radio"]:checked { background: var(--surface-base); border-width: 6px; }
@@ -1929,9 +1934,12 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 [data-od-versao="2.0"] .tela-app > .barra-superior { background: var(--surface-bar); }
 [data-od-versao="2.0"] .menu-item { font: var(--type-body-md); }
 /* Cartões (8.5): informativo neutro sem sombra; categoria no container da família, ícone em acento e título no texto do container. */
-/* Cartão informativo: o da 1.3 (container com contorno de 1 px e sombra baixa), com as cores da 2.0. */
-[data-od-versao="2.0"] .painel { border: var(--divider-width) solid var(--border-subtle); box-shadow: var(--shadow-low); }
-[data-od-versao="2.0"] .metrica { border-color: transparent; }
+/* Cartão informativo (2.0.6, critérios de contorno da 3.5): sobre a base, a diferença de superfície já separa; sem contorno e sem sombra.
+   Cartão clicável: a camada de estado no hover, sem contorno. */
+[data-od-versao="2.0"] .painel { border-color: transparent; box-shadow: none; }
+[data-od-versao="2.0"] .painel-interativo:hover { border-color: transparent; }
+[data-od-versao="2.0"] :is(.regiao, .leitura-caixa, .cartao-midia-capa) { border-color: transparent; }
+[data-od-versao="2.0"] .metrica { border-color: transparent; box-shadow: none; }
 [data-od-versao="2.0"] .cartao-atalho { background: var(--category-background, var(--container-primary-background)); box-shadow: none; color: var(--category-foreground, var(--container-primary-foreground)); }
 /* Hover e toque do cartão de categoria: a camada de estado (7.4) por cima do container; o fundo acima apagava a da 1.3. */
 @media (hover: hover) { [data-od-versao="2.0"] .cartao-atalho:not(:disabled, [aria-disabled="true"]):hover { background-image: linear-gradient(var(--state-hover), var(--state-hover)); } }
@@ -1947,23 +1955,31 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 [data-od-versao="2.0"] .chip-opcao, [data-od-versao="2.0"] .linha-item, [data-od-versao="2.0"] .preparo-cabeca { box-shadow: none; }
 /* Listas (8.5): itens de 48 px no padrão, título 16 e descrição 14. */
 [data-od-versao="2.0"] .linha-config { min-height: max(var(--alvo-toque), var(--altura-item-lista)); font: var(--type-body-lg); }
-[data-od-versao="2.0"] .linha-descricao { font: var(--type-body-md); }
+[data-od-versao="2.0"] .linha-descricao { font: var(--type-body-md-paragraph); }
+/* Item de duas linhas (2.0.6): 56 px em qualquer densidade; 24 + 21 não cabem nos 40 px da compacta. */
+[data-od-versao="2.0"] .linha-config:has(.linha-descricao) { min-height: max(var(--alvo-toque), 56px); }
 [data-od-versao="2.0"] .lista-config { border-color: transparent; }
 [data-od-versao="2.0"] .grupo-config-titulo, [data-od-versao="2.0"] .titulo-secao { font: var(--type-label-lg); }
 
 /* Sobreposições (8.6): superfície elevada, contorno translúcido e sombra; scrim de 56% (3.3). */
 /* Tudo o que flutua: superfície elevada, contorno de 1 px translúcido, fio de luz no topo e sombra em duas camadas. */
 [data-od-versao="2.0"] :is(.dialogo, dialog.folha-inferior, .resultado, .flutuante, .toast, .menu) { border: var(--divider-width) solid var(--border-overlay); }
-[data-od-versao="2.0"] .toast { font: var(--type-body-md); box-shadow: var(--shadow-medium), var(--shadow-highlight); }
+/* Snackbar (2.0.6): sombra alta, porque aparece sobre qualquer coisa, inclusive cartões; texto de parágrafo (14/21). */
+[data-od-versao="2.0"] .toast { font: var(--type-body-md-paragraph); box-shadow: var(--shadow-high), var(--shadow-highlight); }
 [data-od-versao="2.0"] .com-dica::after { font: var(--type-body-sm); border: 1px solid var(--border-overlay); box-shadow: var(--shadow-medium); }
 /* Dados e feedback (8.7) */
 [data-od-versao="2.0"] .aviso { border-width: 0; border-left: var(--border-width-emphasis) solid var(--a-cor); }
 [data-od-versao="2.0"] .aviso-titulo { color: var(--a-cor); }
 [data-od-versao="2.0"] .etiqueta { box-shadow: none; font: var(--type-label-md); }
-[data-od-versao="2.0"] .tabela th { background: var(--surface-container-high); font: var(--type-label-md); }
-[data-od-versao="2.0"] .tabela-envolucro { border-color: var(--border-subtle); }
+/* Tabela (2.0.6): cabeçalho em 14 px na padrão e na confortável (12 px só na compacta); envólucro sem contorno, a superfície separa. */
+[data-od-versao="2.0"] .tabela th { background: var(--surface-container-high); font: var(--type-label-lg); }
+[data-od-versao="2.0"][data-densidade="compacta"] .tabela th { font: var(--type-label-md); }
+[data-od-versao="2.0"] .tabela-envolucro { border-color: transparent; }
 [data-od-versao="2.0"] .progresso { box-shadow: none; height: 6px; }
-[data-od-versao="2.0"] .vazio { border-width: var(--border-width-subtle); }
+/* Estado vazio (2.0.6): espaço e ícone, sem tracejado; o tracejado fica para "solte o arquivo aqui". */
+[data-od-versao="2.0"] .vazio { border-color: transparent; }
+/* Bloco de código: é container-high, diferente da base e do container; a superfície separa, sem contorno. */
+[data-od-versao="2.0"] .bloco-codigo { border-color: transparent; }
 
 /* Movimento (6.1): sem confete nem efeito de mola; o resultado aparece com um esmaecer curto. */
 [data-od-versao="2.0"] .confete { display: none; }
@@ -1976,13 +1992,19 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
    Seletor de opção em lista (tamanho do tabuleiro, opções de folha): contorno de 2 px no acento, fundo neutro. */
 [data-od-versao="2.0"] .segmentado button[aria-pressed="true"], [data-od-versao="2.0"] .segmentado button[aria-selected="true"],
 [data-od-versao="2.0"] .segmentado > label > input:checked + span { background: var(--surface-elevated); color: var(--text-primary); box-shadow: var(--shadow-low), var(--shadow-highlight); font-weight: 600; }
-[data-od-versao="2.0"] .linha-config:is([aria-checked="true"], [aria-selected="true"]),
-[data-od-versao="2.0"] .menu-item[aria-checked="true"] { background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); border-radius: var(--raio-controle); }
+/* Item de menu marcado (2.0.6): só o ✓ em acento, sem contorno. O contorno ficava nos mesmos pixels do anel de foco para dentro,
+   e a troca acento → branco não chegava a 3:1 (WCAG 2.4.13). */
+[data-od-versao="2.0"] .menu-item[aria-checked="true"] { font-weight: 600; }
+[data-od-versao="2.0"] .linha-config:is([aria-checked="true"], [aria-selected="true"]) { background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); border-radius: var(--raio-controle); }
 [data-od-versao="2.0"] :is(.linha-config, .menu-item)[aria-checked="true"] > .icone:last-child,
 [data-od-versao="2.0"] .linha-config[aria-selected="true"] > .icone:last-child { color: var(--accent-primary-foreground); }
 /* Paginação: números sempre brancos; a página atual só muda o fundo, para o container da família. */
 [data-od-versao="2.0"] .paginacao .botao { --b-texto: var(--text-primary); }
 [data-od-versao="2.0"] .paginacao .botao[aria-current="page"] { --b-fundo: var(--container-primary-background); --b-texto: var(--text-primary); }
+
+/* ============ Leitura (5.4, revisão 2.0.6) ============
+   Espaço entre parágrafos de 1 em: com entrelinha de 1,5 dá 2,5 linhas de passo, acima de 1,5 × a entrelinha (WCAG 1.4.8). */
+[data-od-versao="2.0"] :is(.dialogo, .folha-inferior, .texto-editorial, .editorial-leitura) p + p { margin-top: 1em; }
 
 </style>
 <style data-origem="../v2/componentes-2.0.css">
@@ -2037,7 +2059,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 .calendar-head button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--text-primary); cursor: pointer; }
 .calendar-head button:hover { background: var(--state-hover); }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
-.calendar-grid .dow { padding: var(--space-1) 0; color: var(--text-tertiary); font: var(--type-label-sm); }
+.calendar-grid .dow { padding: var(--space-1) 0; color: var(--text-secondary); font: var(--type-label-md); }
 .calendar-grid button { aspect-ratio: 1; min-width: 36px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--text-primary); font: var(--type-body-md); font-variant-numeric: tabular-nums; cursor: pointer; }
 .calendar-grid button:hover { background: var(--state-hover); }
 .calendar-grid button[data-today] { box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); color: var(--accent-primary-foreground); font-weight: 600; }
@@ -2203,12 +2225,23 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 .route-saving { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--feedback-success-foreground); font: var(--type-label-md); }
 
 /* ---------- Gráficos comuns e métricas (22.6) ---------- */
+/* Partes encostadas (10.6, revisão 2.0.6): rosca e barra empilhada usam a ordem de cores da tabela, separador de 2 px na cor do
+   fundo e até 5 partes. O gráfico se adapta ao contêiner: legenda ao lado a partir de 360 px, embaixo abaixo disso. */
+.chart-card { container-type: inline-size; }
+.chart-split { display: grid; grid-template-columns: 1fr; gap: var(--space-4); align-items: center; justify-items: center; }
+.chart-split > svg { max-width: 160px; }
+.chart-split > .chart-legend { display: grid; justify-self: stretch; }
+@container (min-width: 360px) { .chart-split { grid-template-columns: auto 1fr; justify-items: start; } }
+.chart-stack { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-3); align-items: center; font: var(--type-body-sm); color: var(--text-secondary); }
+.chart-stack .bar { display: flex; gap: 2px; height: 24px; border-radius: var(--radius-sm); overflow: hidden; }
+.chart-stack .bar i { background: var(--c); min-width: 2px; }
+@container (max-width: 359px) { .chart-stack { grid-template-columns: 1fr; } .chart-stack > span { margin-top: var(--space-1); } }
 .chart-card { display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-container); align-content: start; }
 .chart-card header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
 .chart-card header strong { font: var(--type-title-sm); }
 .chart-card header small { color: var(--text-secondary); font: var(--type-body-sm); }
 .chart-card svg { display: block; width: 100%; height: auto; overflow: visible; }
-.chart-card svg text { fill: var(--text-secondary); font: 11px var(--font-family-sans); }
+.chart-card svg text { fill: var(--text-secondary); font: 12px var(--font-family-sans); } /* 12 px no mínimo (5.4): nada de 11 px em informação necessária */
 .chart-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; font: var(--type-body-sm); color: var(--text-secondary); }
 .chart-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
 .chart-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
@@ -2216,7 +2249,7 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 .chart-state { display: grid; place-items: center; gap: var(--space-2); min-height: 160px; padding: var(--space-4); text-align: center; color: var(--text-secondary); font: var(--type-body-sm); }
 .chart-state .icone { width: 28px; height: 28px; }
 .chart-state strong { color: var(--text-primary); font: var(--type-title-sm); }
-.heatmap { display: grid; grid-template-columns: auto repeat(var(--cols, 12), 1fr); gap: 3px; align-items: center; font: 11px var(--font-family-sans); color: var(--text-secondary); }
+.heatmap { display: grid; grid-template-columns: auto repeat(var(--cols, 12), 1fr); gap: 3px; align-items: center; font: 12px var(--font-family-sans); color: var(--text-secondary); }
 .heatmap i { aspect-ratio: 1; border-radius: 3px; background: var(--c); }
 .heat-scale { display: flex; align-items: center; gap: var(--space-2); font: var(--type-body-sm); color: var(--text-secondary); }
 .heat-scale span.bar { display: flex; height: 10px; flex: 0 1 140px; border-radius: 3px; overflow: hidden; }
@@ -2232,6 +2265,51 @@ a[target="_blank"].link-externo::after { content: " ↗"; font-size: 0.85em; }
 .metric-trend .spark { width: 100%; height: 32px; }
 .metric-trend .goal { display: grid; gap: 4px; font: var(--type-body-sm); color: var(--text-secondary); }
 .metric-trend[data-state="stale"] strong { color: var(--text-secondary); }
+
+/* ---------- Salvamento automático (22.3.1, revisão 2.0.6) ----------
+   É o mesmo indicador de sincronização (.sync-status), com os textos de salvar: "Salvando…", "Salvo", "Salvo no aparelho",
+   "Não salvou" com "Tentar de novo". Fica perto do título do que está sendo editado, nunca em diálogo. */
+.save-host { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.save-host h4 { margin: 0; font: var(--type-title-md); }
+
+/* ---------- Backup: exportar e importar (22.3.2) ---------- */
+.backup-panel { display: grid; gap: 0; border-radius: var(--radius-lg); background: var(--surface-container); overflow: hidden; }
+.backup-row { display: flex; align-items: center; gap: var(--space-3); min-height: 72px; padding: var(--space-3) var(--space-4); }
+.backup-row + .backup-row { border-top: var(--divider-width) solid var(--border-subtle); }
+.backup-row > .icone { flex: none; width: 24px; height: 24px; color: var(--accent-primary-foreground); }
+.backup-row .meta { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.backup-row .meta strong { font: var(--type-body-lg); font-weight: 500; }
+.backup-row .meta small { color: var(--text-secondary); font: var(--type-body-sm-paragraph); }
+.backup-row .botao { flex: none; }
+.backup-row[data-state="error"] .meta small { color: var(--feedback-error-foreground); }
+.backup-compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin: 0; }
+.backup-compare > div { display: grid; gap: 2px; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-container-high); }
+.backup-compare dt { color: var(--text-secondary); font: var(--type-label-md); }
+.backup-compare dd { margin: 0; font: var(--type-body-md-paragraph); }
+@container (max-width: 359px) { .backup-row { flex-wrap: wrap; } .backup-row .botao { margin-left: 36px; } }
+.backup-panel { container-type: inline-size; }
+
+/* ---------- Copiar e compartilhar (22.3.3) ----------
+   Copiar confirma no próprio botão ("Copiado" com ✓ por 2 s, anunciado); Compartilhar abre a folha do sistema e, sem ela, copia. */
+.share-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.copy-button[data-state="done"] { --b-texto: var(--feedback-success-foreground); }
+.copy-button[data-state="done"] .icone { color: var(--feedback-success-foreground); }
+.share-preview { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-container-high); color: var(--text-secondary); font: var(--type-body-md-paragraph); white-space: pre-line; }
+
+/* ---------- Primeira utilização (22.3.4, U22) ----------
+   Até 3 telas, "Pular" sempre visível, nada pedido aqui (nem permissão nem conta). A última tela termina em "Começar". */
+.onboarding { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-4); width: 100%; max-width: 360px; min-height: 440px; padding: var(--space-3) var(--space-6) var(--space-6); border-radius: var(--radius-xl); background: var(--surface-base); }
+.onboarding-top { display: flex; justify-content: flex-end; }
+.onboarding-page { display: grid; align-content: center; justify-items: center; gap: var(--space-3); text-align: center; }
+.onboarding-page .art { display: grid; place-items: center; width: 96px; height: 96px; margin-bottom: var(--space-2); border-radius: var(--radius-full); background: var(--container-primary-background); color: var(--accent-primary-foreground); }
+.onboarding-page .art .icone { width: 48px; height: 48px; }
+.onboarding-page h4 { margin: 0; font: var(--type-headline-sm); }
+.onboarding-page p { margin: 0; max-width: 32ch; color: var(--text-secondary); font: var(--type-body-lg); }
+.onboarding-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.onboarding-dots { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.onboarding-dots li { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--border-default); transition: width var(--motion-normal) var(--motion-easing); }
+.onboarding-dots li[aria-current="step"] { width: 24px; background: var(--accent-primary-foreground); }
+@media (prefers-reduced-motion: reduce) { .onboarding-dots li { transition: none; } }
 
 </style>
 <style data-origem="site.css">
@@ -2535,6 +2613,7 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
 .am-kit-estados figure { min-width: 0; }
 .am-kit-estados figcaption { font-size: 12px; font-weight: 500; color: var(--texto-2); }
 .am-kit-exemplo { display: grid; gap: var(--e-3); max-width: 420px; }
+.am-kit-exemplo .onboarding { box-shadow: inset 0 0 0 1px var(--border-default); } /* moldura da tela, só na amostra */
 .am-kit-lado { display: flex; flex-wrap: wrap; gap: var(--e-5); align-items: flex-start; max-width: none; }
 .am-kit-graficos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--e-4); }
 .am-kit-metricas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--e-3); }
@@ -2552,92 +2631,34 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
 .am-rota-folha .action-menu, .route-stop .action-menu { right: 0; }
 .route-stop[data-dragging] { z-index: 2; background: var(--surface-elevated); box-shadow: var(--shadow-high); border-radius: var(--radius-md); }
 
-/* ---------- Propostas (análise AAA): só ilustra docs/analise-aaa-2.0.md; cores fixas, classes pr-* ---------- */
-.pr-aviso { color: #FFD45A; }
-.pr-selo { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: #FFD45A; color: #181818; font: 600 12px/16px var(--font-family-sans, sans-serif); justify-self: start; }
-.pr-selo-atual { background: #404040; color: #F4F4F4; }
-.pr-nota { display: block; color: #C7C7C7; font: 400 12px/16px var(--font-family-sans, sans-serif); }
-.pr-ok { color: #5AD477; } .pr-meio { color: #FFD45A; } .pr-falha { color: #FF6478; }
-.pr-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
-.pr-tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
-.pr-lado { display: grid; gap: 8px; align-content: start; padding: 12px; border-radius: 12px; border: 1px dashed #5A5A5A; }
+/* ---------- Propostas em aberto (análise AAA): só dentro de #propostas-aaa, classes pr-* ---------- */
+.pr-aviso { color: var(--feedback-warning-foreground); }
+.pr-selo { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--feedback-warning-foreground); color: #181818; font: 600 12px/16px var(--font-family-sans, sans-serif); justify-self: start; }
+.pr-selo-atual { background: var(--surface-elevated); color: var(--text-primary); }
+.pr-nota { display: block; color: var(--text-secondary); font: 400 12px/16px var(--font-family-sans, sans-serif); }
+.pr-ok { color: var(--feedback-success-foreground); } .pr-meio { color: var(--feedback-warning-foreground); } .pr-falha { color: var(--feedback-error-foreground); }
+.pr-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.pr-lado { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 12px; border-radius: 12px; border: 1px dashed #5A5A5A; }
 .pr-lado > strong { font: 600 14px/20px var(--font-family-sans, sans-serif); }
-/* 1 */
-.pr-tab-botoes { display: grid; grid-template-columns: 120px repeat(3, minmax(170px, 1fr)); gap: 10px 16px; align-items: center; overflow-x: auto; }
-.pr-cab { font: 500 12px/16px var(--font-family-sans, sans-serif); color: #C7C7C7; }
+.pr-tela { display: grid; gap: 16px; padding: 16px; border-radius: 12px; background: var(--surface-base); }
+.pr-dialogo-parado { position: static; display: grid; gap: var(--space-3); width: 100%; max-width: 420px; margin: 0; transform: none; animation: none; }
+.pr-dialogo-parado h2, .pr-dialogo-parado p { margin: 0; }
+.pr-dialogo-parado .grupo-acoes { justify-content: flex-end; }
+.pr-rodape { justify-content: flex-end; flex-wrap: wrap; }
+/* O que está em discussão: o rótulo dos botões preenchidos em 19 px/700 (16 px/600 na compacta). */
+#propostas-aaa .pr-grande .botao-primario:not(.botao-icone) { font: 700 19px/24px var(--font-family-sans); }
+#propostas-aaa [data-pr-d="compacta"] .pr-grande .botao-primario:not(.botao-icone) { font: 600 16px/20px var(--font-family-sans); }
+#propostas-aaa [data-pr-d="compacta"] .botao { min-height: 32px; }
+#propostas-aaa [data-pr-d="confortavel"] .botao { min-height: 48px; }
+#propostas-aaa [data-pr-d="compacta"] .botao-icone { width: 32px; }
+#propostas-aaa [data-pr-d="confortavel"] .botao-icone { width: 48px; }
+.pr-tab-botoes { display: grid; grid-template-columns: 130px repeat(2, minmax(150px, 1fr)); gap: 10px 16px; align-items: center; overflow-x: auto; }
+.pr-cab { font: 500 12px/16px var(--font-family-sans, sans-serif); color: var(--text-secondary); }
 .pr-rot { font: 600 14px/20px var(--font-family-sans, sans-serif); }
 .pr-cel { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-.pr-opcao { display: grid; gap: 2px; }
-.pr-botao { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 8px; color: #FFFFFF; font: 500 14px/20px var(--font-family-sans, sans-serif); white-space: nowrap; }
-.pr-botao.pr-grande { min-height: 44px; font: 700 19px/24px var(--font-family-sans, sans-serif); padding: 0 18px; }
-/* 2 */
-.pr-menu { display: grid; gap: 2px; width: 230px; padding: 6px; border-radius: 12px; background: #404040; }
-.pr-menu-item { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 8px; color: #F4F4F4; font: 400 14px/20px var(--font-family-sans, sans-serif); }
-.pr-marcado { box-shadow: inset 0 0 0 2px #FF996B; }
-.pr-focado { outline: 2px solid #FFFFFF; outline-offset: -2px; }
-.pr-check { display: inline-grid; place-items: center; width: 18px; font-style: normal; color: #FF996B; font-weight: 700; }
-/* 3 */
-.pr-tela { display: grid; gap: 16px; padding: 16px; border-radius: 12px; background: #181818; color: #F4F4F4; font: 400 14px/20px var(--font-family-sans, sans-serif); }
-.pr-card { display: grid; gap: 4px; padding: 16px; border-radius: 12px; background: #2A2A2A; }
-.pr-card span, .pr-linha span:last-child { color: #C7C7C7; }
-.pr-tabela-env { border-radius: 12px; background: #2A2A2A; overflow: hidden; }
-.pr-linha { display: flex; justify-content: space-between; padding: 10px 16px; }
-.pr-linha + .pr-linha { border-top: 1px solid #3B3B3B; }
-.pr-th { background: #343434; font-weight: 500; }
-.pr-vazio { display: grid; place-items: center; min-height: 72px; border-radius: 12px; color: #C7C7C7; }
-.pr-b-atual .pr-card { border: 1px solid #3B3B3B; box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 2px 6px rgb(0 0 0 / .32); }
-.pr-b-atual .pr-tabela-env { border: 2px solid #3B3B3B; }
-.pr-b-atual .pr-linha + .pr-linha { border-top-width: 2px; }
-.pr-b-atual .pr-vazio { border: 2px dashed #7A7A7A; }
-.pr-b-proposta { gap: 24px; }
-.pr-b-proposta .pr-vazio { background: transparent; }
-/* 4 e 9 */
-.pr-sob { display: grid; gap: 10px; }
-.pr-mock { position: relative; display: grid; gap: 8px; align-content: start; height: 220px; padding: 12px; border-radius: 12px; background: var(--b); color: #F4F4F4; overflow: hidden; font: 400 13px/18px var(--font-family-sans, sans-serif); }
-.pr-mcard { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--c); }
-.pr-mcard span { color: #C7C7C7; }
-.pr-mbotao { justify-self: stretch; text-align: center; padding: 8px 14px; border-radius: 8px; background: #F56819; color: #fff; font-weight: 600; }
-.pr-scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .56); }
-.pr-dialogo { position: absolute; left: 32px; right: 32px; top: 100px; display: grid; gap: 6px; padding: 14px; border-radius: 16px; background: var(--e); border: 1px solid var(--o); box-shadow: 0 4px 8px rgb(0 0 0 / .45), 0 16px 32px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .06); }
-.pr-dialogo span { color: #C7C7C7; }
-.pr-dacoes { display: flex; justify-content: flex-end; gap: 16px; font-weight: 600; color: #FF996B; }
-.pr-dperigo { color: #FF6478; }
-.pr-mcard-menu { position: relative; overflow: visible; }
-.pr-menu-flut { position: absolute; right: 8px; top: 30px; z-index: 2; display: grid; min-width: 120px; padding: 4px; border-radius: 10px; background: var(--e); border: 1px solid var(--o); box-shadow: 0 2px 4px rgb(0 0 0 / .4), 0 8px 16px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .06); }
-.pr-menu-flut span { padding: 6px 10px; }
-.pr-snack { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; border-radius: 10px; background: var(--e); border: 1px solid var(--o); box-shadow: 0 2px 4px rgb(0 0 0 / .4), 0 8px 16px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .06); }
-.pr-snack b { float: right; color: #FF996B; }
-.pr-snack-alta { box-shadow: 0 4px 8px rgb(0 0 0 / .45), 0 16px 32px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .06); }
-/* 5 */
-.pr-cvd-rot { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.pr-graf { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 12px; border-radius: 12px; background: #2A2A2A; }
-.pr-rosca { width: 140px; height: 140px; }
-.pr-empilhada { width: 220px; height: 110px; }
-.pr-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font: 400 12px/16px var(--font-family-sans, sans-serif); color: #C7C7C7; }
-.pr-legenda i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
-.pr-legenda b { color: #F4F4F4; }
-/* 8 */
-.pr-dens { background: #181818; }
-.pr-tabela { width: 100%; border-collapse: collapse; background: #2A2A2A; border-radius: 12px; overflow: hidden; color: #F4F4F4; font-variant-numeric: tabular-nums; }
-.pr-tabela th, .pr-tabela td { text-align: left; padding: 0 12px; border-bottom: 1px solid #3B3B3B; }
-.pr-tabela .n { text-align: right; }
-.pr-tabela tr:last-child td { border-bottom: 0; }
-.pr-tab-atual th { background: #343434; font: 500 12px/16px var(--font-family-sans, sans-serif); }
-.pr-tab-atual td { font: 400 14px/20px var(--font-family-sans, sans-serif); }
-.pr-tab-atual td.meta { color: #ADADAD; font-size: 12px; }
-.pr-tab-proposta th { background: #343434; font: 500 14px/20px var(--font-family-sans, sans-serif); }
-.pr-tab-proposta td { font: 400 14px/20px var(--font-family-sans, sans-serif); }
-.pr-tab-proposta td.meta { color: #C7C7C7; }
-[data-pr-d="compacta"] .pr-tabela :is(th, td) { height: 36px; }
-[data-pr-d="compacta"] .pr-tab-proposta th { font-size: 12px; line-height: 16px; }
-[data-pr-d="padrao"] .pr-tabela :is(th, td) { height: 44px; }
-[data-pr-d="confortavel"] .pr-tabela :is(th, td) { height: 52px; }
-.pr-par-texto { margin: 0; color: #C7C7C7; }
-.pr-txt-atual { font: 400 14px/20px var(--font-family-sans, sans-serif); }
-.pr-txt-atual + .pr-txt-atual { margin-top: 4px; }
-.pr-txt-proposta { font: 400 14px/21px var(--font-family-sans, sans-serif); max-width: 66ch; }
-.pr-txt-proposta + .pr-txt-proposta { margin-top: 14px; }
-.pr-dens .pr-tabela { margin-bottom: 12px; }
+/* Opção B do erro em superfície elevada: faixa com fundo de erro, ícone na cor de erro e texto principal. */
+.pr-faixa-erro { display: flex; gap: var(--space-2); align-items: flex-start; margin-top: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--feedback-error-background); color: var(--text-primary); font: var(--type-body-sm-paragraph); }
+.pr-faixa-erro .icone { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--feedback-error-foreground); }
 
 </style>
 <script data-origem="../scripts/open-design.js">
@@ -3150,7 +3171,7 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
     </div>
     <span class="am-aviso-versao so-v2">A 2.0 só tem o tema escuro.</span>
     <label class="am-controle escolha" title="Decisão pendente: no padrão nada se move ao pressionar"><input type="checkbox" class="interruptor" id="am-toque"><span>Toque que afunda</span></label>
-    <label class="am-controle escolha so-v2" title="surface.base em preto (#000000)"><input type="checkbox" class="interruptor" id="am-oled"><span>Base OLED</span></label>
+    <label class="am-controle escolha so-v2" title="Escala OLED: base #000000, container #151515, alto #1F1F1F, elevado #2E2E2E"><input type="checkbox" class="interruptor" id="am-oled"><span>Base OLED</span></label>
   </div>
 </header>
 
@@ -3195,7 +3216,7 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
         </div>
         <h4 class="am-sub">Foco</h4>
         <p class="so-atual">Halo de 3 px na cor do foco (a primária) a 55%, colado ao controle, só na navegação por teclado.</p>
-        <p class="so-v2">Anel branco de 2 px, afastado 2 px do controle. O vão mostra o fundo, então o anel nunca encosta na cor do controle e funciona igual em qualquer família, por cima de erro e de seleção. Em listas, menus, abas e tabelas o anel fica para dentro, para não ser cortado.</p>
+        <p class="so-v2">Anel branco de 2 px, afastado 2 px do controle. O vão mostra o fundo, então o anel nunca encosta na cor do controle e funciona igual em qualquer família, por cima de erro e de seleção. Em listas, menus, abas e tabelas o anel fica para dentro, encostado na borda do item, para não ser cortado. Os dois passam no AAA (WCAG 2.4.13).</p>
         <div class="am-linha">
           <button class="botao botao-primario f-foco" type="button">Primário com foco</button>
           <button class="botao f-foco" type="button">Secundário com foco</button>
@@ -3777,84 +3798,86 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
         </div>
       </div>
 
-      <div class="am-secao" id="kit-propostas">
-        <h3>Ainda não implementados (prioridade média e baixa)</h3>
-        <p>Estes itens estão propostos nas seções 22.3 e 22.4 da especificação e esperam decisão: tabela editável, inventário com código de barras, histórico com desfazer, cronômetro e temporizador, contador grande por jogador, resultado de cálculo copiável, primeira utilização, importar e exportar (backup), compartilhar, salvamento automático com indicador, metas com anel, leitura de código QR, entrada por expressão (2,5 × 3), seletor de jogador e cor, lembretes, assinatura e desenho livre.</p>
+      <div class="am-secao" id="kit-salvar">
+        <h3>Salvamento automático <span class="am-regra" title="U1: mostre o que está acontecendo; o app salva sozinho e diz que salvou, sem interromper (U27).">U1</span><span class="am-regra" title="U10: se não salvou, diz por quê e oferece tentar de novo.">U10</span></h3>
+        <p>O app salva a cada mudança e diz isso perto do título do que está sendo editado. É o mesmo indicador de sincronização, com os textos de salvar. "Salvo" fica visível; erro nunca some sozinho. Sem botão Salvar, a pessoa não precisa lembrar de nada. <span class="am-usado">Serve a: qualquer app que edita algo, como o Assistente de Tabuleiro (partida), formulários longos, anotações e orçamentos.</span></p>
+        <div class="am-kit-estados">
+          <figure><figcaption>Salvando</figcaption><span class="sync-status" data-state="busy"><svg class="icone" data-i="refresh"></svg>Salvando…</span></figure>
+          <figure><figcaption>Salvo</figcaption><span class="sync-status" data-state="ok"><svg class="icone" data-i="check"></svg>Salvo</span></figure>
+          <figure><figcaption>Sem internet</figcaption><span class="sync-status" data-state="ok"><svg class="icone" data-i="device-mobile"></svg>Salvo no aparelho</span></figure>
+          <figure><figcaption>Erro</figcaption><span class="sync-status" data-state="error"><svg class="icone" data-i="alert-triangle"></svg>Não salvou<button class="botao botao-terciario" type="button">Tentar de novo</button></span></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: anotação da partida</h4>
+        <div class="am-kit-exemplo" id="kx-salvar" style="max-width:460px">
+          <div class="save-host"><h4>Partida de sábado</h4><span class="sync-status" data-state="ok" id="kx-s-status" role="status"><svg class="icone" data-i="check"></svg>Salvo</span></div>
+          <div class="campo" style="margin:0"><label for="kx-s-texto">Anotações</label><textarea class="area-texto" id="kx-s-texto" rows="3">Ana começou. Bruno ficou com o banco.</textarea></div>
+          <label class="escolha"><input type="checkbox" class="interruptor" id="kx-s-falha"><span>Simular falha ao salvar</span></label>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-backup">
+        <h3>Backup: exportar e importar <span class="am-regra" title="U4: o que não dá para desfazer pede confirmação e diz o que vai mudar.">U4</span><span class="am-regra" title="U10: arquivo errado explica o problema e não apaga nada.">U10</span></h3>
+        <p>Apps sem conta precisam de um jeito de trocar de celular sem perder nada. Exportar gera um arquivo com nome e data; importar mostra o que o arquivo tem antes de substituir e só troca depois da confirmação. Um arquivo de outro app ou corrompido não apaga nada. <span class="am-usado">Serve a: todos os apps que funcionam sem internet e sem conta, como o Assistente de Tabuleiro, os Minijogos, finanças e estoque.</span></p>
+        <div class="am-kit-exemplo" id="kx-backup" style="max-width:520px">
+          <div class="backup-panel">
+            <div class="backup-row" id="kx-b-exp"><svg class="icone" data-i="database-export"></svg><span class="meta"><strong>Exportar dados</strong><small id="kx-b-exp-txt">Último backup: 2 de dezembro</small></span><button class="botao" type="button" id="kx-b-exp-btn">Exportar</button></div>
+            <div class="backup-row" id="kx-b-imp"><svg class="icone" data-i="database-import"></svg><span class="meta"><strong>Importar backup</strong><small id="kx-b-imp-txt">Substitui os dados deste aparelho pelos do arquivo</small></span><button class="botao" type="button" id="kx-b-imp-btn">Escolher arquivo</button></div>
+          </div>
+          <div class="aviso" data-tipo="aviso" id="kx-b-conf" hidden><svg class="icone" data-i="alert-triangle"></svg><div class="pilha" style="gap:var(--space-3)"><p class="aviso-titulo">Substituir os dados deste aparelho?</p>
+            <dl class="backup-compare"><div><dt>Neste aparelho</dt><dd>42 partidas<br>até 10 de dezembro</dd></div><div><dt>No arquivo</dt><dd>57 partidas<br>até 2 de dezembro</dd></div></dl>
+            <p style="margin:0">As 3 partidas depois de 2 de dezembro vão sumir. Exporte antes, se quiser guardá-las.</p>
+            <div class="grupo-acoes"><button class="botao" type="button" id="kx-b-cancelar">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button" id="kx-b-substituir">Substituir</button></div></div></div>
+          <div class="segmentado" role="group" aria-label="Arquivo escolhido no exemplo" id="kx-b-arquivo"><button type="button" data-f="ok" aria-pressed="true">Arquivo certo</button><button type="button" data-f="erro">Arquivo de outro app</button></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-compartilhar">
+        <h3>Copiar e compartilhar <span class="am-regra" title="U19: resposta proporcional; copiar confirma no próprio botão, sem snackbar.">U19</span><span class="am-regra" title="U5: usa a folha de compartilhar do sistema, que a pessoa já conhece.">U5</span></h3>
+        <p>Mandar o resultado para outra pessoa é o fim de muitos fluxos. Copiar confirma no próprio botão por 2 segundos, sem snackbar. Compartilhar abre a folha do sistema; onde ela não existe, copia e avisa. O texto sai pronto para colar numa conversa, com unidade e contexto. <span class="am-usado">Serve a: Ferramentas (resultado de cálculo), apoio ao trabalho (orçamento), rotas (endereço), Minijogos (recorde).</span></p>
+        <div class="am-kit-estados">
+          <figure><figcaption>Repouso</figcaption><div class="share-actions"><button class="botao copy-button" type="button"><svg class="icone" data-i="copy"></svg>Copiar</button><button class="botao" type="button"><svg class="icone" data-i="share"></svg>Compartilhar</button></div></figure>
+          <figure><figcaption>Copiado</figcaption><div class="share-actions"><button class="botao copy-button" type="button" data-state="done"><svg class="icone" data-i="check"></svg>Copiado</button><button class="botao" type="button"><svg class="icone" data-i="share"></svg>Compartilhar</button></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: área do piso</h4>
+        <div class="am-kit-exemplo" id="kx-share" style="max-width:420px">
+          <div class="result-line"><span>Área</span><strong>23,12 m²</strong></div>
+          <p class="share-preview" id="kx-sh-texto">Área do piso: 23,12 m²
+3,40 m × 6,80 m
+Com 10% de sobra: 25,43 m²</p>
+          <div class="share-actions"><button class="botao copy-button" type="button" id="kx-sh-copiar" aria-live="polite"><svg class="icone" data-i="copy"></svg><span>Copiar</span></button><button class="botao" type="button" id="kx-sh-comp"><svg class="icone" data-i="share"></svg>Compartilhar</button></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-primeiro">
+        <h3>Primeira utilização <span class="am-regra" title="U22: o app funciona sem permissão e sem conta; nada é pedido ao abrir.">U22</span><span class="am-regra" title="U32: Pular sempre visível; nada de insistir.">U32</span></h3>
+        <p>Até 3 telas, só na primeira vez, com "Pular" sempre visível. Cada tela diz uma coisa que a pessoa ganha, não lista funções. Nada é pedido aqui: permissão só quando a função for usada, conta só se o app precisar. A última tela termina em "Começar" e leva ao app, não a um formulário. <span class="am-usado">Serve a: todos os apps novos.</span></p>
+        <div class="am-kit-exemplo" id="kx-onb" style="max-width:360px"></div>
+      </div>
+
+      <div class="am-secao" id="kit-projetos">
+        <h3>Ficam para cada projeto</h3>
+        <p>O sistema só guarda o que se repete entre apps. Estes itens foram avaliados e ficam no projeto que precisar deles, montados com os componentes que já existem: tabela editável, leitura de código QR e de barras, cronômetro e temporizador, contador grande por jogador, histórico com desfazer, entrada por expressão, metas com anel de progresso, seletor de jogador e cor, lembretes, assinatura, player de áudio e widget da tela inicial. Se um deles aparecer em dois apps, ele sobe para o sistema.</p>
       </div>
     </section>
 
-    <!-- ====================================================== PROPOSTAS AAA (só na visão 2.0; não muda a 2.0) -->
+    <!-- ====================================================== PROPOSTAS (só na visão 2.0; não muda a 2.0) -->
     <section class="am-capitulo so-v2i pr-capitulo" id="propostas-aaa">
-      <h2>Propostas (análise AAA)</h2>
-      <p class="am-intro"><strong class="pr-aviso">Proposta: não faz parte da 2.0.</strong> Este capítulo ilustra <code>docs/analise-aaa-2.0.md</code>. Usa cores fixas, só daqui, e não muda nenhum componente da 2.0 nem da 1.3. Em cada exemplo, o selo <span class="pr-selo pr-selo-atual">2.0 atual</span> marca o que existe hoje e <span class="pr-selo">Proposta</span>, a sugestão.</p>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <filter id="pr-f-protan"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
-        <filter id="pr-f-deutan"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
-        <filter id="pr-f-tritan"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
-      </svg>
+      <h2>Propostas em aberto</h2>
+      <p class="am-intro"><strong class="pr-aviso">Proposta: ainda não faz parte da 2.0.</strong> Duas decisões da análise AAA (<code>docs/analise-aaa-2.0.md</code>) esperam você ver antes. Os exemplos usam os componentes reais da 2.0 e mudam só o que está em discussão, dentro deste capítulo. Os outros itens da análise já foram aplicados na 2.0.6.</p>
 
       <div class="am-secao" id="pr-acao">
-        <h3>1. Texto branco nas cores de ação</h3>
-        <p>Nove famílias ficam logo acima de 4,5:1. Com o rótulo em 19 px/700, que conta como texto grande, passam no AAA sem mudar a cor. Orange, Teal e Gold precisam de algum ajuste; a coluna da direita mostra o menor ajuste possível e o seguinte. O contraste de cada botão é medido nesta página.</p>
+        <h3>Texto dos botões preenchidos: 14 px/600 ou 19 px/700</h3>
+        <p>Com 19 px em negrito, o rótulo conta como texto grande. Aí o branco precisa de 4,5:1 para o AAA, e nove famílias já passam sem mudar a cor. Laranja, Verde-petróleo e Dourado, já com os tons novos, passam no AA. O contraste de cada botão é medido nesta página. Troque a densidade para ver os botões de 32, 40 e 48 px.</p>
+        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-4)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
+        <div id="pr-contexto" data-pr-d="padrao"></div>
+        <h4 class="am-sub">As doze famílias</h4>
         <div id="pr-botoes"></div>
       </div>
 
-      <div class="am-secao" id="pr-foco">
-        <h3>2. Foco</h3>
-        <p>O anel atual passa no AAA (2.4.13) nas duas variantes: 2 px para fora, afastado 2 px, e 2 px para dentro, encostado na borda (−2 px). Não há o que mudar no anel. O único caso que falha é o item de menu marcado: a borda de acento e o anel ocupam os mesmos pixels, e a troca acento → branco fica abaixo de 3:1.</p>
-        <div class="pr-par">
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Item marcado com borda de acento, com foco</strong><div class="pr-menu"><span class="pr-menu-item">Ordenar por nome</span><span class="pr-menu-item pr-marcado pr-focado">Ordenar por data</span><span class="pr-menu-item">Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: acento → branco = 2,1:1 (falha)</small></div>
-          <div class="pr-lado"><span class="pr-selo">Proposta</span><strong>Item marcado com ✓, com foco</strong><div class="pr-menu"><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por nome</span><span class="pr-menu-item pr-focado"><i class="pr-check">✓</i>Ordenar por data</span><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: elevado → branco = 10,4:1</small></div>
-        </div>
-      </div>
-
-      <div class="am-secao" id="pr-bordas">
-        <h3>3. Bordas: quando contornar</h3>
-        <p>A mesma tela nas duas regras. À esquerda, como a 2.0 faz hoje: contorno de 2 px em tabela e capa, contorno com sombra no cartão informativo e estado vazio tracejado. À direita, a separação vem do espaço e da superfície. O contorno fica para controles e para o que flutua.</p>
-        <div class="pr-par">
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><div class="pr-tela pr-b-atual">
-            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
-            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
-            <div class="pr-vazio">Nenhum alerta hoje</div>
-          </div></div>
-          <div class="pr-lado"><span class="pr-selo">Proposta</span><div class="pr-tela pr-b-proposta">
-            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
-            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
-            <div class="pr-vazio">Nenhum alerta hoje</div>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="am-secao" id="pr-sobreposicoes">
-        <h3>4 e 9. Scrim, sombras e camadas do OLED</h3>
-        <p>As mesmas três sobreposições no fundo padrão, no OLED atual e no OLED proposto: diálogo sobre scrim (com um botão laranja atrás), menu sobre um cartão e snackbar. Repare no OLED atual: o salto do preto para os cartões e para o menu. Repare também no laranja atrás do diálogo, que tem a mesma luminância do diálogo.</p>
-        <div class="pr-tres">
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">Padrão (2.0)</span><small class="pr-nota">base #181818 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">OLED atual (2.0)</span><small class="pr-nota">base #000 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#000000;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
-          <div class="pr-lado"><span class="pr-selo">OLED proposto</span><small class="pr-nota">base #000 · container #151515 · alto #1F1F1F · elevado #2E2E2E · contorno 16%</small><div class="pr-sob" style="--b:#000000;--c:#151515;--e:#2E2E2E;--o:rgb(255 255 255 / .16)"></div></div>
-        </div>
-        <div class="pr-par" style="margin-top:var(--space-4)">
-          <div class="pr-lado"><span class="pr-selo">Proposta para o padrão</span><small class="pr-nota">contorno do que flutua a 12% e snackbar com sombra alta</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .12)" data-pr-snack-alta></div></div>
-        </div>
-      </div>
-
-      <div class="am-secao" id="pr-graficos-sec">
-        <h3>5. Partes encostadas: rosca e barra empilhada</h3>
-        <p>Mesmas cores, outra ordem e um separador de 2 px. Troque a visão para simular os três tipos de daltonismo (Machado, 2009). Na ordem numérica, as séries 4 e 5 ficam vizinhas e quase iguais na tritanopia.</p>
-        <label class="pr-cvd-rot">Visão: <select class="selecao" id="pr-cvd" style="width:auto"><option value="">Normal</option><option value="protan">Protanopia</option><option value="deutan">Deuteranopia</option><option value="tritan">Tritanopia</option></select></label>
-        <div id="pr-graficos"></div>
-      </div>
-
-      <div class="am-secao" id="pr-densidade-sec">
-        <h3>8. Tela densa: tabela e parágrafo</h3>
-        <p>A mesma informação nas duas regras. Troque a densidade para ver que o texto não diminui; só os espaços mudam.</p>
-        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-3)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
-        <div id="pr-densidade" data-pr-d="padrao"></div>
-      </div>
-
-      <div class="am-secao" id="pr-texto">
-        <h3>6 e 7. Tamanho de tela e combinação de estados</h3>
-        <p>Estas duas propostas estão só no documento: as tabelas do que decide a estrutura (largura, altura, ponteiro, dobra; orientação não decide sozinha), do que muda em cada classe de janela e a matriz de estados com a ordem das camadas. Viram exemplos no site depois que forem aprovadas.</p>
+      <div class="am-secao" id="pr-erro">
+        <h3>Erro dentro de diálogos, menus e folhas</h3>
+        <p>Sobre a superfície elevada, o vermelho de erro fica em 3,6:1 e não chega aos 4,5:1 do AA. Duas saídas: um vermelho mais claro só nessas superfícies, ou a mensagem numa faixa de erro com o texto em branco. Na faixa, o ícone e a cor marcam o erro, e o texto fica com o contraste do texto principal.</p>
+        <div class="pr-par" id="pr-erro-amostras"></div>
       </div>
     </section>
 
@@ -4256,15 +4279,18 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
           <tr><td>Controles de seleção</td><td>Decidido (2.0.2)</td><td>chip e cartão com fundo; segmentado só cinza; seletor de opção com contorno</td><td><a href="#selecao-variantes">Seleção</a></td></tr>
           <tr><td>Containers das famílias</td><td><span class="am-novo">Revisado (2.0.2)</span></td><td>mais claros e suaves (L* 31 a 37), base no Material 3; Laranja com o container da 1.3</td><td><a href="#cores">Famílias</a></td></tr>
           <tr><td>Paginação</td><td>Decidido (2.0.2)</td><td>números brancos; só o fundo da página atual muda</td><td><a href="#navegacao">Navegação</a></td></tr>
-          <tr><td>Base OLED</td><td>Opção (2.0.2)</td><td>surface.base #000000 com data-superficie="oled"</td><td>chave no topo</td></tr>
-          <tr><td>Foco</td><td><span class="am-novo">Revisado</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas</td><td><a href="#texto-bordas">Foco</a></td></tr>
+          <tr><td>OLED</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>escala própria: #000000, #151515, #1F1F1F, #2E2E2E; contorno do que flutua a 16%</td><td>chave no topo</td></tr>
+          <tr><td>Cores de ação</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>Laranja #E85D02, Verde-petróleo #01A796, Dourado #AC821F: branco acima de 3:1 (AA em texto grande)</td><td><a href="#cores">Famílias</a></td></tr>
+          <tr><td>Contornos</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>contêiner separado pela superfície, sem contorno nem sombra; 2 px só em controles</td><td><a href="#texto-bordas">Bordas</a></td></tr>
+          <tr><td>Leitura</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>parágrafo 14/21 e 12/18; cabeçalho de tabela em 14 px; nada de 11 px</td><td><a href="#tipografia">Tipografia</a></td></tr>
+          <tr><td>Foco</td><td><span class="am-novo">Confirmado (2.0.6)</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas, encostado na borda; os dois passam no AAA (2.4.13)</td><td><a href="#texto-bordas">Foco</a></td></tr>
           <tr><td>Texto desabilitado</td><td><span class="am-novo">Revisado</span></td><td>38% do texto, fundo neutro de 12%, sem borda nem cor</td><td><a href="#botoes">Botões</a>, <a href="#campos">Campos</a></td></tr>
           <tr><td>Superfícies</td><td><span class="am-novo">Revisado</span></td><td>#181818, #2A2A2A, #343434 (novo), #404040; barras em container; base OLED opcional</td><td><a href="#superficies">Superfícies</a></td></tr>
           <tr><td>Bordas e divisores</td><td><span class="am-novo">Revisado</span></td><td>#3B3B3B, #525252, #7A7A7A (controle, 3:1), #9E9E9E</td><td><a href="#texto-bordas">Bordas</a></td></tr>
           <tr><td>Sombras</td><td><span class="am-novo">Revisado</span></td><td>duas camadas, 32 a 50% de preto, fio de luz no topo</td><td><a href="#sombras">Sombras</a></td></tr>
           <tr><td>Setas e botões de ícone</td><td><span class="am-novo">Revisado</span></td><td>brancos; acento só no hover e no ativo</td><td><a href="#botoes">Botões</a>, celulares</td></tr>
           <tr><td>Scrim</td><td><span class="am-novo">Revisado</span></td><td>preto a 56%</td><td><a href="#sobreposicoes">Sobreposições</a></td></tr>
-          <tr><td>Paletas de gráficos</td><td><span class="am-novo">Revisado</span></td><td>5 cores clareadas para 3:1 sobre o container</td><td><a href="#graficos-cores">Gráficos</a></td></tr>
+          <tr><td>Paletas de gráficos</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>cores mantidas; ordem própria para partes encostadas, separador de 2 px, até 5 partes</td><td><a href="#graficos-cores">Gráficos</a></td></tr>
           <tr><td>Estados combinados</td><td><span class="am-novo">Revisado</span></td><td>desabilitado &gt; erro &gt; foco &gt; selecionado &gt; pressionado &gt; hover</td><td><a href="#componentes">Componentes</a></td></tr>
           <tr><td>Movimento</td><td><span class="am-novo">Revisado</span></td><td>120/160/220/300 ms, saída mais curta, só esmaecer com movimento reduzido</td><td>—</td></tr>
           <tr><td>Breakpoints e grades</td><td><span class="am-novo">Revisado</span></td><td>600, 840, 1200 e 1600 px; 4, 8 e 12 colunas</td><td>—</td></tr>
@@ -4300,7 +4326,7 @@ main.am-principal { padding: var(--e-5) 0 var(--e-8); min-width: 0; }
 </div>
 <script data-origem="icones.js">
 /* Ícones Tabler (MIT, Paweł Kuna) usados no site de amostra. Gerado de icones/tabler/outline por scripts/gerar-icones-site.py. */
-window.AM_ICONES = {"abc":"<path d=\"M3 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M3 13h4\" /> <path d=\"M10 8v6a2 2 0 1 0 4 0v-1a2 2 0 1 0 -4 0v1\" /> <path d=\"M20.732 12a2 2 0 0 0 -3.732 1v1a2 2 0 0 0 3.726 1.01\" />","activity":"<path d=\"M3 12h4l3 8l4 -16l3 8h4\" />","adjustments-horizontal":"<path d=\"M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 6l8 0\" /> <path d=\"M16 6l4 0\" /> <path d=\"M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 12l2 0\" /> <path d=\"M10 12l10 0\" /> <path d=\"M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 18l11 0\" /> <path d=\"M19 18l1 0\" />","alert-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","archive":"<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-down":"<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />","arrow-down-left":"<path d=\"M17 7l-10 10\" /> <path d=\"M16 17l-9 0l0 -9\" />","arrow-down-right":"<path d=\"M7 7l10 10\" /> <path d=\"M17 8l0 9l-9 0\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","arrow-right":"<path d=\"M5 12l14 0\" /> <path d=\"M13 18l6 -6\" /> <path d=\"M13 6l6 6\" />","arrow-up":"<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />","arrow-up-right":"<path d=\"M17 7l-10 10\" /> <path d=\"M8 7l9 0l0 9\" />","arrows-move":"<path d=\"M18 9l3 3l-3 3\" /> <path d=\"M15 12h6\" /> <path d=\"M6 9l-3 3l3 3\" /> <path d=\"M3 12h6\" /> <path d=\"M9 18l3 3l3 -3\" /> <path d=\"M12 15v6\" /> <path d=\"M15 6l-3 -3l-3 3\" /> <path d=\"M12 3v6\" />","battery-3":"<path d=\"M6 7h11a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2\" /> <path d=\"M7 10l0 4\" /> <path d=\"M10 10l0 4\" /> <path d=\"M13 10l0 4\" />","bell":"<path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\" /> <path d=\"M9 17v1a3 3 0 0 0 6 0v-1\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","bolt-off":"<path d=\"M3 3l18 18\" /> <path d=\"M15.212 15.21l-4.212 5.79v-7h-6l3.79 -5.21m1.685 -2.32l2.525 -3.47v6m1 1h5l-2.104 2.893\" />","bomb":"<path d=\"M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0l.001 .001\" /> <path d=\"M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1\" /> <path d=\"M7 13a3 3 0 0 1 3 -3\" />","bookmark":"<path d=\"M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4\" />","brain":"<path d=\"M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8\" /> <path d=\"M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8\" /> <path d=\"M17.5 16a3.5 3.5 0 0 0 0 -7h-.5\" /> <path d=\"M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0\" /> <path d=\"M6.5 16a3.5 3.5 0 0 1 0 -7h.5\" /> <path d=\"M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10\" />","building-bank":"<path d=\"M3 21l18 0\" /> <path d=\"M3 10l18 0\" /> <path d=\"M5 6l7 -3l7 3\" /> <path d=\"M4 10l0 11\" /> <path d=\"M20 10l0 11\" /> <path d=\"M8 14l0 3\" /> <path d=\"M12 14l0 3\" /> <path d=\"M16 14l0 3\" />","bulb":"<path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" /> <path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" /> <path d=\"M9.7 17l4.6 0\" />","bus":"<path d=\"M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8\" /> <path d=\"M16 5l1.5 7l4.5 0\" /> <path d=\"M2 10l15 0\" /> <path d=\"M7 5l0 5\" /> <path d=\"M12 5l0 5\" />","calculator":"<path d=\"M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1\" /> <path d=\"M8 14l0 .01\" /> <path d=\"M12 14l0 .01\" /> <path d=\"M16 14l0 .01\" /> <path d=\"M8 17l0 .01\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M16 17l0 .01\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M11 15h1\" /> <path d=\"M12 15v3\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","camera-off":"<path d=\"M8.297 4.289a.997 .997 0 0 1 .703 -.289h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v8m-1.187 2.828c-.249 .11 -.524 .172 -.813 .172h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h1c.298 0 .58 -.065 .834 -.181\" /> <path d=\"M10.422 10.448a3 3 0 1 0 4.15 4.098\" /> <path d=\"M3 3l18 18\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","cash":"<path d=\"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3\" /> <path d=\"M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\" /> <path d=\"M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" />","chart-bar-off":"<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M12 8h2a1 1 0 0 1 1 1v2m0 4v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-10\" /> <path d=\"M15 11v-6a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v12m-1 3h-4a1 1 0 0 1 -1 -1v-4\" /> <path d=\"M4 20h14\" /> <path d=\"M3 3l18 18\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chess-knight":"<path d=\"M8 16l-1.447 .724a1 1 0 0 0 -.553 .894v2.382h12v-2.382a1 1 0 0 0 -.553 -.894l-1.447 -.724h-8\" /> <path d=\"M9 3l1 3l-3.491 2.148a1 1 0 0 0 .524 1.852h2.967l-2.073 6h7.961l.112 -5c0 -3 -1.09 -5.983 -4 -7c-1.94 -.678 -2.94 -1.011 -3 -1\" />","chevron-down":"<path d=\"M6 9l6 6l6 -6\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","circle-x":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M10 10l4 4m0 -4l-4 4\" />","clipboard":"<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-check":"<path d=\"M11 18.004h-4.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.388 0 2.585 .82 3.138 2.007\" /> <path d=\"M15 19l2 2l4 -4\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","cloud-rain":"<path d=\"M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7\" /> <path d=\"M11 13v2m0 3v2m4 -5v2m0 3v2\" />","compass":"<path d=\"M8 16l2 -6l6 -2l-2 6l-6 2\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 3l0 2\" /> <path d=\"M12 19l0 2\" /> <path d=\"M3 12l2 0\" /> <path d=\"M19 12l2 0\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","cpu":"<path d=\"M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M9 9h6v6h-6l0 -6\" /> <path d=\"M3 10h2\" /> <path d=\"M3 14h2\" /> <path d=\"M10 3v2\" /> <path d=\"M14 3v2\" /> <path d=\"M21 10h-2\" /> <path d=\"M21 14h-2\" /> <path d=\"M14 21v-2\" /> <path d=\"M10 21v-2\" />","credit-card":"<path d=\"M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8\" /> <path d=\"M3 10l18 0\" /> <path d=\"M7 15l.01 0\" /> <path d=\"M11 15l2 0\" />","crown":"<path d=\"M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4l4 -6\" />","current-location":"<path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0\" /> <path d=\"M12 2l0 2\" /> <path d=\"M12 20l0 2\" /> <path d=\"M20 12l2 0\" /> <path d=\"M2 12l2 0\" />","device-mobile":"<path d=\"M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M11 4h2\" /> <path d=\"M12 17v.01\" />","device-mobile-vibration":"<path d=\"M3 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M8 4l2 0\" /> <path d=\"M9 17l0 .01\" /> <path d=\"M21 6l-2 3l2 3l-2 3l2 3\" />","dots":"<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","dots-vertical":"<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","eye-off":"<path d=\"M10.585 10.587a2 2 0 0 0 2.829 2.828\" /> <path d=\"M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87\" /> <path d=\"M3 3l18 18\" />","file-text":"<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />","filter":"<path d=\"M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227\" />","filter-off":"<path d=\"M8 4h12v2.172a2 2 0 0 1 -.586 1.414l-3.914 3.914m-.5 3.5v4l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227\" /> <path d=\"M3 3l18 18\" />","folder":"<path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\" />","grid-dots":"<path d=\"M4 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","grip-vertical":"<path d=\"M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M14 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M14 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","hand-finger":"<path d=\"M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5\" /> <path d=\"M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5\" /> <path d=\"M14 10.5a1.5 1.5 0 0 1 3 0v1.5\" /> <path d=\"M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","help":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4\" />","home":"<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /> <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />","inbox":"<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M4 13h3l3 3h4l3 -3h3\" />","info-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 9h.01\" /> <path d=\"M11 12h1v4h1\" />","layout-dashboard":"<path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /> <path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" /> <path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /> <path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />","layout-grid":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />","license":"<path d=\"M15 21h-9a3 3 0 0 1 -3 -3v-1h10v2a2 2 0 0 0 4 0v-14a2 2 0 1 1 2 2h-2m2 -4h-11a3 3 0 0 0 -3 3v11\" /> <path d=\"M9 7l4 0\" /> <path d=\"M9 11l4 0\" />","list":"<path d=\"M9 6l11 0\" /> <path d=\"M9 12l11 0\" /> <path d=\"M9 18l11 0\" /> <path d=\"M5 6l0 .01\" /> <path d=\"M5 12l0 .01\" /> <path d=\"M5 18l0 .01\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","mail":"<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M3 7l9 6l9 -6\" />","map-pin":"<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />","map-pin-off":"<path d=\"M9.442 9.432a3 3 0 0 0 4.113 4.134m1.445 -2.566a3 3 0 0 0 -3 -3\" /> <path d=\"M17.152 17.162l-3.738 3.738a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 0 1 -.476 -10.794m2.18 -1.82a8.003 8.003 0 0 1 10.91 10.912\" /> <path d=\"M3 3l18 18\" />","math":"<path d=\"M19 5h-7l-4 14l-3 -6h-2\" /> <path d=\"M14 13l6 6\" /> <path d=\"M14 19l6 -6\" />","menu-2":"<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />","microphone":"<path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\" /> <path d=\"M5 10a7 7 0 0 0 14 0\" /> <path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" />","minus":"<path d=\"M5 12l14 0\" />","moon":"<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008\" />","movie":"<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M8 4l0 16\" /> <path d=\"M16 4l0 16\" /> <path d=\"M4 8l4 0\" /> <path d=\"M4 16l4 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M16 8l4 0\" /> <path d=\"M16 16l4 0\" />","navigation":"<path d=\"M12 18.5l7.265 2.463c.196 .077 .42 .032 .57 -.116a.548 .548 0 0 0 .134 -.572l-7.969 -17.275l-7.97 17.275c-.07 .2 -.017 .424 .135 .572c.15 .148 .374 .193 .57 .116l7.265 -2.463\" />","news":"<path d=\"M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11\" /> <path d=\"M8 8l4 0\" /> <path d=\"M8 12l4 0\" /> <path d=\"M8 16l4 0\" />","nfc":"<path d=\"M11 20a3 3 0 0 1 -3 -3v-11l5 5\" /> <path d=\"M13 4a3 3 0 0 1 3 3v11l-5 -5\" /> <path d=\"M4 7a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3l0 -10\" />","palette":"<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","phone":"<path d=\"M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","photo-plus":"<path d=\"M15 8h.01\" /> <path d=\"M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4\" /> <path d=\"M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","puzzle":"<path d=\"M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","route":"<path d=\"M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4\" /> <path d=\"M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5\" />","ruler":"<path d=\"M5 4h14a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-7a1 1 0 0 0 -1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1\" /> <path d=\"M4 8l2 0\" /> <path d=\"M4 12l3 0\" /> <path d=\"M4 16l2 0\" /> <path d=\"M8 4l0 2\" /> <path d=\"M12 4l0 3\" /> <path d=\"M16 4l0 2\" />","ruler-measure":"<path d=\"M19.875 12c.621 0 1.125 .512 1.125 1.143v5.714c0 .631 -.504 1.143 -1.125 1.143h-15.875a1 1 0 0 1 -1 -1v-5.857c0 -.631 .504 -1.143 1.125 -1.143h15.75\" /> <path d=\"M9 12v2\" /> <path d=\"M6 12v3\" /> <path d=\"M12 12v3\" /> <path d=\"M18 12v3\" /> <path d=\"M15 12v2\" /> <path d=\"M3 3v4\" /> <path d=\"M3 5h18\" /> <path d=\"M21 3v4\" />","satellite":"<path d=\"M3.707 6.293l2.586 -2.586a1 1 0 0 1 1.414 0l5.586 5.586a1 1 0 0 1 0 1.414l-2.586 2.586a1 1 0 0 1 -1.414 0l-5.586 -5.586a1 1 0 0 1 0 -1.414\" /> <path d=\"M6 10l-3 3l3 3l3 -3\" /> <path d=\"M10 6l3 -3l3 3l-3 3\" /> <path d=\"M12 12l1.5 1.5\" /> <path d=\"M14.5 17a2.5 2.5 0 0 0 2.5 -2.5\" /> <path d=\"M15 21a6 6 0 0 0 6 -6\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","send":"<path d=\"M10 14l11 -11\" /> <path d=\"M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5\" />","server":"<path d=\"M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2\" /> <path d=\"M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2\" /> <path d=\"M7 8l0 .01\" /> <path d=\"M7 16l0 .01\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","share":"<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","sun":"<path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\" />","target":"<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","temperature":"<path d=\"M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5\" /> <path d=\"M10 9l4 0\" />","tent":"<path d=\"M11 14l4 6h6l-9 -16l-9 16h6l4 -6\" />","terminal-2":"<path d=\"M8 9l3 3l-3 3\" /> <path d=\"M13 15l3 0\" /> <path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12\" />","text-size":"<path d=\"M3 7v-2h13v2\" /> <path d=\"M10 5v14\" /> <path d=\"M12 19h-4\" /> <path d=\"M15 13v-1h6v1\" /> <path d=\"M18 12v7\" /> <path d=\"M17 19h2\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","trending-down":"<path d=\"M3 7l6 6l4 -4l8 8\" /> <path d=\"M21 10l0 7l-7 0\" />","trending-up":"<path d=\"M3 17l6 -6l4 4l8 -8\" /> <path d=\"M14 7l7 0l0 7\" />","trophy":"<path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" /> <path d=\"M7 4l10 0\" /> <path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\" /> <path d=\"M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","users":"<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />","volume":"<path d=\"M15 8a5 5 0 0 1 0 8\" /> <path d=\"M17.7 5a9 9 0 0 1 0 14\" /> <path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\" />","wallet":"<path d=\"M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M20 12v4h-4a2 2 0 0 1 0 -4h4\" />","wifi":"<path d=\"M12 18l.01 0\" /> <path d=\"M9.172 15.172a4 4 0 0 1 5.656 0\" /> <path d=\"M6.343 12.343a8 8 0 0 1 11.314 0\" /> <path d=\"M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0\" />","wifi-off":"<path d=\"M12 18l.01 0\" /> <path d=\"M9.172 15.172a4 4 0 0 1 5.656 0\" /> <path d=\"M6.343 12.343a7.963 7.963 0 0 1 3.864 -2.14m4.163 .155a7.965 7.965 0 0 1 3.287 2\" /> <path d=\"M3.515 9.515a12 12 0 0 1 3.544 -2.455m3.101 -.92a12 12 0 0 1 10.325 3.374\" /> <path d=\"M3 3l18 18\" />","world":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M3.6 9h16.8\" /> <path d=\"M3.6 15h16.8\" /> <path d=\"M11.5 3a17 17 0 0 0 0 18\" /> <path d=\"M12.5 3a17 17 0 0 1 0 18\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
+window.AM_ICONES = {"abc":"<path d=\"M3 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M3 13h4\" /> <path d=\"M10 8v6a2 2 0 1 0 4 0v-1a2 2 0 1 0 -4 0v1\" /> <path d=\"M20.732 12a2 2 0 0 0 -3.732 1v1a2 2 0 0 0 3.726 1.01\" />","activity":"<path d=\"M3 12h4l3 8l4 -16l3 8h4\" />","adjustments-horizontal":"<path d=\"M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 6l8 0\" /> <path d=\"M16 6l4 0\" /> <path d=\"M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 12l2 0\" /> <path d=\"M10 12l10 0\" /> <path d=\"M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 18l11 0\" /> <path d=\"M19 18l1 0\" />","alert-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />","alert-triangle":"<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\" /> <path d=\"M12 16h.01\" />","archive":"<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />","arrow-back-up":"<path d=\"M9 14l-4 -4l4 -4\" /> <path d=\"M5 10h11a4 4 0 1 1 0 8h-1\" />","arrow-down":"<path d=\"M12 5l0 14\" /> <path d=\"M18 13l-6 6\" /> <path d=\"M6 13l6 6\" />","arrow-down-left":"<path d=\"M17 7l-10 10\" /> <path d=\"M16 17l-9 0l0 -9\" />","arrow-down-right":"<path d=\"M7 7l10 10\" /> <path d=\"M17 8l0 9l-9 0\" />","arrow-left":"<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />","arrow-right":"<path d=\"M5 12l14 0\" /> <path d=\"M13 18l6 -6\" /> <path d=\"M13 6l6 6\" />","arrow-up":"<path d=\"M12 5l0 14\" /> <path d=\"M18 11l-6 -6\" /> <path d=\"M6 11l6 -6\" />","arrow-up-right":"<path d=\"M17 7l-10 10\" /> <path d=\"M8 7l9 0l0 9\" />","arrows-move":"<path d=\"M18 9l3 3l-3 3\" /> <path d=\"M15 12h6\" /> <path d=\"M6 9l-3 3l3 3\" /> <path d=\"M3 12h6\" /> <path d=\"M9 18l3 3l3 -3\" /> <path d=\"M12 15v6\" /> <path d=\"M15 6l-3 -3l-3 3\" /> <path d=\"M12 3v6\" />","battery-3":"<path d=\"M6 7h11a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2\" /> <path d=\"M7 10l0 4\" /> <path d=\"M10 10l0 4\" /> <path d=\"M13 10l0 4\" />","bell":"<path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\" /> <path d=\"M9 17v1a3 3 0 0 0 6 0v-1\" />","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />","bolt-off":"<path d=\"M3 3l18 18\" /> <path d=\"M15.212 15.21l-4.212 5.79v-7h-6l3.79 -5.21m1.685 -2.32l2.525 -3.47v6m1 1h5l-2.104 2.893\" />","bomb":"<path d=\"M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0l.001 .001\" /> <path d=\"M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1\" /> <path d=\"M7 13a3 3 0 0 1 3 -3\" />","bookmark":"<path d=\"M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4\" />","brain":"<path d=\"M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8\" /> <path d=\"M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8\" /> <path d=\"M17.5 16a3.5 3.5 0 0 0 0 -7h-.5\" /> <path d=\"M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0\" /> <path d=\"M6.5 16a3.5 3.5 0 0 1 0 -7h.5\" /> <path d=\"M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10\" />","building-bank":"<path d=\"M3 21l18 0\" /> <path d=\"M3 10l18 0\" /> <path d=\"M5 6l7 -3l7 3\" /> <path d=\"M4 10l0 11\" /> <path d=\"M20 10l0 11\" /> <path d=\"M8 14l0 3\" /> <path d=\"M12 14l0 3\" /> <path d=\"M16 14l0 3\" />","bulb":"<path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" /> <path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" /> <path d=\"M9.7 17l4.6 0\" />","bus":"<path d=\"M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8\" /> <path d=\"M16 5l1.5 7l4.5 0\" /> <path d=\"M2 10l15 0\" /> <path d=\"M7 5l0 5\" /> <path d=\"M12 5l0 5\" />","calculator":"<path d=\"M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1\" /> <path d=\"M8 14l0 .01\" /> <path d=\"M12 14l0 .01\" /> <path d=\"M16 14l0 .01\" /> <path d=\"M8 17l0 .01\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M16 17l0 .01\" />","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M11 15h1\" /> <path d=\"M12 15v3\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","camera-off":"<path d=\"M8.297 4.289a.997 .997 0 0 1 .703 -.289h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v8m-1.187 2.828c-.249 .11 -.524 .172 -.813 .172h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h1c.298 0 .58 -.065 .834 -.181\" /> <path d=\"M10.422 10.448a3 3 0 1 0 4.15 4.098\" /> <path d=\"M3 3l18 18\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304l0 .001\" /> <path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /> <path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","cash":"<path d=\"M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3\" /> <path d=\"M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\" /> <path d=\"M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" />","chart-bar-off":"<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\" /> <path d=\"M12 8h2a1 1 0 0 1 1 1v2m0 4v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-10\" /> <path d=\"M15 11v-6a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v12m-1 3h-4a1 1 0 0 1 -1 -1v-4\" /> <path d=\"M4 20h14\" /> <path d=\"M3 3l18 18\" />","check":"<path d=\"M5 12l5 5l10 -10\" />","chess-knight":"<path d=\"M8 16l-1.447 .724a1 1 0 0 0 -.553 .894v2.382h12v-2.382a1 1 0 0 0 -.553 -.894l-1.447 -.724h-8\" /> <path d=\"M9 3l1 3l-3.491 2.148a1 1 0 0 0 .524 1.852h2.967l-2.073 6h7.961l.112 -5c0 -3 -1.09 -5.983 -4 -7c-1.94 -.678 -2.94 -1.011 -3 -1\" />","chevron-down":"<path d=\"M6 9l6 6l6 -6\" />","chevron-left":"<path d=\"M15 6l-6 6l6 6\" />","chevron-right":"<path d=\"M9 6l6 6l-6 6\" />","circle-check":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M9 12l2 2l4 -4\" />","circle-x":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M10 10l4 4m0 -4l-4 4\" />","clipboard":"<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />","cloud":"<path d=\"M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878\" />","cloud-check":"<path d=\"M11 18.004h-4.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.388 0 2.585 .82 3.138 2.007\" /> <path d=\"M15 19l2 2l4 -4\" />","cloud-off":"<path d=\"M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62\" /> <path d=\"M3 3l18 18\" />","cloud-rain":"<path d=\"M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7\" /> <path d=\"M11 13v2m0 3v2m4 -5v2m0 3v2\" />","compass":"<path d=\"M8 16l2 -6l6 -2l-2 6l-6 2\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 3l0 2\" /> <path d=\"M12 19l0 2\" /> <path d=\"M3 12l2 0\" /> <path d=\"M19 12l2 0\" />","copy":"<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />","cpu":"<path d=\"M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12\" /> <path d=\"M9 9h6v6h-6l0 -6\" /> <path d=\"M3 10h2\" /> <path d=\"M3 14h2\" /> <path d=\"M10 3v2\" /> <path d=\"M14 3v2\" /> <path d=\"M21 10h-2\" /> <path d=\"M21 14h-2\" /> <path d=\"M14 21v-2\" /> <path d=\"M10 21v-2\" />","credit-card":"<path d=\"M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8\" /> <path d=\"M3 10l18 0\" /> <path d=\"M7 15l.01 0\" /> <path d=\"M11 15l2 0\" />","crown":"<path d=\"M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4l4 -6\" />","current-location":"<path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0\" /> <path d=\"M12 2l0 2\" /> <path d=\"M12 20l0 2\" /> <path d=\"M20 12l2 0\" /> <path d=\"M2 12l2 0\" />","database-export":"<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c1.118 0 2.183 -.086 3.15 -.241\" /> <path d=\"M20 12v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.157 0 .312 -.002 .466 -.005\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16l3 3l-3 3\" />","database-import":"<path d=\"M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3\" /> <path d=\"M4 6v6c0 1.657 3.582 3 8 3c.856 0 1.68 -.05 2.454 -.144m5.546 -2.856v-6\" /> <path d=\"M4 12v6c0 1.657 3.582 3 8 3c.171 0 .341 -.002 .51 -.006\" /> <path d=\"M19 22v-6\" /> <path d=\"M22 19l-3 -3l-3 3\" />","device-mobile":"<path d=\"M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14\" /> <path d=\"M11 4h2\" /> <path d=\"M12 17v.01\" />","device-mobile-vibration":"<path d=\"M3 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M8 4l2 0\" /> <path d=\"M9 17l0 .01\" /> <path d=\"M21 6l-2 3l2 3l-2 3l2 3\" />","dots":"<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","dots-vertical":"<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","download":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 11l5 5l5 -5\" /> <path d=\"M12 4l0 12\" />","external-link":"<path d=\"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6\" /> <path d=\"M11 13l9 -9\" /> <path d=\"M15 4h5v5\" />","eye":"<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />","eye-off":"<path d=\"M10.585 10.587a2 2 0 0 0 2.829 2.828\" /> <path d=\"M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87\" /> <path d=\"M3 3l18 18\" />","file-text":"<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />","filter":"<path d=\"M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227\" />","filter-off":"<path d=\"M8 4h12v2.172a2 2 0 0 1 -.586 1.414l-3.914 3.914m-.5 3.5v4l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227\" /> <path d=\"M3 3l18 18\" />","folder":"<path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\" />","grid-dots":"<path d=\"M4 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M18 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","grip-vertical":"<path d=\"M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M14 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M14 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","hand-finger":"<path d=\"M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5\" /> <path d=\"M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5\" /> <path d=\"M14 10.5a1.5 1.5 0 0 1 3 0v1.5\" /> <path d=\"M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47\" />","heart":"<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />","help":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4\" />","home":"<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /> <path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />","inbox":"<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M4 13h3l3 3h4l3 -3h3\" />","info-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 9h.01\" /> <path d=\"M11 12h1v4h1\" />","layout-dashboard":"<path d=\"M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /> <path d=\"M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" /> <path d=\"M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1\" /> <path d=\"M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1\" />","layout-grid":"<path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" /> <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />","license":"<path d=\"M15 21h-9a3 3 0 0 1 -3 -3v-1h10v2a2 2 0 0 0 4 0v-14a2 2 0 1 1 2 2h-2m2 -4h-11a3 3 0 0 0 -3 3v11\" /> <path d=\"M9 7l4 0\" /> <path d=\"M9 11l4 0\" />","list":"<path d=\"M9 6l11 0\" /> <path d=\"M9 12l11 0\" /> <path d=\"M9 18l11 0\" /> <path d=\"M5 6l0 .01\" /> <path d=\"M5 12l0 .01\" /> <path d=\"M5 18l0 .01\" />","list-check":"<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /> <path d=\"M11 6l9 0\" /> <path d=\"M11 12l9 0\" /> <path d=\"M11 18l9 0\" />","lock":"<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />","mail":"<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M3 7l9 6l9 -6\" />","map-pin":"<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /> <path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0\" />","map-pin-off":"<path d=\"M9.442 9.432a3 3 0 0 0 4.113 4.134m1.445 -2.566a3 3 0 0 0 -3 -3\" /> <path d=\"M17.152 17.162l-3.738 3.738a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 0 1 -.476 -10.794m2.18 -1.82a8.003 8.003 0 0 1 10.91 10.912\" /> <path d=\"M3 3l18 18\" />","math":"<path d=\"M19 5h-7l-4 14l-3 -6h-2\" /> <path d=\"M14 13l6 6\" /> <path d=\"M14 19l6 -6\" />","menu-2":"<path d=\"M4 6l16 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M4 18l16 0\" />","microphone":"<path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\" /> <path d=\"M5 10a7 7 0 0 0 14 0\" /> <path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" />","minus":"<path d=\"M5 12l14 0\" />","moon":"<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008\" />","movie":"<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" /> <path d=\"M8 4l0 16\" /> <path d=\"M16 4l0 16\" /> <path d=\"M4 8l4 0\" /> <path d=\"M4 16l4 0\" /> <path d=\"M4 12l16 0\" /> <path d=\"M16 8l4 0\" /> <path d=\"M16 16l4 0\" />","navigation":"<path d=\"M12 18.5l7.265 2.463c.196 .077 .42 .032 .57 -.116a.548 .548 0 0 0 .134 -.572l-7.969 -17.275l-7.97 17.275c-.07 .2 -.017 .424 .135 .572c.15 .148 .374 .193 .57 .116l7.265 -2.463\" />","news":"<path d=\"M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11\" /> <path d=\"M8 8l4 0\" /> <path d=\"M8 12l4 0\" /> <path d=\"M8 16l4 0\" />","nfc":"<path d=\"M11 20a3 3 0 0 1 -3 -3v-11l5 5\" /> <path d=\"M13 4a3 3 0 0 1 3 3v11l-5 -5\" /> <path d=\"M4 7a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3l0 -10\" />","palette":"<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","pencil":"<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />","phone":"<path d=\"M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2\" />","photo":"<path d=\"M15 8h.01\" /> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" /> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />","photo-plus":"<path d=\"M15 8h.01\" /> <path d=\"M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5\" /> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4\" /> <path d=\"M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />","player-play":"<path d=\"M7 4v16l13 -8l-13 -8\" />","plus":"<path d=\"M12 5l0 14\" /> <path d=\"M5 12l14 0\" />","puzzle":"<path d=\"M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1\" />","refresh":"<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /> <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />","route":"<path d=\"M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4\" /> <path d=\"M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5\" />","ruler":"<path d=\"M5 4h14a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-7a1 1 0 0 0 -1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1\" /> <path d=\"M4 8l2 0\" /> <path d=\"M4 12l3 0\" /> <path d=\"M4 16l2 0\" /> <path d=\"M8 4l0 2\" /> <path d=\"M12 4l0 3\" /> <path d=\"M16 4l0 2\" />","ruler-measure":"<path d=\"M19.875 12c.621 0 1.125 .512 1.125 1.143v5.714c0 .631 -.504 1.143 -1.125 1.143h-15.875a1 1 0 0 1 -1 -1v-5.857c0 -.631 .504 -1.143 1.125 -1.143h15.75\" /> <path d=\"M9 12v2\" /> <path d=\"M6 12v3\" /> <path d=\"M12 12v3\" /> <path d=\"M18 12v3\" /> <path d=\"M15 12v2\" /> <path d=\"M3 3v4\" /> <path d=\"M3 5h18\" /> <path d=\"M21 3v4\" />","satellite":"<path d=\"M3.707 6.293l2.586 -2.586a1 1 0 0 1 1.414 0l5.586 5.586a1 1 0 0 1 0 1.414l-2.586 2.586a1 1 0 0 1 -1.414 0l-5.586 -5.586a1 1 0 0 1 0 -1.414\" /> <path d=\"M6 10l-3 3l3 3l3 -3\" /> <path d=\"M10 6l3 -3l3 3l-3 3\" /> <path d=\"M12 12l1.5 1.5\" /> <path d=\"M14.5 17a2.5 2.5 0 0 0 2.5 -2.5\" /> <path d=\"M15 21a6 6 0 0 0 6 -6\" />","search":"<path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />","send":"<path d=\"M10 14l11 -11\" /> <path d=\"M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5\" />","server":"<path d=\"M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2\" /> <path d=\"M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2\" /> <path d=\"M7 8l0 .01\" /> <path d=\"M7 16l0 .01\" />","settings":"<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />","share":"<path d=\"M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />","shopping-cart":"<path d=\"M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17h-11v-14h-2\" /> <path d=\"M6 5l14 1l-1 7h-13\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />","sun":"<path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\" />","target":"<path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","temperature":"<path d=\"M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5\" /> <path d=\"M10 9l4 0\" />","tent":"<path d=\"M11 14l4 6h6l-9 -16l-9 16h6l4 -6\" />","terminal-2":"<path d=\"M8 9l3 3l-3 3\" /> <path d=\"M13 15l3 0\" /> <path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12\" />","text-size":"<path d=\"M3 7v-2h13v2\" /> <path d=\"M10 5v14\" /> <path d=\"M12 19h-4\" /> <path d=\"M15 13v-1h6v1\" /> <path d=\"M18 12v7\" /> <path d=\"M17 19h2\" />","trash":"<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />","trending-down":"<path d=\"M3 7l6 6l4 -4l8 8\" /> <path d=\"M21 10l0 7l-7 0\" />","trending-up":"<path d=\"M3 17l6 -6l4 4l8 -8\" /> <path d=\"M14 7l7 0l0 7\" />","trophy":"<path d=\"M8 21l8 0\" /> <path d=\"M12 17l0 4\" /> <path d=\"M7 4l10 0\" /> <path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\" /> <path d=\"M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />","upload":"<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />","user":"<path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />","users":"<path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />","volume":"<path d=\"M15 8a5 5 0 0 1 0 8\" /> <path d=\"M17.7 5a9 9 0 0 1 0 14\" /> <path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\" />","wallet":"<path d=\"M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12\" /> <path d=\"M20 12v4h-4a2 2 0 0 1 0 -4h4\" />","wifi":"<path d=\"M12 18l.01 0\" /> <path d=\"M9.172 15.172a4 4 0 0 1 5.656 0\" /> <path d=\"M6.343 12.343a8 8 0 0 1 11.314 0\" /> <path d=\"M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0\" />","wifi-off":"<path d=\"M12 18l.01 0\" /> <path d=\"M9.172 15.172a4 4 0 0 1 5.656 0\" /> <path d=\"M6.343 12.343a7.963 7.963 0 0 1 3.864 -2.14m4.163 .155a7.965 7.965 0 0 1 3.287 2\" /> <path d=\"M3.515 9.515a12 12 0 0 1 3.544 -2.455m3.101 -.92a12 12 0 0 1 10.325 3.374\" /> <path d=\"M3 3l18 18\" />","world":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M3.6 9h16.8\" /> <path d=\"M3.6 15h16.8\" /> <path d=\"M11.5 3a17 17 0 0 0 0 18\" /> <path d=\"M12.5 3a17 17 0 0 1 0 18\" />","x":"<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />"};
 
 </script>
 <script data-origem="site.js">
@@ -4562,7 +4588,7 @@ window.AM_ICONES = {"abc":"<path d=\"M3 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M3 
       : [['--borda', 'borda', 'Divisória'], ['--borda-controle', 'borda-controle', 'Controle'], ['--borda-enfatizada', 'borda-enfatizada', 'Ênfase']];
     $('#am-bordas').innerHTML = '<h4 class="am-sub" style="margin-top:0">Bordas</h4>' + borders.map(function (b) {
       return '<div class="am-linha" style="justify-content:space-between;padding:6px 0"><span style="display:inline-block;width:120px;height:32px;border-radius:var(--raio-controle);border:var(--borda-fina) solid var(' + b[0] + ')"></span><span class="am-codigo">' + b[1] + ' ' + hex(rgbOf('var(' + b[0] + ')')) + ' · ' + ratio(rgbOf('var(' + b[0] + ')'), rgbOf('var(--superficie)')).toFixed(1).replace('.', ',') + ':1 no container</span></div>';
-    }).join('') + '<p class="am-nota" style="margin:var(--e-2) 0 0">' + (isV2() ? 'Bordas de 2 px, divisores de 1 px, foco de 2 px. Campos, caixas e botões contornados usam border.control (3:1, WCAG 1.4.11).' : 'Largura única de 1 px.') + '</p>';
+    }).join('') + '<p class="am-nota" style="margin:var(--e-2) 0 0">' + (isV2() ? 'Bordas de 2 px só em controles; contêineres se separam pela superfície, sem contorno (2.0.6). Divisores de 1 px, foco de 2 px. Campos, caixas e botões contornados usam border.control (3:1, WCAG 1.4.11).' : 'Largura única de 1 px.') + '</p>';
   }
 
   function renderPalettes() {
@@ -5380,15 +5406,20 @@ window.AM_ICONES = {"abc":"<path d=\"M3 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M3 
     var cats = [['Moradia', 1450], ['Mercado', 1120], ['Transporte', 380], ['Lazer', 290], ['Saúde', 210]], bar = '<svg viewBox="0 0 300 150" role="img" aria-label="Gastos por categoria em dezembro">';
     cats.forEach(function (c, i) { var y = 6 + i * 28, w = c[1] / 1450 * 170; bar += '<text x="0" y="' + (y + 14) + '">' + c[0] + '</text><rect x="74" y="' + y + '" width="' + w + '" height="20" rx="3" fill="' + C(1) + '"/><text x="' + (80 + w) + '" y="' + (y + 14) + '" style="fill:var(--text-primary)">R$ ' + fmt(c[1], 0) + '</text>'; });
     bar += '</svg>';
-    /* Rosca: até 5 fatias, total no centro, legenda com valor e %. */
-    var parts = [['Ferragens', 162], ['Elétrica', 25], ['Pintura', 8], ['Hidráulica', 41], ['Outros', 14]], tot = parts.reduce(function (s, p) { return s + p[1]; }, 0), a0 = -Math.PI / 2, donut = '<svg viewBox="0 0 140 140" role="img" aria-label="Estoque por setor" style="max-width:150px;justify-self:center">';
+    /* Rosca (10.6, 2.0.6): até 5 partes, a maior primeiro, "Outros" em cinza no fim; cores na ordem para partes encostadas
+       (com "Outros", 5 partes: 2, 1, 3, 5, 7) e separador de 2 px na cor do fundo. Total no centro, valor e % na legenda. */
+    var ORD5 = [2, 1, 3, 5, 7];
+    var parts = [['Ferragens', 162], ['Hidráulica', 41], ['Elétrica', 25], ['Pintura', 8], ['Outros', 14]], tot = parts.reduce(function (s, p) { return s + p[1]; }, 0), a0 = -Math.PI / 2, donut = '<svg viewBox="0 0 140 140" role="img" aria-label="Estoque por setor">';
     parts.forEach(function (p, i) {
-      var a1 = a0 + p[1] / tot * Math.PI * 2, R = 62, r = 40, big = a1 - a0 > Math.PI ? 1 : 0, g = 0.012;
+      var a1 = a0 + p[1] / tot * Math.PI * 2, R = 64, r = 40, big = a1 - a0 > Math.PI ? 1 : 0;
       var P = function (ang, rad) { return (70 + rad * Math.cos(ang)).toFixed(2) + ' ' + (70 + rad * Math.sin(ang)).toFixed(2); };
-      donut += '<path d="M' + P(a0 + g, R) + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + P(a1 - g, R) + ' L' + P(a1 - g, r) + ' A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + P(a0 + g, r) + 'Z" fill="' + C(i + 1) + '"/>';
+      donut += '<path d="M' + P(a0, R) + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + P(a1, R) + ' L' + P(a1, r) + ' A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + P(a0, r) + 'Z" fill="' + C(ORD5[i]) + '" stroke="var(--surface-container)" stroke-width="2" stroke-linejoin="round"/>';
       a0 = a1;
     });
     donut += '<text x="70" y="68" text-anchor="middle" style="fill:var(--text-primary);font:600 18px var(--font-family-sans)">' + tot + '</text><text x="70" y="84" text-anchor="middle">itens</text></svg>';
+    /* Barra empilhada (10.6): mesma ordem de cores e de partes em todas as barras, a maior parte primeiro, separador de 2 px. */
+    var stackCats = ['Moradia', 'Mercado', 'Transporte', 'Lazer', 'Outros'], months = [['Out', [1450, 980, 360, 240, 150]], ['Nov', [1450, 1040, 410, 180, 120]], ['Dez', [1450, 1120, 380, 290, 210]]];
+    var stack = '<div class="chart-stack" role="img" aria-label="Gastos de outubro a dezembro por categoria">' + months.map(function (m) { return '<span>' + m[0] + '</span><span class="bar">' + m[1].map(function (v, i) { return '<i style="--c:' + C(ORD5[i]) + ';flex:' + v + '" title="' + stackCats[i] + ': R$ ' + fmt(v, 0) + '"></i>'; }).join('') + '</span>'; }).join('') + '</div>';
     /* Mapa de calor: sequencial de 7 passos. */
     var days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], heat = '<div class="heatmap" style="--cols:12" role="img" aria-label="Entregas por dia da semana e hora em novembro; mais entregas nas tardes de sexta e sábado">', vals = [];
     days.forEach(function (dd, r) {
@@ -5403,105 +5434,163 @@ window.AM_ICONES = {"abc":"<path d=\"M3 16v-6a2 2 0 1 1 4 0v6\" /> <path d=\"M3 
     box.innerHTML =
       '<div class="chart-card"><header><strong>Temperatura do servidor</strong><small>hoje, 8h às 20h · °C</small></header>' + line + '<ul class="chart-legend"><li><i style="--c:' + C(1) + '"></i>CPU <b>40 °C</b></li><li><i style="--c:' + C(2) + '"></i>Disco <b>36 °C</b></li></ul><span class="am-nota">Categórica: uma cor por série; a legenda traz o último valor.</span>' + table(['Hora', 'CPU', 'Disco'], hrs.map(function (h, i) { return [h + 'h', cpu[i] + ' °C', disk[i] + ' °C']; })) + '</div>' +
       '<div class="chart-card"><header><strong>Gastos por categoria</strong><small>dezembro · R$</small></header>' + bar + '<span class="am-nota">Uma série só: uma cor só. O valor fica na ponta da barra, sem eixo.</span>' + table(['Categoria', 'Valor'], cats.map(function (c) { return [c[0], 'R$ ' + fmt(c[1], 0)]; })) + '</div>' +
-      '<div class="chart-card"><header><strong>Estoque por setor</strong><small>hoje · itens</small></header><div style="display:grid;grid-template-columns:auto 1fr;gap:var(--space-4);align-items:center">' + donut + '<ul class="chart-legend" style="display:grid">' + parts.map(function (p, i) { return '<li><i style="--c:' + C(i + 1) + '"></i>' + p[0] + ' <b>' + p[1] + '</b> (' + Math.round(p[1] / tot * 100) + '%)</li>'; }).join('') + '</ul></div><span class="am-nota">Até 5 fatias; o resto vira "Outros". Valor e % na legenda.</span>' + table(['Setor', 'Itens', '%'], parts.map(function (p) { return [p[0], p[1], Math.round(p[1] / tot * 100) + '%']; })) + '</div>' +
+      '<div class="chart-card"><header><strong>Estoque por setor</strong><small>hoje · itens</small></header><div class="chart-split">' + donut + '<ul class="chart-legend">' + parts.map(function (p, i) { return '<li><i style="--c:' + C(ORD5[i]) + '"></i>' + p[0] + ' <b>' + p[1] + '</b> (' + Math.round(p[1] / tot * 100) + '%)</li>'; }).join('') + '</ul></div><span class="am-nota">Até 5 partes, a maior primeiro; o resto vira "Outros", em cinza e no fim. Cores na ordem para partes encostadas, com separador de 2 px.</span>' + table(['Setor', 'Itens', '%'], parts.map(function (p) { return [p[0], p[1], Math.round(p[1] / tot * 100) + '%']; })) + '</div>' +
+      '<div class="chart-card"><header><strong>Gastos por categoria, mês a mês</strong><small>out a dez · R$</small></header>' + stack + '<ul class="chart-legend">' + stackCats.map(function (c, i) { return '<li><i style="--c:' + C(ORD5[i]) + '"></i>' + c + '</li>'; }).join('') + '</ul><span class="am-nota">Barra empilhada: mesma ordem de partes e de cores em todas as barras, a maior primeiro.</span>' + table(['Mês'].concat(stackCats), months.map(function (m) { return [m[0]].concat(m[1].map(function (v) { return 'R$ ' + fmt(v, 0); })); })) + '</div>' +
       '<div class="chart-card"><header><strong>Entregas por dia e hora</strong><small>novembro</small></header>' + heat + '<span class="am-nota">Sequencial: quanto mais claro, mais entregas. Passe o mouse para ver o número.</span></div>';
   }
 
-  function init() { setupArea(); setupStock(); setupDate(); setupFile(); setupFilters(); setupList(); setupWizard(); setupPermission(); setupConnection(); setupRoutes(); setupCharts(); icons(document); }
+  /* ---------- 22.3.1 Salvamento automático ---------- */
+  function setupSave() {
+    var box = $('#kx-salvar'); if (!box) return;
+    var st = $('#kx-s-status'), txt = $('#kx-s-texto'), fail = $('#kx-s-falha'), t, d;
+    function set(state, html) { st.setAttribute('data-state', state); st.innerHTML = html; icons(st); }
+    function save() {
+      set('busy', ic('refresh') + 'Salvando…');
+      clearTimeout(t); t = setTimeout(function () {
+        if (fail.checked) { set('error', ic('alert-triangle') + 'Não salvou<button class="botao botao-terciario" type="button">Tentar de novo</button>'); $('button', st).addEventListener('click', save); }
+        else set('ok', ic('check') + 'Salvo');
+      }, 700);
+    }
+    txt.addEventListener('input', function () { clearTimeout(d); d = setTimeout(save, 500); });
+    fail.addEventListener('change', save);
+  }
+
+  /* ---------- 22.3.2 Backup ---------- */
+  function setupBackup() {
+    var box = $('#kx-backup'); if (!box) return;
+    var conf = $('#kx-b-conf'), imp = $('#kx-b-imp'), impTxt = $('#kx-b-imp-txt'), kind = 'ok', idle = 'Substitui os dados deste aparelho pelos do arquivo';
+    $('#kx-b-exp-btn').addEventListener('click', function () {
+      var b = this; b.disabled = true; b.textContent = 'Exportando…';
+      setTimeout(function () { b.disabled = false; b.textContent = 'Exportar'; $('#kx-b-exp-txt').textContent = 'Último backup: hoje · partidas-2026-12-13.json, 84 KB'; toast('Backup salvo em Downloads.'); }, 800);
+    });
+    $('#kx-b-imp-btn').addEventListener('click', function () {
+      if (kind === 'erro') { imp.setAttribute('data-state', 'error'); impTxt.textContent = 'Esse arquivo não é um backup deste app. Nada foi alterado.'; conf.hidden = true; return; }
+      imp.removeAttribute('data-state'); impTxt.textContent = 'partidas-2026-12-02.json'; conf.hidden = false; $('#kx-b-cancelar').focus();
+    });
+    $('#kx-b-cancelar').addEventListener('click', function () { conf.hidden = true; impTxt.textContent = idle; $('#kx-b-imp-btn').focus(); });
+    $('#kx-b-substituir').addEventListener('click', function () { conf.hidden = true; impTxt.textContent = 'Importado hoje: 57 partidas'; toast('Backup importado: 57 partidas.'); $('#kx-b-imp-btn').focus(); });
+    $('#kx-b-arquivo').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; kind = b.getAttribute('data-f');
+      $$('button', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      imp.removeAttribute('data-state'); conf.hidden = true; impTxt.textContent = idle;
+    });
+  }
+
+  /* ---------- 22.3.3 Copiar e compartilhar ---------- */
+  function setupShare() {
+    var box = $('#kx-share'); if (!box) return;
+    var text = $('#kx-sh-texto').textContent, cp = $('#kx-sh-copiar'), t;
+    function copied() {
+      cp.setAttribute('data-state', 'done'); cp.innerHTML = ic('check') + '<span>Copiado</span>'; icons(cp);
+      clearTimeout(t); t = setTimeout(function () { cp.removeAttribute('data-state'); cp.innerHTML = ic('copy') + '<span>Copiar</span>'; icons(cp); }, 2000);
+    }
+    function copy() { (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject()).then(copied, copied); }
+    cp.addEventListener('click', copy);
+    $('#kx-sh-comp').addEventListener('click', function () {
+      if (navigator.share) navigator.share({ text: text }).catch(function () {});
+      else { copy(); toast('Este navegador não compartilha direto. O texto foi copiado.'); }
+    });
+  }
+
+  /* ---------- 22.3.4 Primeira utilização ---------- */
+  function setupOnboarding() {
+    var box = $('#kx-onb'); if (!box) return;
+    var pages = [['calculator', 'Contas sem papel', 'Placar, dinheiro e vidas de cada jogador somados na hora.'], ['device-floppy', 'Nada se perde', 'A partida fica salva sozinha, mesmo se o celular desligar.'], ['users', 'Do seu jeito', 'Nomes e cores dos jogadores para achar cada um de relance.']], i = 0;
+    function draw(focus) {
+      var last = i === pages.length - 1, p = pages[i];
+      box.innerHTML = '<div class="onboarding" role="group" aria-roledescription="apresentação" aria-label="Primeira utilização, tela ' + (i + 1) + ' de ' + pages.length + '">' +
+        '<div class="onboarding-top">' + (last ? '<span style="height:40px"></span>' : '<button class="botao botao-terciario" type="button" data-a="skip">Pular</button>') + '</div>' +
+        '<div class="onboarding-page"><span class="art">' + ic(p[0]) + '</span><h4 tabindex="-1">' + p[1] + '</h4><p>' + p[2] + '</p></div>' +
+        '<div class="onboarding-foot"><ol class="onboarding-dots">' + pages.map(function (_, k) { return '<li' + (k === i ? ' aria-current="step"' : '') + '><span class="am-oculto">Tela ' + (k + 1) + '</span></li>'; }).join('') + '</ol>' +
+        '<span class="grupo-acoes" style="margin:0">' + (i ? '<button class="botao" type="button" data-a="back">Voltar</button>' : '') + '<button class="botao botao-primario" type="button" data-a="next">' + (last ? 'Começar' : 'Próximo') + '</button></span></div></div>';
+      icons(box); if (focus) $('h4', box).focus();
+    }
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-a]'); if (!a) return; a = a.getAttribute('data-a');
+      if (a === 'next' && i < pages.length - 1) { i++; draw(true); }
+      else if (a === 'back') { i--; draw(true); }
+      else { i = 0; toast(a === 'skip' ? 'Apresentação pulada. O app abre direto.' : 'Pronto. O app abre na tela inicial.'); draw(false); }
+    });
+    draw(false);
+  }
+
+  function init() { setupArea(); setupStock(); setupDate(); setupFile(); setupFilters(); setupList(); setupWizard(); setupPermission(); setupConnection(); setupRoutes(); setupCharts(); setupSave(); setupBackup(); setupShare(); setupOnboarding(); icons(document); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
 </script>
 <script data-origem="propostas.js">
-/* Site de amostra: capítulo "Propostas (análise AAA)". Só ilustra docs/analise-aaa-2.0.md.
-   Usa cores fixas (hex) e classes pr-*, para não depender dos tokens da 2.0 nem mudá-los. */
+/* Site de amostra: capítulo "Propostas em aberto". Só ilustra decisões pendentes de docs/analise-aaa-2.0.md.
+   Usa os componentes da 2.0; o que está em discussão muda só dentro de #propostas-aaa (classes pr-*). */
 (function () {
   'use strict';
   var AM = window.AM; if (!AM) return;
-  var $ = AM.$, $$ = AM.$$;
+  var $ = AM.$, $$ = AM.$$, ic = AM.ic, icons = AM.icons;
   function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
-  function lum(h) { h = h.replace('#', ''); return 0.2126 * lin(parseInt(h.substr(0, 2), 16)) + 0.7152 * lin(parseInt(h.substr(2, 2), 16)) + 0.0722 * lin(parseInt(h.substr(4, 2), 16)); }
+  function rgb(c) { var m = c.match(/[\d.]+/g); return m ? m.slice(0, 3).map(Number) : [0, 0, 0]; }
+  function lum(c) { var x = rgb(c); return 0.2126 * lin(x[0]) + 0.7152 * lin(x[1]) + 0.0722 * lin(x[2]); }
   function cr(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
   function n2(v) { return v.toFixed(2).replace('.', ','); }
-
-  /* 1. Botões: atual, texto grande, ajuste mínimo. */
-  var FAM = [['Orange', '#F56819', [['#E85D02', 'ΔL 3,5'], ['#CA5000', 'ΔL 9,9']]], ['Teal', '#20C2AF', [['#01A796', 'ΔL 7,9'], ['#019A8A', 'ΔL 11,7']]], ['Gold', '#B58B2B', [['#AC821F', 'ΔL 2,9'], ['#987000', 'ΔL 9,0']]],
-    ['Violet', '#8462C6'], ['Plum', '#AC579A'], ['Emerald', '#18865B'], ['Fern', '#657D50'], ['Copper', '#AC604C'], ['Steel', '#5E7793'], ['Graphite', '#6B7681'], ['Wine', '#BE5169'], ['Abyssal', '#3E7AA8']];
-  function verdict(c, big) {
-    var r = cr('#FFFFFF', c), aa = big ? 3 : 4.5, aaa = big ? 4.5 : 7;
+  function verdict(r, big) {
+    var aa = big ? 3 : 4.5, aaa = big ? 4.5 : 7;
     return '<small class="pr-nota">' + n2(r) + ':1 · ' + (r >= aaa ? '<b class="pr-ok">AAA</b>' : r >= aa ? '<b class="pr-meio">AA</b>' : '<b class="pr-falha">falha</b>') + '</small>';
   }
-  function btn(c, big, label) { return '<span class="pr-botao' + (big ? ' pr-grande' : '') + '" style="background:' + c + '">' + (label || 'Salvar') + '</span>'; }
-  function buttons() {
+  /* Cor computada em rgb(), para medir o contraste de qualquer valor CSS. */
+  function solid(css) { var p = document.createElement('span'); p.style.color = css; document.body.appendChild(p); var c = getComputedStyle(p).color; p.remove(); return c; }
+  var FAM = [['orange', 'Laranja'], ['teal', 'Verde-petróleo'], ['violet', 'Violeta'], ['plum', 'Ameixa'], ['emerald', 'Esmeralda'], ['fern', 'Samambaia'], ['copper', 'Cobre'], ['gold', 'Dourado'], ['steel', 'Aço'], ['graphite', 'Grafite'], ['wine', 'Vinho'], ['abyssal', 'Azul abissal']];
+
+  /* Botões em contexto: a mesma tela com o rótulo atual e com o rótulo grande. */
+  function context() {
+    var box = $('#pr-contexto'); if (!box) return;
+    function screen(big) {
+      return '<div class="pr-lado' + (big ? ' pr-grande' : '') + '"><span class="pr-selo' + (big ? '' : ' pr-selo-atual') + '">' + (big ? 'Proposta: 19 px/700' : '2.0 atual: 14 px/600') + '</span>' +
+        '<div class="pr-tela">' +
+        '<div class="dialogo pr-dialogo-parado"><h2>Excluir a partida?</h2><p>A partida de sábado sai do histórico.</p><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button">Excluir</button></div></div>' +
+        '<div class="grupo-acoes pr-rodape"><button class="botao" type="button">Voltar</button><button class="botao botao-primario" type="button">Salvar orçamento</button></div>' +
+        '<div class="grupo-acoes pr-rodape"><button class="botao botao-primario" type="button">' + ic('plus') + 'Novo lançamento</button><button class="botao botao-primario botao-icone" type="button" aria-label="Adicionar">' + ic('plus') + '</button></div>' +
+        '</div></div>';
+    }
+    box.innerHTML = '<div class="pr-par">' + screen(false) + screen(true) + '</div><p class="pr-nota" style="margin-top:var(--space-2)">Na compacta, a proposta é 16 px/600 (só AA), para o rótulo caber no botão de 32 px.</p>';
+    icons(box);
+    $('#pr-dens-sel').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pr-d]'); if (!b) return;
+      box.setAttribute('data-pr-d', b.getAttribute('data-pr-d'));
+      $$('[data-pr-d]', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  }
+
+  /* As doze famílias: botão primário real de cada uma, nos dois tamanhos, com o contraste medido. */
+  function families() {
     var box = $('#pr-botoes'); if (!box) return;
-    var h = '<div class="pr-tab-botoes"><span class="pr-cab">Família</span><span class="pr-cab">Atual: 14 px/500</span><span class="pr-cab">Proposta B: 19 px/700, mesma cor</span><span class="pr-cab">Proposta C: menor ajuste + 19 px/700</span>';
+    var cs = getComputedStyle(document.documentElement), h = '<div class="pr-tab-botoes"><span class="pr-cab">Família</span><span class="pr-cab">2.0 atual: 14 px/600</span><span class="pr-cab">Proposta: 19 px/700</span>';
     FAM.forEach(function (f) {
-      h += '<span class="pr-rot">' + f[0] + '<small class="pr-nota">' + f[1] + '</small></span>';
-      h += '<span class="pr-cel">' + btn(f[1]) + verdict(f[1], false) + '</span>';
-      h += '<span class="pr-cel">' + btn(f[1], true) + verdict(f[1], true) + '</span>';
-      h += '<span class="pr-cel">' + (f[2] ? f[2].map(function (o) { return '<span class="pr-opcao">' + btn(o[0], true) + '<small class="pr-nota">' + o[0] + ' · ' + o[1] + '</small>' + verdict(o[0], true) + '</span>'; }).join('') : '<small class="pr-nota">Sem mudança de cor</small>') + '</span>';
+      var bg = cs.getPropertyValue('--primitive-color-' + f[0] + '-action').trim(), r = cr(solid(bg), 'rgb(255,255,255)');
+      var b = '<button class="botao botao-primario" type="button" style="--b-fundo:' + bg + '">Salvar</button>';
+      h += '<span class="pr-rot">' + f[1] + '<small class="pr-nota">' + bg.toUpperCase() + '</small></span><span class="pr-cel">' + b + verdict(r, false) + '</span><span class="pr-cel pr-grande">' + b + verdict(r, true) + '</span>';
     });
     box.innerHTML = h + '</div>';
   }
 
-  /* 5. Gráficos: rosca e barra empilhada, ordem numérica × recomendada, com simulação de daltonismo. */
-  var CAT = ['#EE7733', '#007DC5', '#33BBEE', '#EE3377', '#DF3813', '#009988', '#BBBBBB'];
-  var VALS = [34, 24, 18, 14, 10];
-  function donut(order, gap) {
-    var tot = VALS.reduce(function (s, v) { return s + v; }, 0), a0 = -Math.PI / 2, s = '<svg viewBox="0 0 140 140" class="pr-rosca" role="img" aria-label="Rosca de exemplo">';
-    order.forEach(function (ci, i) {
-      var a1 = a0 + VALS[i] / tot * Math.PI * 2, R = 64, r = 38, big = a1 - a0 > Math.PI ? 1 : 0;
-      var P = function (ang, rad) { return (70 + rad * Math.cos(ang)).toFixed(2) + ' ' + (70 + rad * Math.sin(ang)).toFixed(2); };
-      s += '<path d="M' + P(a0, R) + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + P(a1, R) + ' L' + P(a1, r) + ' A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + P(a0, r) + 'Z" fill="' + CAT[ci] + '"' + (gap ? ' stroke="#2A2A2A" stroke-width="2"' : '') + '/>';
-      a0 = a1;
-    });
-    return s + '</svg>';
-  }
-  function stacked(order, gap) {
-    var rows = [[40, 25, 15, 12, 8], [30, 30, 20, 10, 10], [22, 28, 24, 16, 10]], s = '<svg viewBox="0 0 220 110" class="pr-empilhada" role="img" aria-label="Barras empilhadas de exemplo">';
-    rows.forEach(function (r, j) {
-      var x = 0;
-      order.forEach(function (ci, i) { var w = r[i] * 2.2; s += '<rect x="' + x + '" y="' + (j * 36 + 4) + '" width="' + Math.max(0, w - (gap ? 2 : 0)) + '" height="26" fill="' + CAT[ci] + '"/>'; x += w; });
-    });
-    return s + '</svg>';
-  }
-  function charts() {
-    var box = $('#pr-graficos'); if (!box) return;
-    var numeric = [0, 1, 2, 3, 4], rec = [0, 1, 6, 4, 2];
-    function legend(order) { return '<ul class="pr-legenda">' + order.map(function (ci, i) { return '<li><i style="background:' + CAT[ci] + '"></i>Série ' + (ci + 1) + ' <b>' + VALS[i] + '%</b></li>'; }).join('') + '</ul>'; }
-    box.innerHTML =
-      '<div class="pr-par"><div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Ordem 1, 2, 3, 4, 5, sem separador</strong><div class="pr-graf" data-pr-cvd>' + donut(numeric, false) + stacked(numeric, false) + '</div>' + legend(numeric) + '<small class="pr-nota">Menor distância entre vizinhas: 3,7 (tritanopia, séries 4 e 5)</small></div>' +
-      '<div class="pr-lado"><span class="pr-selo">Proposta</span><strong>Ordem 1, 2, 7, 5, 3, separador de 2 px</strong><div class="pr-graf" data-pr-cvd>' + donut(rec, true) + stacked(rec, true) + '</div>' + legend(rec) + '<small class="pr-nota">Menor distância entre vizinhas: 22,0 nos quatro tipos de visão</small></div></div>';
-    var sel = $('#pr-cvd');
-    sel.addEventListener('change', function () { $$('[data-pr-cvd]').forEach(function (g) { g.style.filter = sel.value ? 'url(#pr-f-' + sel.value + ')' : ''; }); });
-  }
-
-  /* 8. Densidade: tabela densa atual × proposta. */
-  function density() {
-    var box = $('#pr-densidade'); if (!box) return;
-    var rows = [['srv-app-01', '41 °C', '62%', 'há 2 min'], ['srv-app-02', '39 °C', '48%', 'há 2 min'], ['srv-db-01', '52 °C', '81%', 'há 5 min'], ['nobreak-1', '—', '34%', 'há 1 h']];
-    function table(p) {
-      return '<table class="pr-tabela ' + (p ? 'pr-tab-proposta' : 'pr-tab-atual') + '"><thead><tr><th>Máquina</th><th class="n">Temp.</th><th class="n">CPU</th><th>Leitura</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td><td class="meta">' + r[3] + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="pr-par-texto ' + (p ? 'pr-txt-proposta' : 'pr-txt-atual') + '">Leituras a cada 5 minutos. O nobreak só envia o estado da bateria; a temperatura não está disponível neste modelo.</p><p class="pr-par-texto ' + (p ? 'pr-txt-proposta' : 'pr-txt-atual') + '">Toque numa máquina para ver o histórico das últimas 24 horas.</p>';
+  /* Erro sobre superfície elevada: atual, vermelho mais claro, faixa de erro. */
+  function errors() {
+    var box = $('#pr-erro-amostras'); if (!box) return;
+    function field(kind) {
+      var msg = 'Esse nome já existe. Escolha outro.';
+      var m = kind === 'faixa' ? '<div class="pr-faixa-erro" id="pr-m-' + kind + '">' + ic('alert-circle') + '<span>' + msg + '</span></div>'
+        : '<span class="mensagem mensagem-erro" id="pr-m-' + kind + '"' + (kind === 'claro' ? ' style="color:#FF95A2"' : '') + '>' + ic('alert-circle') + '<span>' + msg + '</span></span>';
+      return '<div class="dialogo pr-dialogo-parado"><h2>Renomear jogador</h2><div class="campo" data-estado="erro" style="margin:0"><label for="pr-in-' + kind + '">Nome</label><input class="entrada" id="pr-in-' + kind + '" value="Ana" aria-invalid="true" aria-describedby="pr-m-' + kind + '"' + (kind === 'claro' ? ' style="border-color:#FF95A2"' : '') + '>' + m + '</div><div class="grupo-acoes"><button class="botao" type="button">Cancelar</button><button class="botao botao-primario" type="button">Salvar</button></div></div>';
     }
-    box.innerHTML = '<div class="pr-par"><div class="pr-lado pr-dens"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Cabeçalho 12 px, metadado terciário, parágrafo 14/20</strong>' + table(false) + '</div><div class="pr-lado pr-dens"><span class="pr-selo">Proposta</span><strong>Cabeçalho 14 px, metadado secundário, parágrafo 14/21 com 1 em entre parágrafos</strong>' + table(true) + '</div></div>';
-    $('#pr-dens-sel').addEventListener('click', function (e) { var b = e.target.closest('[data-pr-d]'); if (!b) return; box.setAttribute('data-pr-d', b.getAttribute('data-pr-d')); $$('[data-pr-d]', this).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
-  }
-
-
-  /* 4 e 9. Sobreposições: modal sobre scrim e flutuantes sem scrim, com as cores de cada coluna. */
-  function overlays() {
-    $$('.pr-sob').forEach(function (el) {
-      var high = el.hasAttribute('data-pr-snack-alta');
-      el.innerHTML =
-        '<div class="pr-mock"><div class="pr-mcard"><b>Gastos de dezembro</b><span>R$ 1.120</span></div><div class="pr-mcard"><b>Mercado</b><span>R$ 640</span></div><span class="pr-mbotao">Novo lançamento</span>' +
-        '<div class="pr-scrim"></div><div class="pr-dialogo"><b>Excluir lançamento?</b><span>O lançamento de R$ 42,90 some do mês.</span><div class="pr-dacoes"><span>Cancelar</span><span class="pr-dperigo">Excluir</span></div></div></div>' +
-        '<div class="pr-mock"><div class="pr-mcard pr-mcard-menu"><b>Transporte</b><span>R$ 210</span><div class="pr-menu-flut"><span>Editar</span><span>Duplicar</span><span>Mover</span></div></div><div class="pr-mcard"><b>Mercado</b><span>R$ 640</span></div><div class="pr-mcard"><b>Farmácia</b><span>R$ 95</span></div>' +
-        '<div class="pr-snack' + (high ? ' pr-snack-alta' : '') + '">Lançamento salvo. <b>Desfazer</b></div></div>';
+    var cols = [['atual', '2.0 atual', 'Vermelho de erro #FF6478'], ['claro', 'Opção A', 'Vermelho mais claro, #FF95A2, só em superfície elevada'], ['faixa', 'Opção B', 'Faixa de erro com texto branco']];
+    box.innerHTML = cols.map(function (c) { return '<div class="pr-lado"><span class="pr-selo' + (c[0] === 'atual' ? ' pr-selo-atual' : '') + '">' + c[1] + '</span><strong>' + c[2] + '</strong>' + field(c[0]) + '<small class="pr-nota" data-pr-medida="' + c[0] + '"></small></div>'; }).join('');
+    icons(box);
+    cols.forEach(function (c) {
+      var m = $('#pr-m-' + c[0]), dlg = m.closest('.dialogo'), txt = $('span', m) || m;
+      var bg = c[0] === 'faixa' ? getComputedStyle(m).backgroundColor : getComputedStyle(dlg).backgroundColor, r = cr(getComputedStyle(txt).color, bg);
+      $('[data-pr-medida="' + c[0] + '"]', box).innerHTML = 'Texto da mensagem: ' + n2(r) + ':1 · ' + (r >= 7 ? '<b class="pr-ok">AAA</b>' : r >= 4.5 ? '<b class="pr-meio">AA</b>' : '<b class="pr-falha">falha</b>');
     });
   }
 
-  function init() { buttons(); charts(); density(); overlays(); }
+  function init() { context(); families(); errors(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 

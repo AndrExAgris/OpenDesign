@@ -1,6 +1,6 @@
 # Análise do Open Design 2.0 com a WCAG AAA como referência
 
-Dezembro de 2026, sobre a revisão 2.0.5. **Nada foi aplicado.** Este documento traz a situação atual, o que a norma ou as boas práticas pedem, as opções e uma recomendação para cada ponto. As propostas visuais estão no site de amostra, no capítulo **"Propostas (análise AAA)"**. Ele só aparece com a versão 2.0 selecionada e não muda nenhum estilo da 2.0 nem da 1.3.
+Dezembro de 2026, sobre a revisão 2.0.5. As decisões tomadas a partir dela estão logo abaixo e foram aplicadas na 2.0.6. Este documento traz a situação atual, o que a norma ou as boas práticas pedem, as opções e uma recomendação para cada ponto. As duas propostas ainda em decisão têm amostra no site, no capítulo **"Propostas em aberto"**, que só aparece com a versão 2.0 selecionada. Os números das seções abaixo descrevem a 2.0.5, antes das mudanças.
 
 Como os números foram obtidos:
 
@@ -24,6 +24,24 @@ O que a AAA pede, em resumo:
 
 ---
 
+## Decisões (dezembro de 2026)
+
+Aplicadas na revisão 2.0.6 (registro na seção 19 da especificação):
+
+- Laranja `#E85D02`, Verde-petróleo `#01A796` e Dourado `#AC821F`, com hover e pressionado recalculados. As três ficam no AA para texto grande, como exceções ao AAA.
+- Foco confirmado, texto da 3.5 corrigido e `scroll-padding` documentado; item de menu marcado só com ✓.
+- Critérios de contorno (seção 3 abaixo), contorno do que flutua a 12% e 16%, snackbar com sombra alta.
+- Escala OLED `#000000` / `#151515` / `#1F1F1F` / `#2E2E2E`.
+- Regras de gráficos, com a ordem de cores refinada: com "Outros" em cinza no fim, 5 partes ficam em 2, 1, 3, 5, 7.
+- Tamanho de tela (9.1), matriz de estados (7.2), densidade e tipografia (5.3 e 5.4).
+
+Em decisão, com amostra no site (capítulo "Propostas em aberto"):
+
+- Rótulo dos botões preenchidos em 19 px/700.
+- Erro sobre superfície elevada: vermelho mais claro (`#FF95A2`) ou faixa de erro com texto branco.
+
+---
+
 ## 1. Contraste das cores de ação
 
 ### Situação atual
@@ -32,24 +50,24 @@ O texto dos botões preenchidos é branco, em `label.lg` (14 px, peso 500). Pela
 
 | Família | Cor | Branco sobre a cor | AA texto (4,5) | AAA texto (7) | AAA texto grande (4,5) | Hover | Pressionado |
 |---|---|---:|:-:|:-:|:-:|---:|---:|
-| Orange | `#F56819` | **3,05** | não | não | não | 3,23 | 3,65 |
-| Teal | `#20C2AF` | **2,23** | não | não | não | 2,36 | 2,61 |
-| Gold | `#B58B2B` | **3,14** | não | não | não | 3,34 | 3,76 |
-| Violet | `#8462C6` | 4,62 | sim | não | sim | 4,94 | 5,62 |
-| Plum | `#AC579A` | 4,58 | sim | não | sim | 4,87 | 5,54 |
-| Emerald | `#18865B` | 4,57 | sim | não | sim | 4,89 | 5,53 |
-| Fern | `#657D50` | 4,56 | sim | não | sim | 4,83 | 5,51 |
-| Copper | `#AC604C` | 4,63 | sim | não | sim | 4,92 | 5,61 |
-| Steel | `#5E7793` | 4,63 | sim | não | sim | 4,91 | 5,60 |
-| Graphite | `#6B7681` | 4,63 | sim | não | sim | 4,91 | 5,60 |
-| Wine | `#BE5169` | 4,59 | sim | não | sim | 4,90 | 5,56 |
-| Abyssal | `#3E7AA8` | 4,61 | sim | não | sim | 4,89 | 5,56 |
+| Laranja | `#F56819` | **3,05** | não | não | não | 3,23 | 3,65 |
+| Verde-petróleo | `#20C2AF` | **2,23** | não | não | não | 2,36 | 2,61 |
+| Dourado | `#B58B2B` | **3,14** | não | não | não | 3,34 | 3,76 |
+| Violeta | `#8462C6` | 4,62 | sim | não | sim | 4,94 | 5,62 |
+| Ameixa | `#AC579A` | 4,58 | sim | não | sim | 4,87 | 5,54 |
+| Esmeralda | `#18865B` | 4,57 | sim | não | sim | 4,89 | 5,53 |
+| Samambaia | `#657D50` | 4,56 | sim | não | sim | 4,83 | 5,51 |
+| Cobre | `#AC604C` | 4,63 | sim | não | sim | 4,92 | 5,61 |
+| Aço | `#5E7793` | 4,63 | sim | não | sim | 4,91 | 5,60 |
+| Grafite | `#6B7681` | 4,63 | sim | não | sim | 4,91 | 5,60 |
+| Vinho | `#BE5169` | 4,59 | sim | não | sim | 4,90 | 5,56 |
+| Azul abissal | `#3E7AA8` | 4,61 | sim | não | sim | 4,89 | 5,56 |
 
 Leitura:
 
 - **Nove famílias** foram calibradas para ficar logo acima de 4,5:1. Passam no AA e passam no AAA **se o texto for grande**. Com o texto atual, de 14 px, não chegam ao AAA.
-- **Orange e Gold** (≈3:1) passam só no AA para texto grande.
-- **Teal** (2,23:1) não passa em nenhum nível, nem com texto grande.
+- **Laranja e Dourado** (≈3:1) passam só no AA para texto grande.
+- **Verde-petróleo** (2,23:1) não passa em nenhum nível, nem com texto grande.
 
 ### Opções
 
@@ -57,10 +75,10 @@ Leitura:
 
 | Família | Cor a 7:1 | ΔL |
 |---|---|---:|
-| Nove calibradas | `#6845A6` (Violet), `#006643` (Emerald)… | ≈ 10 |
-| Orange | `#993B01` | 20,7 |
-| Gold | `#735402` | 19,4 |
-| Teal | `#00645A` | 28,1 |
+| Nove calibradas | `#6845A6` (Violeta), `#006643` (Esmeralda)… | ≈ 10 |
+| Laranja | `#993B01` | 20,7 |
+| Dourado | `#735402` | 19,4 |
+| Verde-petróleo | `#00645A` | 28,1 |
 
 É uma troca de paleta, não um ajuste pequeno: as cores ficam escuras e perdem o brilho. **Não recomendo.**
 
@@ -82,21 +100,21 @@ Leitura:
 
 | Família | 3,0:1 | 3,5:1 | 4,0:1 | 4,5:1 |
 |---|---|---|---|---|
-| Orange | já está (`#F56819`) | `#E85D02` (ΔL 3,5) | `#D75601` (ΔL 7,1) | `#CA5000` (ΔL 9,9) |
-| Teal | `#01A796` (ΔL 7,9) | `#019A8A` (ΔL 11,7) | `#028F80` (ΔL 15,0) | `#018578` (ΔL 17,9) |
-| Gold | já está (`#B58B2B`) | `#AC821F` (ΔL 2,9) | `#A1780B` (ΔL 6,3) | `#987000` (ΔL 9,0) |
+| Laranja | já está (`#F56819`) | `#E85D02` (ΔL 3,5) | `#D75601` (ΔL 7,1) | `#CA5000` (ΔL 9,9) |
+| Verde-petróleo | `#01A796` (ΔL 7,9) | `#019A8A` (ΔL 11,7) | `#028F80` (ΔL 15,0) | `#018578` (ΔL 17,9) |
+| Dourado | já está (`#B58B2B`) | `#AC821F` (ΔL 2,9) | `#A1780B` (ΔL 6,3) | `#987000` (ΔL 9,0) |
 
 Hover e pressionado andam junto, com a mesma diferença de luminosidade de hoje:
 
 | Ajuste | Repouso | Hover | Pressionado |
 |---|---|---|---|
-| Orange a 3,5 | `#E85D02` | `#E15A01` (3,71) | `#D45202` (4,19) |
-| Orange a 4,5 | `#CA5000` | `#C34D02` (4,79) | `#B74601` (5,40) |
-| Teal a 3,0 | `#01A796` | — | — |
-| Teal a 3,5 | `#019A8A` | `#039585` (3,72) | `#008C7D` (4,16) |
-| Gold a 4,5 | `#987000` | `#926C00` (4,81) | `#886402` (5,43) |
+| Laranja a 3,5 | `#E85D02` | `#E15A01` (3,71) | `#D45202` (4,19) |
+| Laranja a 4,5 | `#CA5000` | `#C34D02` (4,79) | `#B74601` (5,40) |
+| Verde-petróleo a 3,0 | `#01A796` | — | — |
+| Verde-petróleo a 3,5 | `#019A8A` | `#039585` (3,72) | `#008C7D` (4,16) |
+| Dourado a 4,5 | `#987000` | `#926C00` (4,81) | `#886402` (5,43) |
 
-Referência de escala: o Orange pressionado de hoje (`#E55900`) está a ΔL 4 do repouso, e quase ninguém percebe essa diferença como "outra cor". Até ΔL 4 é imperceptível como identidade; de 7 a 10 já se nota que a cor ficou mais queimada; de 15 para cima, a família muda.
+Referência de escala: o Laranja pressionado de hoje (`#E55900`) está a ΔL 4 do repouso, e quase ninguém percebe essa diferença como "outra cor". Até ΔL 4 é imperceptível como identidade; de 7 a 10 já se nota que a cor ficou mais queimada; de 15 para cima, a família muda.
 
 **D. Alternativas que não mexem na cor nem no tamanho**, com motivo para cada uma:
 
@@ -108,11 +126,11 @@ Referência de escala: o Orange pressionado de hoje (`#E55900`) está a ΔL 4 do
 
 1. **Adotar B (texto grande, 19 px/700) nos botões preenchidos.** Isso resolve o AAA nas nove famílias sem mudar nenhuma cor.
    - Na compacta, o rótulo pode ficar em 16 px/600. Aí vale só o AA, e isso fica documentado como exceção de interfaces densas com mouse.
-2. **Orange:** escurecer para **`#E85D02` (3,5:1, ΔL 3,5)**. Fica praticamente igual e dá folga sobre o 3:1, que hoje está no limite (3,05). Com texto grande, passa no **AA**; o AAA fica como exceção declarada.
+2. **Laranja:** escurecer para **`#E85D02` (3,5:1, ΔL 3,5)**. Fica praticamente igual e dá folga sobre o 3:1, que hoje está no limite (3,05). Com texto grande, passa no **AA**; o AAA fica como exceção declarada.
    - Para chegar ao AAA seria preciso `#CA5000` (ΔL 9,9), que já é um laranja queimado. Está ao lado do atual no site, para você decidir.
-3. **Teal:** escurecer para **`#01A796` (3:1, ΔL 7,9)**, o mínimo para passar no AA com texto grande. Hoje ele não passa em nada.
+3. **Verde-petróleo:** escurecer para **`#01A796` (3:1, ΔL 7,9)**, o mínimo para passar no AA com texto grande. Hoje ele não passa em nada.
    - Acima disso (`#019A8A`, 3,5:1), o verde-petróleo começa a ficar fechado. O AAA fica como exceção declarada.
-4. **Gold:** não está entre as exceções que você aceitou. O menor ajuste que o leva ao AAA com texto grande é **`#987000` (4,5:1, ΔL 9,0)**, e ele fica mais mostarda. Se isso mudar demais a identidade, a alternativa é tratá-lo como o Orange: `#AC821F` (3,5:1, ΔL 2,9) e exceção declarada. **Decisão sua.**
+4. **Dourado:** não está entre as exceções que você aceitou. O menor ajuste que o leva ao AAA com texto grande é **`#987000` (4,5:1, ΔL 9,0)**, e ele fica mais mostarda. Se isso mudar demais a identidade, a alternativa é tratá-lo como o Laranja: `#AC821F` (3,5:1, ΔL 2,9) e exceção declarada. **Decisão sua.**
 
 ### 1.4. Outros pares de texto que o AAA atinge
 
@@ -125,8 +143,8 @@ Encontrados durante a medição e fora do pedido, mas relevantes.
 | Info (`#55B2FF`) sobre `elevated` | 4,54 | AA no limite |
 | Texto terciário (`#ADADAD`) sobre `elevated` | 4,62 | AA; não AAA |
 | Texto secundário sobre `elevated` | 6,13 | AA; não AAA |
-| Acento sobre `container` (Orange 6,85; Plum 6,76; Wine 5,79; Abyssal 6,39…) | 5,8–7,5 | AAA só em parte |
-| Texto do container sobre o container da família | 5,76–7,12 | AAA só em Graphite |
+| Acento sobre `container` (Laranja 6,85; Ameixa 6,76; Vinho 5,79; Azul abissal 6,39…) | 5,8–7,5 | AAA só em parte |
+| Texto do container sobre o container da família | 5,76–7,12 | AAA só em Grafite |
 
 Recomendação:
 
@@ -167,7 +185,7 @@ Os dois passam. O anel acompanha o raio, porque o `outline` segue o `border-radi
 
 ### Um caso que falha
 
-`.menu-item[aria-checked="true"]` desenha uma borda interna de 2 px na cor de acento, exatamente onde entra o anel para dentro. Os pixels mudam de acento para branco: 2,1:1 no Orange, 1,9:1 no Teal e 2,0:1 no Gold. Fica abaixo de 3:1.
+`.menu-item[aria-checked="true"]` desenha uma borda interna de 2 px na cor de acento, exatamente onde entra o anel para dentro. Os pixels mudam de acento para branco: 2,1:1 no Laranja, 1,9:1 no Verde-petróleo e 2,0:1 no Dourado. Fica abaixo de 3:1.
 
 - Opção 1: o item de menu marcado passa a usar ✓ à esquerda em vez da borda.
 - Opção 2: só nesse item, o anel vai para fora.
@@ -249,7 +267,7 @@ O scrim é preto a 56%. A superfície flutuante é `elevated` (`#404040`), com c
 |---|---|---:|---:|---:|
 | Diálogo, folha (com scrim) | base escurecida | 1,90 | 2,03 | 1,46 |
 | Diálogo, folha (com scrim) | cartão `container` escurecido | 1,80 | 1,80 | 1,46 |
-| Diálogo, folha (com scrim) | botão Orange escurecido (`#6C2E0B`) | **1,00** | **1,00** | 1,00 |
+| Diálogo, folha (com scrim) | botão Laranja escurecido (`#6C2E0B`) | **1,00** | **1,00** | 1,00 |
 | Menu, popover, snackbar (sem scrim) | base | 1,71 | 2,03 | 1,55 |
 | Menu, popover, snackbar (sem scrim) | `container` | **1,38** | 1,38 | 1,28 (sobre `#151515`) |
 
@@ -577,7 +595,7 @@ O controle continua acima de 3:1 em todas as camadas. A borda de controle não p
 O que mais muda no OLED:
 
 - **Contorno do que flutua a 16%** (seção 4), porque a sombra não aparece.
-- **Os containers de família continuam iguais.** O container Orange sobre o preto dá 2,59, contra 2,19 no padrão: um pouco mais forte, aceitável. Se incomodar, a opção é um container OLED com ΔL −3, num segundo passo.
+- **Os containers de família continuam iguais.** O container Laranja sobre o preto dá 2,59, contra 2,19 no padrão: um pouco mais forte, aceitável. Se incomodar, a opção é um container OLED com ΔL −3, num segundo passo.
 - **Scrim:** igual (56%).
 - **Validar no Galaxy S20 FE e no Galaxy A24** (os dois têm tela AMOLED), com brilho no mínimo: `#151515` precisa continuar distinguível do preto. Se não estiver, a alternativa é `#181818`, `#222222`, `#313131` (degraus 1,18; 1,12; 1,20).
 
@@ -590,9 +608,9 @@ Adotar a escala `#000000` / `#151515` / `#1F1F1F` / `#2E2E2E` no OLED, com o con
 ## Decisões que preciso de você
 
 1. **Botões com texto grande (19 px/700)** para chegar ao AAA sem mudar as nove famílias calibradas? E a compacta fica em AA, com o rótulo em 16 px/600?
-2. **Orange:** `#E85D02` (quase igual, AA com texto grande) ou `#CA5000` (AAA, mais queimado)?
-3. **Teal:** `#01A796` (o mínimo para AA com texto grande) está aceitável como "escurecer um pouco"?
-4. **Gold:** `#987000` (AAA com texto grande, mais mostarda) ou `#AC821F` com Gold como exceção, igual ao Orange?
+2. **Laranja:** `#E85D02` (quase igual, AA com texto grande) ou `#CA5000` (AAA, mais queimado)?
+3. **Verde-petróleo:** `#01A796` (o mínimo para AA com texto grande) está aceitável como "escurecer um pouco"?
+4. **Dourado:** `#987000` (AAA com texto grande, mais mostarda) ou `#AC821F` com Dourado como exceção, igual ao Laranja?
 5. **Erro sobre superfícies elevadas** (falha AA hoje): uma cor de erro mais clara para diálogos e menus, ou as mensagens de erro sempre sobre o fundo de aviso?
 6. **Critérios de borda** da seção 3, com contorno de contêiner em 1 px e sem contorno + sombra juntos?
 7. **Contorno do que flutua:** 12% no padrão e 16% no OLED?

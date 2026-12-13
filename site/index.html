@@ -51,7 +51,7 @@
     </div>
     <span class="am-aviso-versao so-v2">A 2.0 só tem o tema escuro.</span>
     <label class="am-controle escolha" title="Decisão pendente: no padrão nada se move ao pressionar"><input type="checkbox" class="interruptor" id="am-toque"><span>Toque que afunda</span></label>
-    <label class="am-controle escolha so-v2" title="surface.base em preto (#000000)"><input type="checkbox" class="interruptor" id="am-oled"><span>Base OLED</span></label>
+    <label class="am-controle escolha so-v2" title="Escala OLED: base #000000, container #151515, alto #1F1F1F, elevado #2E2E2E"><input type="checkbox" class="interruptor" id="am-oled"><span>Base OLED</span></label>
   </div>
 </header>
 
@@ -96,7 +96,7 @@
         </div>
         <h4 class="am-sub">Foco</h4>
         <p class="so-atual">Halo de 3 px na cor do foco (a primária) a 55%, colado ao controle, só na navegação por teclado.</p>
-        <p class="so-v2">Anel branco de 2 px, afastado 2 px do controle. O vão mostra o fundo, então o anel nunca encosta na cor do controle e funciona igual em qualquer família, por cima de erro e de seleção. Em listas, menus, abas e tabelas o anel fica para dentro, para não ser cortado.</p>
+        <p class="so-v2">Anel branco de 2 px, afastado 2 px do controle. O vão mostra o fundo, então o anel nunca encosta na cor do controle e funciona igual em qualquer família, por cima de erro e de seleção. Em listas, menus, abas e tabelas o anel fica para dentro, encostado na borda do item, para não ser cortado. Os dois passam no AAA (WCAG 2.4.13).</p>
         <div class="am-linha">
           <button class="botao botao-primario f-foco" type="button">Primário com foco</button>
           <button class="botao f-foco" type="button">Secundário com foco</button>
@@ -678,84 +678,86 @@
         </div>
       </div>
 
-      <div class="am-secao" id="kit-propostas">
-        <h3>Ainda não implementados (prioridade média e baixa)</h3>
-        <p>Estes itens estão propostos nas seções 22.3 e 22.4 da especificação e esperam decisão: tabela editável, inventário com código de barras, histórico com desfazer, cronômetro e temporizador, contador grande por jogador, resultado de cálculo copiável, primeira utilização, importar e exportar (backup), compartilhar, salvamento automático com indicador, metas com anel, leitura de código QR, entrada por expressão (2,5 × 3), seletor de jogador e cor, lembretes, assinatura e desenho livre.</p>
+      <div class="am-secao" id="kit-salvar">
+        <h3>Salvamento automático <span class="am-regra" title="U1: mostre o que está acontecendo; o app salva sozinho e diz que salvou, sem interromper (U27).">U1</span><span class="am-regra" title="U10: se não salvou, diz por quê e oferece tentar de novo.">U10</span></h3>
+        <p>O app salva a cada mudança e diz isso perto do título do que está sendo editado. É o mesmo indicador de sincronização, com os textos de salvar. "Salvo" fica visível; erro nunca some sozinho. Sem botão Salvar, a pessoa não precisa lembrar de nada. <span class="am-usado">Serve a: qualquer app que edita algo, como o Assistente de Tabuleiro (partida), formulários longos, anotações e orçamentos.</span></p>
+        <div class="am-kit-estados">
+          <figure><figcaption>Salvando</figcaption><span class="sync-status" data-state="busy"><svg class="icone" data-i="refresh"></svg>Salvando…</span></figure>
+          <figure><figcaption>Salvo</figcaption><span class="sync-status" data-state="ok"><svg class="icone" data-i="check"></svg>Salvo</span></figure>
+          <figure><figcaption>Sem internet</figcaption><span class="sync-status" data-state="ok"><svg class="icone" data-i="device-mobile"></svg>Salvo no aparelho</span></figure>
+          <figure><figcaption>Erro</figcaption><span class="sync-status" data-state="error"><svg class="icone" data-i="alert-triangle"></svg>Não salvou<button class="botao botao-terciario" type="button">Tentar de novo</button></span></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: anotação da partida</h4>
+        <div class="am-kit-exemplo" id="kx-salvar" style="max-width:460px">
+          <div class="save-host"><h4>Partida de sábado</h4><span class="sync-status" data-state="ok" id="kx-s-status" role="status"><svg class="icone" data-i="check"></svg>Salvo</span></div>
+          <div class="campo" style="margin:0"><label for="kx-s-texto">Anotações</label><textarea class="area-texto" id="kx-s-texto" rows="3">Ana começou. Bruno ficou com o banco.</textarea></div>
+          <label class="escolha"><input type="checkbox" class="interruptor" id="kx-s-falha"><span>Simular falha ao salvar</span></label>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-backup">
+        <h3>Backup: exportar e importar <span class="am-regra" title="U4: o que não dá para desfazer pede confirmação e diz o que vai mudar.">U4</span><span class="am-regra" title="U10: arquivo errado explica o problema e não apaga nada.">U10</span></h3>
+        <p>Apps sem conta precisam de um jeito de trocar de celular sem perder nada. Exportar gera um arquivo com nome e data; importar mostra o que o arquivo tem antes de substituir e só troca depois da confirmação. Um arquivo de outro app ou corrompido não apaga nada. <span class="am-usado">Serve a: todos os apps que funcionam sem internet e sem conta, como o Assistente de Tabuleiro, os Minijogos, finanças e estoque.</span></p>
+        <div class="am-kit-exemplo" id="kx-backup" style="max-width:520px">
+          <div class="backup-panel">
+            <div class="backup-row" id="kx-b-exp"><svg class="icone" data-i="database-export"></svg><span class="meta"><strong>Exportar dados</strong><small id="kx-b-exp-txt">Último backup: 2 de dezembro</small></span><button class="botao" type="button" id="kx-b-exp-btn">Exportar</button></div>
+            <div class="backup-row" id="kx-b-imp"><svg class="icone" data-i="database-import"></svg><span class="meta"><strong>Importar backup</strong><small id="kx-b-imp-txt">Substitui os dados deste aparelho pelos do arquivo</small></span><button class="botao" type="button" id="kx-b-imp-btn">Escolher arquivo</button></div>
+          </div>
+          <div class="aviso" data-tipo="aviso" id="kx-b-conf" hidden><svg class="icone" data-i="alert-triangle"></svg><div class="pilha" style="gap:var(--space-3)"><p class="aviso-titulo">Substituir os dados deste aparelho?</p>
+            <dl class="backup-compare"><div><dt>Neste aparelho</dt><dd>42 partidas<br>até 10 de dezembro</dd></div><div><dt>No arquivo</dt><dd>57 partidas<br>até 2 de dezembro</dd></div></dl>
+            <p style="margin:0">As 3 partidas depois de 2 de dezembro vão sumir. Exporte antes, se quiser guardá-las.</p>
+            <div class="grupo-acoes"><button class="botao" type="button" id="kx-b-cancelar">Cancelar</button><button class="botao botao-destrutivo botao-forte" type="button" id="kx-b-substituir">Substituir</button></div></div></div>
+          <div class="segmentado" role="group" aria-label="Arquivo escolhido no exemplo" id="kx-b-arquivo"><button type="button" data-f="ok" aria-pressed="true">Arquivo certo</button><button type="button" data-f="erro">Arquivo de outro app</button></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-compartilhar">
+        <h3>Copiar e compartilhar <span class="am-regra" title="U19: resposta proporcional; copiar confirma no próprio botão, sem snackbar.">U19</span><span class="am-regra" title="U5: usa a folha de compartilhar do sistema, que a pessoa já conhece.">U5</span></h3>
+        <p>Mandar o resultado para outra pessoa é o fim de muitos fluxos. Copiar confirma no próprio botão por 2 segundos, sem snackbar. Compartilhar abre a folha do sistema; onde ela não existe, copia e avisa. O texto sai pronto para colar numa conversa, com unidade e contexto. <span class="am-usado">Serve a: Ferramentas (resultado de cálculo), apoio ao trabalho (orçamento), rotas (endereço), Minijogos (recorde).</span></p>
+        <div class="am-kit-estados">
+          <figure><figcaption>Repouso</figcaption><div class="share-actions"><button class="botao copy-button" type="button"><svg class="icone" data-i="copy"></svg>Copiar</button><button class="botao" type="button"><svg class="icone" data-i="share"></svg>Compartilhar</button></div></figure>
+          <figure><figcaption>Copiado</figcaption><div class="share-actions"><button class="botao copy-button" type="button" data-state="done"><svg class="icone" data-i="check"></svg>Copiado</button><button class="botao" type="button"><svg class="icone" data-i="share"></svg>Compartilhar</button></div></figure>
+        </div>
+        <h4 class="am-sub">Exemplo: área do piso</h4>
+        <div class="am-kit-exemplo" id="kx-share" style="max-width:420px">
+          <div class="result-line"><span>Área</span><strong>23,12 m²</strong></div>
+          <p class="share-preview" id="kx-sh-texto">Área do piso: 23,12 m²
+3,40 m × 6,80 m
+Com 10% de sobra: 25,43 m²</p>
+          <div class="share-actions"><button class="botao copy-button" type="button" id="kx-sh-copiar" aria-live="polite"><svg class="icone" data-i="copy"></svg><span>Copiar</span></button><button class="botao" type="button" id="kx-sh-comp"><svg class="icone" data-i="share"></svg>Compartilhar</button></div>
+        </div>
+      </div>
+
+      <div class="am-secao" id="kit-primeiro">
+        <h3>Primeira utilização <span class="am-regra" title="U22: o app funciona sem permissão e sem conta; nada é pedido ao abrir.">U22</span><span class="am-regra" title="U32: Pular sempre visível; nada de insistir.">U32</span></h3>
+        <p>Até 3 telas, só na primeira vez, com "Pular" sempre visível. Cada tela diz uma coisa que a pessoa ganha, não lista funções. Nada é pedido aqui: permissão só quando a função for usada, conta só se o app precisar. A última tela termina em "Começar" e leva ao app, não a um formulário. <span class="am-usado">Serve a: todos os apps novos.</span></p>
+        <div class="am-kit-exemplo" id="kx-onb" style="max-width:360px"></div>
+      </div>
+
+      <div class="am-secao" id="kit-projetos">
+        <h3>Ficam para cada projeto</h3>
+        <p>O sistema só guarda o que se repete entre apps. Estes itens foram avaliados e ficam no projeto que precisar deles, montados com os componentes que já existem: tabela editável, leitura de código QR e de barras, cronômetro e temporizador, contador grande por jogador, histórico com desfazer, entrada por expressão, metas com anel de progresso, seletor de jogador e cor, lembretes, assinatura, player de áudio e widget da tela inicial. Se um deles aparecer em dois apps, ele sobe para o sistema.</p>
       </div>
     </section>
 
-    <!-- ====================================================== PROPOSTAS AAA (só na visão 2.0; não muda a 2.0) -->
+    <!-- ====================================================== PROPOSTAS (só na visão 2.0; não muda a 2.0) -->
     <section class="am-capitulo so-v2i pr-capitulo" id="propostas-aaa">
-      <h2>Propostas (análise AAA)</h2>
-      <p class="am-intro"><strong class="pr-aviso">Proposta: não faz parte da 2.0.</strong> Este capítulo ilustra <code>docs/analise-aaa-2.0.md</code>. Usa cores fixas, só daqui, e não muda nenhum componente da 2.0 nem da 1.3. Em cada exemplo, o selo <span class="pr-selo pr-selo-atual">2.0 atual</span> marca o que existe hoje e <span class="pr-selo">Proposta</span>, a sugestão.</p>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <filter id="pr-f-protan"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
-        <filter id="pr-f-deutan"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
-        <filter id="pr-f-tritan"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
-      </svg>
+      <h2>Propostas em aberto</h2>
+      <p class="am-intro"><strong class="pr-aviso">Proposta: ainda não faz parte da 2.0.</strong> Duas decisões da análise AAA (<code>docs/analise-aaa-2.0.md</code>) esperam você ver antes. Os exemplos usam os componentes reais da 2.0 e mudam só o que está em discussão, dentro deste capítulo. Os outros itens da análise já foram aplicados na 2.0.6.</p>
 
       <div class="am-secao" id="pr-acao">
-        <h3>1. Texto branco nas cores de ação</h3>
-        <p>Nove famílias ficam logo acima de 4,5:1. Com o rótulo em 19 px/700, que conta como texto grande, passam no AAA sem mudar a cor. Orange, Teal e Gold precisam de algum ajuste; a coluna da direita mostra o menor ajuste possível e o seguinte. O contraste de cada botão é medido nesta página.</p>
+        <h3>Texto dos botões preenchidos: 14 px/600 ou 19 px/700</h3>
+        <p>Com 19 px em negrito, o rótulo conta como texto grande. Aí o branco precisa de 4,5:1 para o AAA, e nove famílias já passam sem mudar a cor. Laranja, Verde-petróleo e Dourado, já com os tons novos, passam no AA. O contraste de cada botão é medido nesta página. Troque a densidade para ver os botões de 32, 40 e 48 px.</p>
+        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-4)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
+        <div id="pr-contexto" data-pr-d="padrao"></div>
+        <h4 class="am-sub">As doze famílias</h4>
         <div id="pr-botoes"></div>
       </div>
 
-      <div class="am-secao" id="pr-foco">
-        <h3>2. Foco</h3>
-        <p>O anel atual passa no AAA (2.4.13) nas duas variantes: 2 px para fora, afastado 2 px, e 2 px para dentro, encostado na borda (−2 px). Não há o que mudar no anel. O único caso que falha é o item de menu marcado: a borda de acento e o anel ocupam os mesmos pixels, e a troca acento → branco fica abaixo de 3:1.</p>
-        <div class="pr-par">
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><strong>Item marcado com borda de acento, com foco</strong><div class="pr-menu"><span class="pr-menu-item">Ordenar por nome</span><span class="pr-menu-item pr-marcado pr-focado">Ordenar por data</span><span class="pr-menu-item">Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: acento → branco = 2,1:1 (falha)</small></div>
-          <div class="pr-lado"><span class="pr-selo">Proposta</span><strong>Item marcado com ✓, com foco</strong><div class="pr-menu"><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por nome</span><span class="pr-menu-item pr-focado"><i class="pr-check">✓</i>Ordenar por data</span><span class="pr-menu-item"><i class="pr-check"></i>Ordenar por valor</span></div><small class="pr-nota">Troca dos pixels: elevado → branco = 10,4:1</small></div>
-        </div>
-      </div>
-
-      <div class="am-secao" id="pr-bordas">
-        <h3>3. Bordas: quando contornar</h3>
-        <p>A mesma tela nas duas regras. À esquerda, como a 2.0 faz hoje: contorno de 2 px em tabela e capa, contorno com sombra no cartão informativo e estado vazio tracejado. À direita, a separação vem do espaço e da superfície. O contorno fica para controles e para o que flutua.</p>
-        <div class="pr-par">
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">2.0 atual</span><div class="pr-tela pr-b-atual">
-            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
-            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
-            <div class="pr-vazio">Nenhum alerta hoje</div>
-          </div></div>
-          <div class="pr-lado"><span class="pr-selo">Proposta</span><div class="pr-tela pr-b-proposta">
-            <div class="pr-card"><b>Backup</b><span>Roda às 03:00 e guarda 7 cópias.</span></div>
-            <div class="pr-tabela-env"><div class="pr-linha pr-th"><span>Máquina</span><span>CPU</span></div><div class="pr-linha"><span>srv-app-01</span><span>62%</span></div><div class="pr-linha"><span>srv-db-01</span><span>81%</span></div></div>
-            <div class="pr-vazio">Nenhum alerta hoje</div>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="am-secao" id="pr-sobreposicoes">
-        <h3>4 e 9. Scrim, sombras e camadas do OLED</h3>
-        <p>As mesmas três sobreposições no fundo padrão, no OLED atual e no OLED proposto: diálogo sobre scrim (com um botão laranja atrás), menu sobre um cartão e snackbar. Repare no OLED atual: o salto do preto para os cartões e para o menu. Repare também no laranja atrás do diálogo, que tem a mesma luminância do diálogo.</p>
-        <div class="pr-tres">
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">Padrão (2.0)</span><small class="pr-nota">base #181818 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
-          <div class="pr-lado"><span class="pr-selo pr-selo-atual">OLED atual (2.0)</span><small class="pr-nota">base #000 · container #2A2A2A · elevado #404040 · contorno 8%</small><div class="pr-sob" style="--b:#000000;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .08)"></div></div>
-          <div class="pr-lado"><span class="pr-selo">OLED proposto</span><small class="pr-nota">base #000 · container #151515 · alto #1F1F1F · elevado #2E2E2E · contorno 16%</small><div class="pr-sob" style="--b:#000000;--c:#151515;--e:#2E2E2E;--o:rgb(255 255 255 / .16)"></div></div>
-        </div>
-        <div class="pr-par" style="margin-top:var(--space-4)">
-          <div class="pr-lado"><span class="pr-selo">Proposta para o padrão</span><small class="pr-nota">contorno do que flutua a 12% e snackbar com sombra alta</small><div class="pr-sob" style="--b:#181818;--c:#2A2A2A;--e:#404040;--o:rgb(255 255 255 / .12)" data-pr-snack-alta></div></div>
-        </div>
-      </div>
-
-      <div class="am-secao" id="pr-graficos-sec">
-        <h3>5. Partes encostadas: rosca e barra empilhada</h3>
-        <p>Mesmas cores, outra ordem e um separador de 2 px. Troque a visão para simular os três tipos de daltonismo (Machado, 2009). Na ordem numérica, as séries 4 e 5 ficam vizinhas e quase iguais na tritanopia.</p>
-        <label class="pr-cvd-rot">Visão: <select class="selecao" id="pr-cvd" style="width:auto"><option value="">Normal</option><option value="protan">Protanopia</option><option value="deutan">Deuteranopia</option><option value="tritan">Tritanopia</option></select></label>
-        <div id="pr-graficos"></div>
-      </div>
-
-      <div class="am-secao" id="pr-densidade-sec">
-        <h3>8. Tela densa: tabela e parágrafo</h3>
-        <p>A mesma informação nas duas regras. Troque a densidade para ver que o texto não diminui; só os espaços mudam.</p>
-        <div class="segmentado" role="group" aria-label="Densidade do exemplo" id="pr-dens-sel" style="margin-bottom:var(--space-3)"><button type="button" data-pr-d="compacta">Compacta</button><button type="button" data-pr-d="padrao" aria-pressed="true">Padrão</button><button type="button" data-pr-d="confortavel">Confortável</button></div>
-        <div id="pr-densidade" data-pr-d="padrao"></div>
-      </div>
-
-      <div class="am-secao" id="pr-texto">
-        <h3>6 e 7. Tamanho de tela e combinação de estados</h3>
-        <p>Estas duas propostas estão só no documento: as tabelas do que decide a estrutura (largura, altura, ponteiro, dobra; orientação não decide sozinha), do que muda em cada classe de janela e a matriz de estados com a ordem das camadas. Viram exemplos no site depois que forem aprovadas.</p>
+      <div class="am-secao" id="pr-erro">
+        <h3>Erro dentro de diálogos, menus e folhas</h3>
+        <p>Sobre a superfície elevada, o vermelho de erro fica em 3,6:1 e não chega aos 4,5:1 do AA. Duas saídas: um vermelho mais claro só nessas superfícies, ou a mensagem numa faixa de erro com o texto em branco. Na faixa, o ícone e a cor marcam o erro, e o texto fica com o contraste do texto principal.</p>
+        <div class="pr-par" id="pr-erro-amostras"></div>
       </div>
     </section>
 
@@ -1157,15 +1159,18 @@
           <tr><td>Controles de seleção</td><td>Decidido (2.0.2)</td><td>chip e cartão com fundo; segmentado só cinza; seletor de opção com contorno</td><td><a href="#selecao-variantes">Seleção</a></td></tr>
           <tr><td>Containers das famílias</td><td><span class="am-novo">Revisado (2.0.2)</span></td><td>mais claros e suaves (L* 31 a 37), base no Material 3; Laranja com o container da 1.3</td><td><a href="#cores">Famílias</a></td></tr>
           <tr><td>Paginação</td><td>Decidido (2.0.2)</td><td>números brancos; só o fundo da página atual muda</td><td><a href="#navegacao">Navegação</a></td></tr>
-          <tr><td>Base OLED</td><td>Opção (2.0.2)</td><td>surface.base #000000 com data-superficie="oled"</td><td>chave no topo</td></tr>
-          <tr><td>Foco</td><td><span class="am-novo">Revisado</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas</td><td><a href="#texto-bordas">Foco</a></td></tr>
+          <tr><td>OLED</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>escala própria: #000000, #151515, #1F1F1F, #2E2E2E; contorno do que flutua a 16%</td><td>chave no topo</td></tr>
+          <tr><td>Cores de ação</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>Laranja #E85D02, Verde-petróleo #01A796, Dourado #AC821F: branco acima de 3:1 (AA em texto grande)</td><td><a href="#cores">Famílias</a></td></tr>
+          <tr><td>Contornos</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>contêiner separado pela superfície, sem contorno nem sombra; 2 px só em controles</td><td><a href="#texto-bordas">Bordas</a></td></tr>
+          <tr><td>Leitura</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>parágrafo 14/21 e 12/18; cabeçalho de tabela em 14 px; nada de 11 px</td><td><a href="#tipografia">Tipografia</a></td></tr>
+          <tr><td>Foco</td><td><span class="am-novo">Confirmado (2.0.6)</span></td><td>anel branco de 2 px, 2 px para fora; para dentro em listas, encostado na borda; os dois passam no AAA (2.4.13)</td><td><a href="#texto-bordas">Foco</a></td></tr>
           <tr><td>Texto desabilitado</td><td><span class="am-novo">Revisado</span></td><td>38% do texto, fundo neutro de 12%, sem borda nem cor</td><td><a href="#botoes">Botões</a>, <a href="#campos">Campos</a></td></tr>
           <tr><td>Superfícies</td><td><span class="am-novo">Revisado</span></td><td>#181818, #2A2A2A, #343434 (novo), #404040; barras em container; base OLED opcional</td><td><a href="#superficies">Superfícies</a></td></tr>
           <tr><td>Bordas e divisores</td><td><span class="am-novo">Revisado</span></td><td>#3B3B3B, #525252, #7A7A7A (controle, 3:1), #9E9E9E</td><td><a href="#texto-bordas">Bordas</a></td></tr>
           <tr><td>Sombras</td><td><span class="am-novo">Revisado</span></td><td>duas camadas, 32 a 50% de preto, fio de luz no topo</td><td><a href="#sombras">Sombras</a></td></tr>
           <tr><td>Setas e botões de ícone</td><td><span class="am-novo">Revisado</span></td><td>brancos; acento só no hover e no ativo</td><td><a href="#botoes">Botões</a>, celulares</td></tr>
           <tr><td>Scrim</td><td><span class="am-novo">Revisado</span></td><td>preto a 56%</td><td><a href="#sobreposicoes">Sobreposições</a></td></tr>
-          <tr><td>Paletas de gráficos</td><td><span class="am-novo">Revisado</span></td><td>5 cores clareadas para 3:1 sobre o container</td><td><a href="#graficos-cores">Gráficos</a></td></tr>
+          <tr><td>Paletas de gráficos</td><td><span class="am-novo">Revisado (2.0.6)</span></td><td>cores mantidas; ordem própria para partes encostadas, separador de 2 px, até 5 partes</td><td><a href="#graficos-cores">Gráficos</a></td></tr>
           <tr><td>Estados combinados</td><td><span class="am-novo">Revisado</span></td><td>desabilitado &gt; erro &gt; foco &gt; selecionado &gt; pressionado &gt; hover</td><td><a href="#componentes">Componentes</a></td></tr>
           <tr><td>Movimento</td><td><span class="am-novo">Revisado</span></td><td>120/160/220/300 ms, saída mais curta, só esmaecer com movimento reduzido</td><td>—</td></tr>
           <tr><td>Breakpoints e grades</td><td><span class="am-novo">Revisado</span></td><td>600, 840, 1200 e 1600 px; 4, 8 e 12 colunas</td><td>—</td></tr>
