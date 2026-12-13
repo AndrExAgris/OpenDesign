@@ -159,7 +159,7 @@ for f in FAMILIAS:
                f'--category-accent: var(--primitive-color-{i}-accent); --category-action: var(--primitive-color-{i}-action); }}')
 (V2 / "tokens-2.0.css").write_text("\n".join(css) + "\n")
 
-dados = {"name": "Open Design 2.0", "status": "revisão 2.0.7: decisões da análise AAA aplicadas", "source": "docs/open-design-2.0.md",
+dados = {"name": "Open Design 2.0", "status": "revisão 2.0.8: decisões da análise AAA aplicadas", "source": "docs/open-design-2.0.md",
          "families": [dict(zip(["id", "label", "action", "onAction", "accent", "container", "onContainer", "hover", "pressed"], f)) for f in FAMILIAS],
          "semantic": {k: {"label": v[0], "color": v[1]} for k, v in SEMANTICAS.items()},
          "charts": PALETAS, "chartAdjacentOrder": {"withoutOthers": {"2": [1, 2], "3": [1, 2, 3], "4": [1, 2, 5, 3], "5": [1, 2, 5, 6, 3], "6": [1, 2, 4, 3, 5, 6]}, "withOthers": {"3": [2, 5, 7], "4": [2, 3, 5, 7], "5": [2, 1, 3, 5, 7], "6": [1, 2, 5, 3, 4, 7]}},

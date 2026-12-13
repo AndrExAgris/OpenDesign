@@ -1,7 +1,7 @@
 # Open Design 2.0
 ## Especificação geral do Design System
 
-**Versão:** 2.0, revisão 2.0.7 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
+**Versão:** 2.0, revisão 2.0.8 (dezembro de 2026). A versão anterior em uso é a 1.3; este documento se chamava "Open Design 1.0" até ser renumerado.
 
 **Status:** Especificação aprovada nas avaliações do site de amostra. As mudanças estão no registro da seção 19, as notas de pesquisa na seção 20 as regras de produto e usabilidade na seção 21 e os componentes para apps na seção 22.
 
@@ -341,7 +341,7 @@ Por que assim:
 - **Independente da família.** O afastamento faz o anel ficar sobre a superfície, não sobre a cor do controle. Por isso a separação preta deixou de ser necessária: o próprio vão faz esse papel. É o mesmo princípio do Atlassian (2 px, afastado) e do Radix (anel de 2 px). O Carbon usa 2 px branco no tema escuro; o Fluent, 2 px com um traço interno.
 - **Combina com os estados.** Em erro, a borda vermelha fica e o anel aparece por fora. Em selecionado, o container fica e o anel aparece por fora. O anel nunca troca de cor.
 - **Para dentro só quando precisa.** Dentro de listas e menus que rolam, um anel para fora seria cortado. Nesses casos o anel vai para dentro, encostado na borda externa do item (−2 px com 2 px de espessura). Segundo o documento de entendimento da 2.4.13, esse é o menor indicador de 2 px que passa no AAA: o que não passaria é um anel afastado da borda para dentro, que precisaria de 3 px. A troca de pixels vai do fundo do item para o branco: 14:1 no container, 10:1 na elevada, 7 a 8:1 nos containers de família.
-- **Nada desenhado onde o anel entra.** Um contorno colorido no mesmo lugar do anel para dentro faz a troca ficar abaixo de 3:1 (acento para branco dá 1,9 a 2,1:1). Por isso o item de menu marcado usa só o ✓ (8.4). O seletor de opção em lista (contorno de 2 px no acento, 8.2) tem o mesmo problema e está em aberto.
+- **Nada desenhado onde o anel entra.** Um contorno colorido no mesmo lugar do anel para dentro faz a troca ficar abaixo de 3:1 (acento para branco dá 1,9 a 2,1:1). Por isso o item de menu marcado usa só o ✓ (8.4). O seletor de opção em lista segue a mesma regra desde 2.0.8 (8.2).
 - **Campos.** Além do anel, a borda do campo vai para `border.emphasis`.
 - **Alto contraste do sistema.** O anel usa `outline`, que o modo de cores forçadas troca sozinho pela cor de destaque do sistema.
 - **Nunca coberto (2.4.11 e 2.4.12).** Nenhuma parte do elemento focado fica sob barra fixa, folha, snackbar ou FAB. No contêiner que rola: `scroll-padding-top` = altura da barra superior + 8 px; `scroll-padding-bottom` = barra inferior (ou folha aberta) + 8 px. Snackbar e FAB não cobrem item focado: ao focar algo embaixo deles, a página rola.
@@ -845,7 +845,7 @@ Chips selecionáveis utilizam container tonal como padrão. Borda é opcional.
 |---|---|
 | Chip | Fundo no container da família, texto do container, ✓ |
 | Segmented Control | Só cinza: bloco em `surface.elevated` com sombra baixa, sobre o trilho `surface.container-high`. Sem cor da família, como na 1.3 |
-| Seletor de opção em lista (tamanho do tabuleiro, opções de folha inferior) | Fundo neutro, contorno de 2 px no acento, ✓ no acento, como na 1.3 |
+| Seletor de opção em lista (tamanho do tabuleiro, opções de folha inferior) | Fundo neutro, ✓ no acento e título em 600, sem contorno (2.0.8; antes tinha contorno de 2 px no acento, que ficava sob o anel de foco) |
 | Cartão de seleção e item de navegação | Fundo no container da família; o cartão de opção também ganha contorno de 2 px no acento |
 
 ### Segmented Control
@@ -1647,7 +1647,7 @@ Situação depois da revisão 2.0.6 (a revisão geral, com o que ainda falta, es
 | Regras de produto e usabilidade | Criadas em 2.0.4; conflitos em aberto | 21.9 |
 | Componentes para apps | Alta em 2.0.5; quatro da média em 2.0.6; o resto fica para cada projeto | 22.3, 22.4 |
 | Análise AAA | Aplicada em 2.0.6 e 2.0.7; botões ficam em 14 px/600 (AA) e erro em diálogo e folha vai numa faixa | `docs/analise-aaa-2.0.md` |
-| Seletor de opção em lista com foco | Contorno de acento e anel no mesmo lugar (3.5); em aberto | 8.2 |
+| Seletor de opção em lista com foco | Resolvido em 2.0.8: só o ✓, sem contorno | 8.2 |
 
 Para validar no uso real: superfícies e sombras em telas de celular com brilho baixo; o anel de foco no Android (onde a navegação por teclado é rara, mas existe com teclado físico e acessibilidade).
 
@@ -1695,6 +1695,10 @@ A prioridade é construir uma base sólida de tokens, superfícies, cores, tipog
 ---
 
 # 19. Registro de mudanças
+
+## 2.0.8 (dezembro de 2026): seletor de opção só com ✓
+
+- **Seletor de opção em lista** (8.2): a opção escolhida mostra só o ✓ em acento, com o título em 600, como o item de menu marcado. O contorno de 2 px no acento saiu: ficava nos mesmos pixels do anel de foco para dentro, e a troca de acento para branco não chegava a 3:1 (WCAG 2.4.13).
 
 ## 2.0.7 (dezembro de 2026): decisões das amostras
 

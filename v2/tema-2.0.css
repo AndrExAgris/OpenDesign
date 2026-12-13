@@ -1,4 +1,4 @@
-/* Open Design 2.0: tema (revisão 2.0.7). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
+/* Open Design 2.0: tema (revisão 2.0.8). Carregar depois de tokens.css, components/bundle.css e v2/tokens-2.0.css.
    Só vale com <html data-od-versao="2.0">: sem o atributo, nada aqui se aplica e a versão atual fica intacta.
    Os componentes continuam os mesmos (classes e variáveis da versão atual); este arquivo mapeia as variáveis que eles
    consomem para os tokens semânticos da 2.0 e muda só o comportamento que a especificação muda.
@@ -278,7 +278,9 @@
 /* Item de menu marcado (2.0.6): só o ✓ em acento, sem contorno. O contorno ficava nos mesmos pixels do anel de foco para dentro,
    e a troca acento → branco não chegava a 3:1 (WCAG 2.4.13). */
 [data-od-versao="2.0"] .menu-item[aria-checked="true"] { font-weight: 600; }
-[data-od-versao="2.0"] .linha-config:is([aria-checked="true"], [aria-selected="true"]) { background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--accent-primary-foreground); border-radius: var(--raio-controle); }
+/* Seletor de opção em lista (2.0.8): como o menu, só o ✓ em acento e o título em 600, sem contorno (o contorno ficava sob o anel de foco). */
+[data-od-versao="2.0"] .linha-config:is([aria-checked="true"], [aria-selected="true"]) { background: transparent; box-shadow: none; }
+[data-od-versao="2.0"] .linha-config:is([aria-checked="true"], [aria-selected="true"]) .linha-titulo { font-weight: 600; }
 [data-od-versao="2.0"] :is(.linha-config, .menu-item)[aria-checked="true"] > .icone:last-child,
 [data-od-versao="2.0"] .linha-config[aria-selected="true"] > .icone:last-child { color: var(--accent-primary-foreground); }
 /* Paginação: números sempre brancos; a página atual só muda o fundo, para o container da família. */
