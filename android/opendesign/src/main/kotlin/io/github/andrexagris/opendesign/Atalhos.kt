@@ -2,6 +2,8 @@ package io.github.andrexagris.opendesign
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,13 +19,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -39,40 +40,40 @@ import androidx.compose.ui.unit.dp
 /*
  * Cartões de atalho (categorias, grupos, jogos, ferramentas), vindos do Minijogos, do Assistente de Tabuleiro
  * (AtQuadroIcone, AtCartaoGrade, AtGrade2) e do Ferramentas (FtQuadroIcone, FtCartaoGrade, FtGrade2, FtAtalho).
- * A cor de cada categoria é uma das doze famílias (OdTema.cores.familias[OdCor.X.ordinal]): é identidade da
- * categoria, a única exceção à regra de usar só primária e secundária. Duas variantes; o padrão está em decisão.
+ * A cor de cada categoria é uma das doze famílias (odCorCategoria(OdCor.X)): é identidade da categoria, a única
+ * exceção à regra de usar só a família de destaque. Como na Web (8.5), o cartão de categoria usa o container da
+ * família, com ícone no acento e nome no texto do container; nada tem sombra.
  */
 
 /** Estilo do cartão de atalho. */
 enum class OdEstiloAtalho {
-    /** Minijogos: quadrado, fundo inteiro na cor em tom suave (18% sobre a superfície), ícone na cor forte, só o nome. */
+    /** Quadrado no container da família, ícone no acento, só o nome (coleções curtas, como jogos). */
     Suave,
-    /** Assistente e Ferramentas: cartão neutro com o quadro grafite do ícone, nome e descrição. */
+    /** Cartão neutro (superfície container) com o quadro do ícone, nome e descrição (coleções com explicação). */
     Quadro,
 }
 
-/** Cor da família [cor] no tema atual, para usar como cor de categoria. */
+/** Cor (ação) da família [cor] no tema atual, para usar como cor de categoria nos componentes abaixo. */
 @Composable
 fun odCorCategoria(cor: OdCor): Color = OdTema.cores.familias[cor.ordinal].cor
 
-/**
- * Quadro do ícone: base grafite (a mesma nos dois modos) com 12% da cor, ícone na cor clareada, um fio de luz em cima e
- * sombra leve. Nunca usa o "fundo" da família (com o laranja vira marrom).
- */
+/** A família completa (container, acento, texto) de uma cor de categoria; cores fora das famílias viram uma família aproximada. */
+@Composable
+fun odFamiliaCategoria(cor: Color): OdFamilia {
+    val c = OdTema.cores
+    return c.familias.firstOrNull { it.cor == cor || it.texto == cor } ?: OdFamilia(
+        cor = cor, texto = lerp(cor, Color.White, 0.35f), fundo = lerp(c.superficie, cor, 0.35f), sobre = Color.White,
+        fundoTexto = lerp(cor, Color.White, 0.8f), hover = cor, pressionado = cor,
+    )
+}
+
+/** Quadro do ícone: container da família com o ícone no acento, sem sombra (8.5). */
 @Composable
 fun OdQuadroIcone(icone: ImageVector, cor: Color, tamanho: Dp, modifier: Modifier = Modifier) {
-    val c = OdTema.cores
+    val f = odFamiliaCategoria(cor)
     val forma = RoundedCornerShape(tamanho * 0.26f)
-    Box(
-        modifier.size(tamanho).shadow(3.dp, forma).clip(forma)
-            .background(lerp(c.quadroIcone, cor, 0.12f))
-            .drawWithContent {
-                drawContent()
-                drawLine(Color.White.copy(alpha = 0.14f), Offset(0f, 0.5f), Offset(size.width, 0.5f), strokeWidth = 1.dp.toPx())
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(icone, null, Modifier.size(tamanho * 0.48f), tint = lerp(cor, Color.White, 0.22f))
+    Box(modifier.size(tamanho).clip(forma).background(f.fundo), contentAlignment = Alignment.Center) {
+        Icon(icone, null, Modifier.size(tamanho * 0.48f), tint = f.texto)
     }
 }
 
@@ -94,18 +95,21 @@ fun OdCartaoAtalho(
     canto: (@Composable () -> Unit)? = null,
 ) {
     val c = OdTema.cores
+    val f = odFamiliaCategoria(cor)
     val forma = RoundedCornerShape(OdRaios.painel)
     val suave = estilo == OdEstiloAtalho.Suave
-    val fundo = if (suave) lerp(c.superficie, cor, 0.18f) else c.superficie
-    val luz = c.vidroBorda.copy(alpha = c.vidroBorda.alpha * 0.6f)
+    val fundo = when { indisponivel -> c.superficieDesabilitada; suave -> f.fundo; else -> c.superficie }
+    val interacao = remember { MutableInteractionSource() }
+    val pressionado by interacao.collectIsPressedAsState()
+    val camada = if (suave) f.fundoTexto else c.texto
     Box(
         modifier.then(if (suave) Modifier.aspectRatio(1f) else Modifier.fillMaxHeight())
-            .shadow(if (suave) 1.dp else 2.dp, forma).clip(forma).background(fundo)
+            .odProfundidade(interacao).clip(forma).background(fundo)
             .drawWithContent {
                 drawContent()
-                if (!suave) drawLine(luz, Offset(0f, 0.5f), Offset(size.width, 0.5f), strokeWidth = 1.dp.toPx())
+                if (pressionado) drawRect(camada.copy(alpha = OdOpacidades.pressionado))
             }
-            .clickable(role = Role.Button, onClick = aoClicar)
+            .clickable(interactionSource = interacao, indication = null, role = Role.Button, onClick = aoClicar)
             .semantics(mergeDescendants = true) {
                 contentDescription = listOfNotNull(nome, texto?.takeIf { !suave }).joinToString(". ")
                 if (indisponivel) stateDescription = "Indisponível"
@@ -113,19 +117,22 @@ fun OdCartaoAtalho(
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            Modifier.fillMaxWidth().alpha(if (indisponivel) 0.55f else 1f)
+            Modifier.fillMaxWidth()
                 .padding(horizontal = if (suave) 6.dp else OdEspacos.e2, vertical = if (suave) OdEspacos.e2 else OdEspacos.e3),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp, if (suave) Alignment.CenterVertically else Alignment.Top),
         ) {
             if (suave) {
-                Icon(icone, null, Modifier.fillMaxWidth(0.36f).aspectRatio(1f), tint = lerp(cor, c.texto, 0.18f))
-                Text(nome, style = OdTema.tipografia.uiMedio, color = c.texto, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Icon(icone, null, Modifier.fillMaxWidth(0.36f).aspectRatio(1f), tint = if (indisponivel) c.textoDesabilitado else f.texto)
+                // U14: nome inteiro, até 3 linhas.
+                Text(nome, style = OdTema.tipografia.uiMedio, color = if (indisponivel) c.textoDesabilitado else f.fundoTexto, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
             } else {
-                OdQuadroIcone(icone, cor, 64.dp, Modifier.padding(bottom = 6.dp))
-                Text(nome, style = OdTema.tipografia.uiSubtitulo, color = c.texto, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (indisponivel) Box(Modifier.padding(bottom = 6.dp).size(64.dp).clip(RoundedCornerShape(64.dp * 0.26f)).background(c.superficieAlta), contentAlignment = Alignment.Center) {
+                    Icon(icone, null, Modifier.size(64.dp * 0.48f), tint = c.textoDesabilitado)
+                } else OdQuadroIcone(icone, cor, 64.dp, Modifier.padding(bottom = 6.dp))
+                Text(nome, style = OdTema.tipografia.uiSubtitulo, color = if (indisponivel) c.textoDesabilitado else c.texto, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 if (!texto.isNullOrBlank()) {
-                    Text(texto, style = OdTema.tipografia.uiPequeno, color = c.texto2, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text(texto, style = OdTema.tipografia.uiPequeno, color = if (indisponivel) c.textoDesabilitado else c.texto2, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

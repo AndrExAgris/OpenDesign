@@ -56,9 +56,9 @@ fun OdInterruptor(ligado: Boolean, aoMudar: ((Boolean) -> Unit)?, modifier: Modi
         colors = SwitchDefaults.colors(
             checkedThumbColor = c.primaria.sobre, checkedTrackColor = c.primaria.cor,
             checkedBorderColor = Color.Transparent, checkedIconColor = c.primaria.cor,
-            uncheckedThumbColor = c.texto2, uncheckedTrackColor = c.superficieSutil, uncheckedBorderColor = c.bordaControle,
-            disabledCheckedThumbColor = c.textoDesabilitado, disabledCheckedTrackColor = c.superficieSutil, disabledCheckedBorderColor = c.borda,
-            disabledUncheckedThumbColor = c.textoDesabilitado, disabledUncheckedTrackColor = c.superficieSutil, disabledUncheckedBorderColor = c.borda,
+            uncheckedThumbColor = c.texto2, uncheckedTrackColor = c.superficieAlta, uncheckedBorderColor = c.bordaControle,
+            disabledCheckedThumbColor = c.textoDesabilitado, disabledCheckedTrackColor = c.superficieDesabilitada, disabledCheckedBorderColor = Color.Transparent,
+            disabledUncheckedThumbColor = c.textoDesabilitado, disabledUncheckedTrackColor = c.superficieDesabilitada, disabledUncheckedBorderColor = Color.Transparent,
         ),
     )
 }
@@ -70,13 +70,13 @@ fun OdGrupoConfig(titulo: String?, modifier: Modifier = Modifier, linhas: @Compo
     val forma = RoundedCornerShape(OdRaios.painel)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(OdEspacos.e2)) {
         if (titulo != null) Text(
-            titulo, style = OdTema.tipografia.uiPequeno.copy(fontWeight = FontWeight.SemiBold), color = c.texto2,
+            titulo, style = OdTema.tipografia.labelLg, color = c.texto2,
             modifier = Modifier.padding(horizontal = OdEspacos.e1).semantics { heading() },
         )
-        // A cor da borda aparece entre as linhas (espaço de 1 dp): divisórias sem desenhar nada a mais.
+        // Sem contorno (a superfície já separa); a cor do divisor aparece no espaço de 1 dp entre as linhas.
         Column(
-            Modifier.fillMaxWidth().clip(forma).border(OdMedidas.bordaFina, c.borda, forma).background(c.borda),
-            verticalArrangement = Arrangement.spacedBy(OdMedidas.bordaFina), content = linhas,
+            Modifier.fillMaxWidth().clip(forma).background(c.borda),
+            verticalArrangement = Arrangement.spacedBy(OdMedidas.divisor), content = linhas,
         )
     }
 }
@@ -97,15 +97,15 @@ fun OdLinhaConfig(
     val corTexto = when { !habilitado -> c.textoDesabilitado; perigo -> c.erro.texto; else -> c.texto }
     Row(
         modifier.fillMaxWidth().background(c.superficie)
-            .heightIn(min = maxOf(OdMedidas.alvoToque, 56.dp * OdTema.densidade.fator))
+            .heightIn(min = if (descricao != null) 56.dp else maxOf(OdMedidas.alvoToque, OdTema.densidade.alturaItemLista))
             .padding(horizontal = OdEspacos.e4, vertical = OdEspacos.e2 * OdTema.densidade.fator),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(OdEspacos.e3),
     ) {
         if (icone != null) Icon(icone, null, Modifier.size(20.dp), tint = when { !habilitado -> c.textoDesabilitado; perigo -> c.erro.texto; else -> c.texto2 })
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(titulo, style = t.uiMedio, color = corTexto)
-            if (descricao != null) Text(descricao, style = t.uiPequeno, color = if (habilitado) c.texto2 else c.textoDesabilitado)
+            Text(titulo, style = t.bodyLg.copy(fontWeight = FontWeight.Medium), color = corTexto)
+            if (descricao != null) Text(descricao, style = t.bodyMdParagrafo, color = if (habilitado) c.texto2 else c.textoDesabilitado)
         }
         CompositionLocalProvider(LocalContentColor provides c.texto2) { final() }
     }
@@ -159,8 +159,8 @@ private fun OdLinhaConfigCabecalho(titulo: String, descricao: String?, icone: Im
     Row(horizontalArrangement = Arrangement.spacedBy(OdEspacos.e3), verticalAlignment = Alignment.CenterVertically) {
         if (icone != null) Icon(icone, null, Modifier.size(20.dp), tint = c.texto2)
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(titulo, style = OdTema.tipografia.uiMedio, color = c.texto)
-            if (descricao != null) Text(descricao, style = OdTema.tipografia.uiPequeno, color = c.texto2)
+            Text(titulo, style = OdTema.tipografia.bodyLg.copy(fontWeight = FontWeight.Medium), color = c.texto)
+            if (descricao != null) Text(descricao, style = OdTema.tipografia.bodyMdParagrafo, color = c.texto2)
         }
     }
 }
@@ -172,7 +172,7 @@ fun <T> OdSegmentado(opcoes: List<Pair<T, String>>, selecionada: T, aoEscolher: 
     val forma = RoundedCornerShape(OdRaios.controle)
     val formaItem = RoundedCornerShape(OdRaios.controle - 2.dp)
     Row(
-        modifier.fillMaxWidth().clip(forma).background(c.superficieSutil).border(OdMedidas.bordaFina, c.borda, forma).padding(3.dp),
+        modifier.fillMaxWidth().clip(forma).background(c.superficieAlta).padding(3.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         opcoes.forEach { (valor, rotulo) ->
@@ -182,10 +182,10 @@ fun <T> OdSegmentado(opcoes: List<Pair<T, String>>, selecionada: T, aoEscolher: 
                     .then(if (sel) Modifier.odSombra(OdTema.sombras.baixa, formaItem) else Modifier)
                     .clip(formaItem).background(if (sel) c.superficieElevada else Color.Transparent)
                     .selectable(selected = sel, role = Role.RadioButton) { aoEscolher(valor) }
-                    .heightIn(min = maxOf(OdTema.densidade.alturaControle - 8.dp, 40.dp)),
+                    .heightIn(min = maxOf(OdTema.densidade.alturaControle - 6.dp, 40.dp)),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(rotulo, style = OdTema.tipografia.uiMedio, color = if (sel) c.texto else c.texto2, maxLines = 1)
+                Text(rotulo, style = OdTema.tipografia.labelLg.copy(fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Medium), color = if (sel) c.texto else c.texto2, maxLines = 1)
             }
         }
     }

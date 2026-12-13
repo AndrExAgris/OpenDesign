@@ -65,7 +65,7 @@ fun OdPainel(modifier: Modifier = Modifier, titulo: String? = null, conteudo: @C
     val c = OdTema.cores
     val forma = RoundedCornerShape(OdRaios.painel)
     Column(
-        modifier.fillMaxWidth().background(c.superficie, forma).border(OdMedidas.bordaFina, c.borda, forma).padding(OdEspacos.e4),
+        modifier.fillMaxWidth().background(c.superficie, forma).padding(OdEspacos.e4 * OdTema.densidade.fator),
         verticalArrangement = Arrangement.spacedBy(OdEspacos.e3),
     ) {
         if (titulo != null) Text(titulo, style = OdTema.tipografia.uiSubtitulo, color = c.texto)
