@@ -42,6 +42,7 @@ def variaveis(*corpos):
 
 BASE = variaveis(*blocos(TOKENS, ":root"), *blocos(COMPONENTES, ":root"))
 OLED = variaveis(*blocos(TOKENS, ':root[data-superficie="oled"]'))
+ARDOSIA = variaveis(*blocos(TOKENS, ':root[data-superficie="ardosia"]'))
 DENS = {d: variaveis(*blocos(COMPONENTES, f':root[data-densidade="{d}"]')) for d in ("compacta", "equilibrada", "arejada")}
 
 
@@ -219,10 +220,22 @@ k.append('''    companion object {
     }
 }
 
-/** Todas as cores do tema, já com a família escolhida e a superfície (padrão ou OLED). */
+/** O fundo que a pessoa escolhe na Aparência (3.2). id igual ao da Web (data-superficie). */
+enum class OdFundo(val id: String, val nome: String) {
+    Cinza("padrao", "Cinza"),
+    Ardosia("ardosia", "Ardósia"),
+    Oled("oled", "OLED");
+
+    companion object {
+        fun deId(id: String?): OdFundo? = entries.firstOrNull { it.id == id }
+    }
+}
+
+/** Todas as cores do tema, já com a família escolhida e o fundo (Cinza, Ardósia ou OLED). */
 @Immutable
 data class OdCores(
-    val oled: Boolean,
+    /** O fundo escolhido na Aparência ([fundo] é a cor do fundo do app). */
+    val opcaoFundo: OdFundo,
 ''')
 for nome, _, doc in PAPEIS:
     if doc:
@@ -244,7 +257,10 @@ k.append('''    /** Referência das escalas de instrumento: o acento da família
     val graficoSequencial: List<Color>,
     val graficoDivergente: List<Color>,
     val graficoTermica: List<Color>,
-)
+) {
+    /** true no fundo OLED (preto absoluto). */
+    val oled: Boolean get() = opcaoFundo == OdFundo.Oled
+}
 
 ''')
 k.append("private val familias = listOf(\n" + "".join(f"    {familia(f['id'])}, // {f['id']}\n" for f in FAMILIAS) + ")\n\n")
@@ -260,33 +276,34 @@ def papeis(extra=None):
     return "".join(out)
 
 
-k.append(f'''/** Monta as cores com a família escolhida. oled = true troca as superfícies pela escala OLED (3.2). */
-fun odCores(familia: OdCor = OdCor.Laranja, oled: Boolean = false, familiaPersonalizada: OdFamilia? = null): OdCores {{
+def construtor(fundo, extra=None):
+    return f'''OdCores(
+        opcaoFundo = OdFundo.{fundo},
+{papeis(extra)}        escalaReferencia = p.texto,
+        primaria = p,
+        secundaria = familias[OdCor.VerdePetroleo.ordinal],
+        sucesso = {semantica("success", extra)},
+        erro = {semantica("error", extra)},
+        aviso = {semantica("warning", extra)},
+        info = {semantica("info", extra)},
+        familias = familias,
+        graficoCategorica = graficoCategorica, graficoSequencial = graficoSequencial, graficoDivergente = graficoDivergente, graficoTermica = graficoTermica,
+    )'''
+
+
+k.append(f'''/** Monta as cores com a família e o fundo escolhidos (3.2): Cinza (padrão), Ardósia (cinza azulado) ou OLED (preto). */
+fun odCores(familia: OdCor = OdCor.Laranja, fundo: OdFundo = OdFundo.Cinza, familiaPersonalizada: OdFamilia? = null): OdCores {{
     val p = familiaPersonalizada ?: familias[familia.ordinal]
-    return if (oled) OdCores(
-        oled = true,
-{papeis(OLED)}        escalaReferencia = p.texto,
-        primaria = p,
-        secundaria = familias[OdCor.VerdePetroleo.ordinal],
-        sucesso = {semantica("success", OLED)},
-        erro = {semantica("error", OLED)},
-        aviso = {semantica("warning", OLED)},
-        info = {semantica("info", OLED)},
-        familias = familias,
-        graficoCategorica = graficoCategorica, graficoSequencial = graficoSequencial, graficoDivergente = graficoDivergente, graficoTermica = graficoTermica,
-    ) else OdCores(
-        oled = false,
-{papeis()}        escalaReferencia = p.texto,
-        primaria = p,
-        secundaria = familias[OdCor.VerdePetroleo.ordinal],
-        sucesso = {semantica("success")},
-        erro = {semantica("error")},
-        aviso = {semantica("warning")},
-        info = {semantica("info")},
-        familias = familias,
-        graficoCategorica = graficoCategorica, graficoSequencial = graficoSequencial, graficoDivergente = graficoDivergente, graficoTermica = graficoTermica,
-    )
+    return when (fundo) {{
+        OdFundo.Cinza -> {construtor("Cinza")}
+        OdFundo.Ardosia -> {construtor("Ardosia", ARDOSIA)}
+        OdFundo.Oled -> {construtor("Oled", OLED)}
+    }}
 }}
+
+/** Forma da 2.0: oled = true é o fundo OLED; false, o Cinza. */
+fun odCores(familia: OdCor, oled: Boolean, familiaPersonalizada: OdFamilia? = null): OdCores =
+    odCores(familia, if (oled) OdFundo.Oled else OdFundo.Cinza, familiaPersonalizada)
 ''')
 (SAIDA / "GeradoCores.kt").write_text("".join(k))
 

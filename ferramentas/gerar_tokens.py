@@ -3,6 +3,13 @@ Uso, na raiz do repositório: python3 ferramentas/gerar_tokens.py"""
 import json
 from pathlib import Path
 
+# Versão do Open Design: o arquivo VERSION na raiz (versionamento semântico).
+VERSAO = (Path(__file__).resolve().parents[1] / "VERSION").read_text().strip()
+
+# Fundo Ardósia (3.2): o cinza do padrão com um pouco de azul. Ver especificação, 3.2.
+ARDOSIA = {"surface-base": "#15181C", "surface-container": "#272A2F", "surface-container-high": "#30343A", "surface-elevated": "#3C4147",
+           "border-subtle": "#373C41", "border-default": "#4D5359", "border-control": "#757B83", "border-emphasis": "#989FA7"}
+
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "tokens"
 
@@ -145,6 +152,9 @@ for f in FAMILIAS:
 css.append('/* Opção OLED (3.2): escala própria, com degraus como os do padrão (1,15; 1,11; 1,21) a partir do preto.')
 css.append('   A primeira camada fica acima da faixa em que a tela OLED esmaga os pretos. Sem sombra visível no preto, o contorno do que flutua sobe para 16%. */')
 css.append(':root[data-superficie="oled"] { --surface-base: #000000; --surface-container: #151515; --surface-container-high: #1F1F1F; --surface-elevated: #2E2E2E; --border-overlay: rgb(255 255 255 / 0.16); }')
+css.append('/* Opção Ardósia (3.2): cinza azulado, nos mesmos degraus de luminosidade (OKLCH L) do padrão, com croma de 0,009 a 0,014 no matiz 255.')
+css.append('   Superfícies e contornos mudam juntos; texto e famílias continuam os mesmos, e os contrastes ficam a menos de 1% dos do padrão. */')
+css.append(':root[data-superficie="ardosia"] { ' + ' '.join(f'--{k}: {v};' for k, v in ARDOSIA.items()) + ' }')
 css.append("/* Cor de categoria: data-categoria com o id da família (violet). */")
 for f in FAMILIAS:
     i = f[0]
@@ -152,10 +162,12 @@ for f in FAMILIAS:
                f'--category-accent: var(--primitive-color-{i}-accent); --category-action: var(--primitive-color-{i}-action); }}')
 (SAIDA / "tokens.css").write_text("\n".join(css) + "\n")
 
-dados = {"name": "Open Design", "version": "2.0", "source": "especificacao/open-design.md",
+dados = {"name": "Open Design", "version": VERSAO, "source": "especificacao/open-design.md",
          "families": [dict(zip(["id", "label", "action", "onAction", "accent", "container", "onContainer", "hover", "pressed"], f)) for f in FAMILIAS],
          "semantic": {k: {"label": v[0], "color": v[1]} for k, v in SEMANTICAS.items()},
          "charts": PALETAS, "chartAdjacentOrder": {"withoutOthers": {"2": [1, 2], "3": [1, 2, 3], "4": [1, 2, 5, 3], "5": [1, 2, 5, 6, 3], "6": [1, 2, 4, 3, 5, 6]}, "withOthers": {"3": [2, 5, 7], "4": [2, 3, 5, 7], "5": [2, 1, 3, 5, 7], "6": [1, 2, 5, 3, 4, 7]}},
+         "ardosia": {"base": ARDOSIA["surface-base"], "container": ARDOSIA["surface-container"], "containerHigh": ARDOSIA["surface-container-high"], "elevated": ARDOSIA["surface-elevated"],
+                     "borderSubtle": ARDOSIA["border-subtle"], "borderDefault": ARDOSIA["border-default"], "borderControl": ARDOSIA["border-control"], "borderEmphasis": ARDOSIA["border-emphasis"]},
          "oled": {"base": "#000000", "container": "#151515", "containerHigh": "#1F1F1F", "elevated": "#2E2E2E", "borderOverlay": "rgb(255 255 255 / 0.16)"},
          "typeScale": [{"token": n.replace("-", "."), "size": t, "lineHeight": l, "weight": p} for n, t, l, p in ESCALA]}
 (SAIDA / "tokens.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n")

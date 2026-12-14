@@ -3,7 +3,7 @@
    O projeto declara os padrões no <html> (data-familia, data-densidade); o que o usuário escolher fica guardado e vence o padrão.
    Preferências e atributos que elas escrevem no <html>:
      familia      orange, teal, violet...                    data-familia      (cor de destaque)
-     superficie   padrao | oled                              data-superficie   (fundo preto)
+     superficie   padrao | ardosia | oled                    data-superficie   (fundo: cinza, cinza azulado ou preto)
      toque        afunda | fixo                              data-od-toque     (profundidade ao toque)
      movimento    completo | reduzido | nenhum               data-movimento    (sem escolha, segue o sistema)
      densidade    compacta | equilibrada | arejada           data-densidade
@@ -388,13 +388,13 @@
   /* Textos da Aparência em português e inglês, pelo lang do <html>. Página que troca de idioma chama OpenDesign.montarAparencia(true). */
   var TEXTOS = {
     pt: { familias: ['Laranja', 'Verde-petróleo', 'Violeta', 'Ameixa', 'Esmeralda', 'Samambaia', 'Cobre', 'Dourado', 'Aço', 'Grafite', 'Vinho', 'Azul abissal'],
-      destaque: 'Cor de destaque', oled: 'Modo OLED', oledDescricao: 'Fundo preto puro, que economiza bateria em telas OLED',
+      destaque: 'Cor de destaque', fundo: 'Fundo', cinza: 'Cinza', ardosia: 'Ardósia', oled: 'OLED',
       toque: 'Profundidade ao toque', toqueDescricao: 'Botões e cartões afundam de leve ao serem pressionados',
       animacoes: 'Animações', nenhum: 'Sem animação', reduzido: 'Reduzidas', completo: 'Completas',
       densidade: 'Densidade', compacta: 'Compacta', equilibrada: 'Padrão', arejada: 'Confortável',
       restaurar: 'Restaurar o padrão', restaurada: 'Aparência restaurada.', desfazer: 'Desfazer', aparencia: 'Aparência', resumoDensidade: 'densidade' },
     en: { familias: ['Orange', 'Teal', 'Violet', 'Plum', 'Emerald', 'Fern', 'Copper', 'Gold', 'Steel', 'Graphite', 'Wine', 'Abyssal blue'],
-      destaque: 'Accent color', oled: 'OLED mode', oledDescricao: 'Pure black background, which saves battery on OLED screens',
+      destaque: 'Accent color', fundo: 'Background', cinza: 'Gray', ardosia: 'Slate', oled: 'OLED',
       toque: 'Press depth', toqueDescricao: 'Buttons and cards sink slightly when pressed',
       animacoes: 'Animations', nenhum: 'No animation', reduzido: 'Reduced', completo: 'Full',
       densidade: 'Density', compacta: 'Compact', equilibrada: 'Default', arejada: 'Comfortable',
@@ -420,8 +420,8 @@
       telas[i].innerHTML =
         '<div class="config-grupo"><span class="rotulo">' + x.destaque + ': <span data-od-valor="familia">' + x.familias[0] + '</span></span><div class="amostras-cor" role="group" aria-label="' + x.destaque + '">' +
         FAMILIAS.map(function (f, k) { var nome = x.familias[k]; return '<button type="button" class="amostra-cor" data-od-definir="familia=' + f + '" style="--cor:var(--primitive-color-' + f + '-action);--sobre:var(--primitive-color-' + f + '-on-action)" aria-label="' + nome + '" title="' + nome + '">' + svg(MARCA, 'icone-p') + '</button>'; }).join('') + '</div></div>' +
+        segmentado(x.fundo, 'superficie', [['padrao', x.cinza], ['ardosia', x.ardosia], ['oled', x.oled]]) +
         '<div class="lista-config">' +
-        interruptor(x.oled, x.oledDescricao, 'superficie', 'oled', 'padrao') +
         interruptor(x.toque, x.toqueDescricao, 'toque', 'afunda', 'fixo') +
         '</div>' +
         segmentado(x.animacoes, 'movimento', [['nenhum', x.nenhum], ['reduzido', x.reduzido], ['completo', x.completo]]) +

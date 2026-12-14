@@ -68,7 +68,7 @@ def main():
     a = ap.parse_args()
 
     destino = Path(a.destino).resolve()
-    versao = json.loads((RAIZ / "tokens/tokens.json").read_text())["version"]
+    versao = (RAIZ / "VERSION").read_text().strip()
     tag = git("describe", "--tags", "--exact-match") or f"v{versao} (sem tag)"
     commit = git("rev-parse", "HEAD") or "desconhecido"
     if git("status", "--porcelain"):
@@ -116,6 +116,8 @@ def main():
         "Não edite estes arquivos: as mudanças do design system são feitas no repositório OpenDesign. "
         "Para atualizar, rode na raiz dele:\n\n"
         f"    python3 ferramentas/instalar.py {a.parte} <caminho desta pasta>{' --icones' if a.icones else ''}\n\n"
+        f"O projeto registra a versão em uso (`{versao}`) no arquivo OPEN-DESIGN-VERSAO da raiz dele; "
+        "o que mudou desde então está no CHANGELOG.md do OpenDesign.\n\n"
         "Registro da cópia (usado pelo script para detectar edições locais):\n\n"
         "```json\n" + json.dumps(dados, indent=1, ensure_ascii=False) + "\n```\n"
     )

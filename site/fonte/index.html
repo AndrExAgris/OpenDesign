@@ -18,7 +18,7 @@
 <header class="am-topo">
   <div class="am-topo-linha">
     <button class="botao botao-icone botao-terciario am-abrir-indice" type="button" aria-label="Seções" aria-controls="am-indice" aria-expanded="false" data-am-indice><svg class="icone" data-i="menu-2"></svg></button>
-    <a class="am-marca" href="#inicio"><span class="am-logo" aria-hidden="true"></span><span>Open Design</span><span class="am-versao-num">2.0</span></a>
+    <a class="am-marca" href="#inicio"><span class="am-logo" aria-hidden="true"></span><span>Open Design</span><span class="am-versao-num">2.1</span></a>
     <span class="empurra"></span>
     <button class="botao botao-icone botao-terciario" type="button" aria-label="Ajustes" title="Ajustes" data-od-alternar="am-ajustes" aria-expanded="false" aria-haspopup="dialog"><svg class="icone" data-i="settings"></svg></button>
   </div>
@@ -44,7 +44,7 @@
       <p class="am-destaque">Um design system para apps e sites de tema escuro.</p>
       <p>O Open Design reúne cores, tipografia, componentes, padrões de tela e regras de uso, para que produtos diferentes sejam confortáveis de ler, fáceis de tocar e acessíveis a qualquer pessoa, na Web e no Android.</p>
       <p>Este site mostra o sistema em funcionamento. Tudo o que aparece aqui, dos botões às telas de app, é feito com os próprios tokens e componentes do Open Design, por isso serve como referência para quem projeta e para quem programa.</p>
-      <div class="aviso" data-tipo="info"><svg class="icone" data-i="settings"></svg><div><p class="aviso-titulo">Experimente enquanto navega</p><p>Abra os ajustes, no canto superior direito, para trocar a cor de destaque, ligar o modo OLED, mudar a densidade, as animações e a profundidade ao toque. A página inteira muda junto, inclusive os celulares de exemplo. Esse menu também é um exemplo: é a Aparência pronta do sistema.</p></div></div>
+      <div class="aviso" data-tipo="info"><svg class="icone" data-i="settings"></svg><div><p class="aviso-titulo">Experimente enquanto navega</p><p>Abra os ajustes, no canto superior direito, para trocar a cor de destaque e o fundo (Cinza, Ardósia ou OLED), mudar a densidade, as animações e a profundidade ao toque. A página inteira muda junto, inclusive os celulares de exemplo. Esse menu também é um exemplo: é a Aparência pronta do sistema.</p></div></div>
       <ul class="am-partes">
         <li><a class="painel painel-interativo" href="#fundamentos"><svg class="icone" data-i="palette"></svg><strong>Fundamentos</strong><span>Cores, superfícies, tipografia, espaçamento, raios, sombras e ícones.</span></a></li>
         <li><a class="painel painel-interativo" href="#componentes"><svg class="icone" data-i="components"></svg><strong>Componentes</strong><span>Botões, campos, seleção, navegação, cartões, listas, diálogos e dados.</span></a></li>
@@ -57,7 +57,7 @@
         <ul>
           <li><strong>Conforto visual.</strong> Tema escuro com cinzas neutros e contraste medido, sem excesso de estímulo.</li>
           <li><strong>Acessível por padrão.</strong> WCAG 2.2 AA em todo o sistema, com alvos de toque de 48 dp e foco sempre visível.</li>
-          <li><strong>Personalizável.</strong> Doze famílias de cor de destaque, modo OLED, três densidades e três níveis de animação.</li>
+          <li><strong>Personalizável.</strong> Doze famílias de cor de destaque, três fundos (Cinza, Ardósia e OLED), três densidades e três níveis de animação.</li>
           <li><strong>Simples.</strong> Nada decorativo que não informe ou ajude; cor serve para agir e para separar.</li>
           <li><strong>Consistente.</strong> Os mesmos tokens e componentes na Web e no Android, com mudanças feitas num lugar só.</li>
         </ul>
@@ -80,6 +80,9 @@
         <h3>Superfícies</h3>
         <p>Cinzas neutros (R = G = B) um pouco mais claros, em degraus de luminosidade parecidos (L* 8, 17, 21, 27). <code>base</code> é o fundo do app; <code>container</code> é cartão, painel, grupo <em>e barra</em> (superior, inferior, lateral); <code>container-high</code> é o que fica dentro de um container (trilho, chip, cabeçalho de tabela, campo dentro de cartão); <code>elevated</code> flutua. O preto absoluto fica só fora do app.</p>
         <div class="am-escada" id="am-escada"></div>
+        <h4 class="am-sub">Três fundos</h4>
+        <p>A pessoa escolhe o fundo na Aparência, e todas as camadas mudam juntas, com a mesma hierarquia. <strong>Cinza</strong> é a escala neutra acima, o padrão. <strong>Ardósia</strong> é o mesmo cinza com um pouco de azul, como o fundo da 1.3: cada camada tem a luminosidade da camada do Cinza, então os contrastes não mudam, e os contornos também ficam azulados para combinar. <strong>OLED</strong> começa no preto absoluto, com as camadas de cima mais escuras e os mesmos degraus entre elas. A escada acima mostra o fundo que está escolhido agora.</p>
+        <div class="segmentado" role="group" aria-label="Fundo"><button type="button" data-od-definir="superficie=padrao">Cinza</button><button type="button" data-od-definir="superficie=ardosia">Ardósia</button><button type="button" data-od-definir="superficie=oled">OLED</button></div>
       </div>
 
       <div class="am-secao" id="texto-bordas">
@@ -1126,7 +1129,7 @@ Com 10% de sobra: 25,43 m²</p>
     </section>
 
     <footer class="am-rodape">
-      <p><strong>Open Design 2.0</strong></p>
+      <p><strong>Open Design 2.1</strong></p>
       <p>Idealização e design: André. Programação: Claude (Claude Code).</p>
       <p>Licença GPL 3. Fontes Inter, Source Serif 4 e JetBrains Mono (OFL), Symbols Nerd Font (MIT) e ícones Tabler (MIT) com as licenças próprias.</p>
     </footer>

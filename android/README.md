@@ -23,7 +23,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
     setContent {
-        var prefs by rememberOdPreferencias()          // cor de destaque, OLED, toque, animações, densidade
+        var prefs by rememberOdPreferencias()          // cor de destaque, fundo, toque, animações, densidade
         OpenDesignTema(prefs) { App(prefs) { prefs = it } }
     }
 }
@@ -40,7 +40,7 @@ As mesmas escolhas da Web, com as mesmas chaves salvas (`familia`, `superficie`,
 | Escolha | Em `OdPreferencias` | Padrão |
 |---|---|---|
 | Cor de destaque (12 famílias) | `familia = OdCor.Laranja` | Laranja |
-| Modo OLED | `oled = true` | desligado |
+| Fundo | `fundo = OdFundo.Cinza`, `OdFundo.Ardosia` ou `OdFundo.Oled` | Cinza |
 | Profundidade ao toque | `profundidadeAoToque` | ligada |
 | Animações: sem animação, reduzidas, completas | `movimento = OdNivelMovimento.Completo` | `null`: segue o sistema (reduzidas se as animações do Android estiverem desligadas) |
 | Densidade: compacta, padrão, confortável | `densidade = OdDensidade.Equilibrada` | padrão |
@@ -95,7 +95,7 @@ O gerador resolve as variáveis do CSS (inclusive `color-mix` em OKLab), então 
 
 - **Sombras.** Controles e contêineres não têm sombra; quem separa as camadas é a luminosidade das superfícies. Menus, toasts, diálogos e folhas usam `sombra-menu` e `sombra-dialogo` com `Modifier.dropShadow()` e `innerShadow()` do Compose 1.9 (`Modifier.odSombra(OdTema.sombras.menu, forma)`), com as mesmas camadas do CSS.
 - **Cores dinâmicas (Material You).** Não são usadas: as 12 famílias foram medidas para contraste AA e para ficar longe das cores de estado, o que uma cor tirada do papel de parede não garante.
-- **Tema claro.** O Open Design é só escuro; o OLED troca as superfícies pela escala de preto puro.
+- **Tema claro.** O Open Design é só escuro; a Ardósia troca as superfícies por um cinza azulado e o OLED, pela escala de preto puro.
 
 ## Fontes e ícones
 

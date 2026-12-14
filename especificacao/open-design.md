@@ -1,7 +1,7 @@
 # Open Design
 ## Especificação do design system
 
-**Versão:** 2.0
+**Versão:** 2.1.0 (o número vem do arquivo `VERSION`; o que mudou em cada versão está no `CHANGELOG.md`)
 
 **Objetivo:** estabelecer uma linguagem visual e funcional compartilhada entre os projetos Web e Android, mantendo consistência, acessibilidade, personalização e flexibilidade para diferentes tipos de aplicação.
 
@@ -248,6 +248,21 @@ Regras:
   | Elevada | `#404040` | `#2E2E2E` | 1,21 (1,20) |
 
   Por quê: trocar só a base deixava o primeiro degrau 18% mais forte que no padrão (1,46 contra 1,24) e o elevado a 2,03:1 do preto, um salto exagerado. Descer todas as camadas pela mesma diferença dava `#010101`, `#050505`, `#0E0E0E`: degraus de 1,01 a 1,06, invisíveis e engolidos pelo "preto esmagado" das telas OLED com brilho baixo. A escala própria repete os degraus do padrão a partir do preto e põe a primeira camada acima da faixa que a tela esmaga (o Material usa `#121212` pelo mesmo motivo). Todo texto fica com mais contraste que no padrão; `border.control` continua acima de 3:1 em todas as camadas (3,16 no elevado). Sem sombra visível no preto, o contorno do que flutua sobe para 16% (3.6). Validar nos aparelhos com brilho no mínimo: se `#151515` se confundir com o preto, usar `#181818`, `#222222`, `#313131`.
+- **Opção Ardósia.** Com `data-superficie="ardosia"` (no Android, `OdFundo.Ardosia`) todas as superfícies e contornos viram um cinza azulado, como o fundo da 1.3 (`#181A1D`, `#292C30`, `#373B40`). Cada cor tem a mesma luminosidade OKLCH da cor do Cinza no mesmo papel, com croma de 0,009 (base) a 0,014 (contornos fortes) no matiz 255. Texto, famílias, cores semânticas e sombras não mudam.
+
+  | Papel | Cinza | Ardósia |
+  |---|---|---|
+  | Base | `#181818` | `#15181C` |
+  | Container | `#2A2A2A` | `#272A2F` |
+  | Container alto | `#343434` | `#30343A` |
+  | Elevada | `#404040` | `#3C4147` |
+  | `border.subtle` | `#3B3B3B` | `#373C41` |
+  | `border.default` | `#525252` | `#4D5359` |
+  | `border.control` | `#7A7A7A` | `#757B83` |
+  | `border.emphasis` | `#9E9E9E` | `#989FA7` |
+
+  Por quê: como a luminosidade é a mesma, os degraus entre camadas (1,23; 1,17; 1,20) e todos os contrastes de texto e de contorno ficam a menos de 1% dos do Cinza, então nenhuma regra de acessibilidade precisa de exceção. Os contornos acompanham o azul; com contorno neutro sobre fundo azulado, o cinza parecia amarelado. O croma da 1.3 era de 0,007 a 0,010; aqui ele é um pouco maior para que a opção seja visível ao lado do Cinza, sem virar azul.
+- **Os três fundos.** A pessoa escolhe entre Cinza (padrão), Ardósia e OLED. Os três são opções do mesmo tema escuro, com a mesma hierarquia; nenhum componente muda.
 
 ## 3.3 Superfícies flutuantes e modais
 
@@ -1504,12 +1519,12 @@ O tema claro não faz parte desta versão.
 A tela de Aparência (pronta na Web com `data-od-aparencia` e no Android com `OdConteudoAparencia`) oferece, nesta ordem:
 
 - **Cor de destaque:** as doze famílias; Laranja é o padrão.
-- **Modo OLED:** desligado por padrão; a base vira preto absoluto e as outras camadas descem para uma escala própria (3.2).
+- **Fundo:** Cinza (padrão), Ardósia (cinza azulado) ou OLED (a base vira preto absoluto e as outras camadas descem para uma escala própria), num seletor segmentado (3.2).
 - **Profundidade ao toque:** ligada por padrão; botões e cartões encolhem 2% ao serem pressionados (linhas largas, 1%). Desliga sozinha com animações reduzidas ou nenhuma.
 - **Animações:** completas, reduzidas ou sem animação. Sem escolha da pessoa, segue o sistema: reduzidas quando ele pede menos movimento, completas nos outros casos (6.1).
 - **Densidade:** compacta, padrão ou confortável (4.5).
 
-Atributos no `<html>`: `data-familia`, `data-superficie="oled"`, `data-od-toque="fixo"`, `data-movimento="completo|reduzido|nenhum"` e `data-densidade="compacta|equilibrada|arejada"`.
+Atributos no `<html>`: `data-familia`, `data-superficie="padrao|ardosia|oled"`, `data-od-toque="fixo"`, `data-movimento="completo|reduzido|nenhum"` e `data-densidade="compacta|equilibrada|arejada"`.
 
 ---
 
