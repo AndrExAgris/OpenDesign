@@ -419,6 +419,8 @@ object OdMovimento {{
     const val duracaoToastComAcao: Int = 10000
     const val duracaoToque: Int = {px("--duracao-toque")}
     const val atrasoCarregando: Int = {px("--atraso-carregando")}
+    /** Toque que leva a outra tela: o pressionado fica visível por pelo menos isto, contado do toque (6.3). */
+    const val atrasoNavegacao: Int = {px("--atraso-navegacao")}
     val curva = {curva("--motion-easing")}
     val curvaEntrada = {curva("--motion-easing-enter")}
     val curvaSaida = {curva("--motion-easing-exit")}

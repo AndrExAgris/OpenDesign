@@ -364,12 +364,22 @@
     if (t.closest('a[href="#navegacao"], a[href="#painel"], a[href="#cartoes"]') && !t.closest('.am-indice')) e.preventDefault();
   });
 
+  /* ---------- Toque antes de navegar (Fundamentos): o atraso vem do open-design.js; aqui só a troca de tela ---------- */
+  document.addEventListener('click', function (e) {
+    var ir = e.target.closest('[data-am-toque-ir]'); if (!ir) return;
+    var demo = ir.closest('[data-am-toque-demo]'), destino = ir.getAttribute('data-am-toque-ir');
+    var nome = ir.getAttribute('data-am-toque-nome'); if (nome) $('[data-am-toque-titulo]', demo).textContent = nome;
+    $$('[data-am-toque-tela]', demo).forEach(function (t) { t.hidden = t.getAttribute('data-am-toque-tela') !== destino; });
+    if (window.OpenDesign) OpenDesign.vibrar('toque');
+  });
+
   /* ---------- Montagem ---------- */
   function refresh() {
     renderColors(); renderSurfaces(); renderPalettes(); renderType(); renderGeometry();
     renderCharts(); $$('.am-snack').forEach(function (t) { t.remove(); });
   }
   function init() {
+    $$('[data-am-ir]').forEach(function (el) { el.setAttribute('data-od-navega', ''); });
     renderIcons(); renderMatrices(); renderCategories(); renderCharts(); renderBoard(); setupPhones();
     refresh(); buildIndex(); icons(document);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { renderType(); });

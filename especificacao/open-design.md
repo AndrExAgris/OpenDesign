@@ -625,7 +625,7 @@ Não utilizar animações grandes, efeitos exagerados ou movimentos permanentes 
 ## 6.1 Princípios
 
 - Hover: transição curta de cor e borda.
-- Pressed: resposta visual imediata.
+- Pressed: resposta visual imediata, antes de qualquer navegação (6.3).
 - Seleção: mudança discreta.
 - Expansão: revelar conteúdo sem deslocamentos grandes.
 - Navegação: curta e funcional.
@@ -658,6 +658,19 @@ Respeitar `prefers-reduced-motion` na Web e as configurações equivalentes no A
 - Hover e pressionado usam `motion.fast`; abrir menus e trocar abas, `motion.normal`; folhas e diálogos, `motion.slow`; resultado de partida, `motion.special`.
 - Com movimento reduzido: sem deslocamento, escala ou paralaxe; só esmaecer, em até `motion.fast`. Indicadores de progresso continuam (são informação), mas sem pulsar.
 - Nada pisca mais de 3 vezes por segundo (WCAG 2.3.1).
+
+## 6.3 Toque antes de navegar
+
+O pressionado é a prova de que o toque foi recebido. Quando o toque abre outra tela, a tela nova não pode chegar antes dele.
+
+- **O pressionado aparece no mesmo quadro do toque**, sem atraso. No Android, o `clickable` dentro de uma lista rolável espera cerca de 100 ms antes de marcar o pressionado, e no navegador móvel o `:active` também espera; os componentes observam o dedo por conta própria e marcam na hora. Se o dedo andar além da margem de toque (é rolagem), o pressionado some.
+- **A navegação só começa depois que o pressionado ficou visível** por `--atraso-navegacao` (100 ms), contado do toque. Quem segurou mais que isso navega assim que solta, sem espera nenhuma; num toque rápido, a espera é o que falta para completar os 100 ms. Assim o app não parece mais lento.
+- **Enquanto espera, o elemento continua pressionado** e um segundo toque é ignorado (não abre a tela duas vezes).
+- **Vale para todo toque que leva a outra tela:** cartões de atalho, atalhos, linhas com seta, botões que abrem subtela, folha ou diálogo e o Voltar da barra superior. Ação que fica na mesma tela (alternar, contar, salvar) é imediata.
+- Vale com qualquer nível de animação e com a profundidade ao toque desligada: sem profundidade, o pressionado é a camada de 12% (ou a cor de pressionado do primário).
+- Teclado e leitor de tela: a ação é a mesma, com o elemento marcado como pressionado durante a espera.
+
+Na Web, o `open-design.js` aplica a regra sozinho: a classe `.od-pressionado` repete o visual do `:active` desde o `pointerdown`, e links, `data-od-ir`, `data-od-voltar` e `data-od-navega` esperam o atraso. No Compose, `OdBotao(navega = true)`, `OdBotaoIcone(navega = true)`, `OdCartaoAtalho` e `OdAtalho` (que navegam por padrão), `OdLinhaValor` e `Modifier.odClicavel(aoClicar, navega = true)` no lugar de `Modifier.clickable`.
 
 ---
 
@@ -731,7 +744,7 @@ Camadas de estado: `state.hover` é branco a 8% e `state.pressed` é branco a 12
 |---|---|
 | Default | Estilo padrão do componente. |
 | Hover | Alteração discreta de cor ou borda. |
-| Pressed | Feedback visual imediato. |
+| Pressed | Feedback visual imediato, no mesmo quadro do toque; se o toque abre outra tela, ela espera o pressionado aparecer (6.3). |
 | Focus | Anel de foco independente da família cromática. |
 | Selected | Container tonal ou indicador persistente. |
 | Disabled | Neutros, sem interação. |

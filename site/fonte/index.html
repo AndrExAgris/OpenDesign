@@ -148,6 +148,22 @@
         <div class="am-linha" style="margin-bottom: var(--e-4)" id="am-tamanhos-icone"></div>
         <div class="am-icones" id="am-icones"></div>
       </div>
+
+      <div class="am-secao" id="toque">
+        <h3>Toque antes de navegar <span class="am-regra" title="J1: todo toque tem resposta visual.">J1</span></h3>
+        <p>O pressionado aparece no mesmo quadro do toque. Se o toque abre outra tela, ela só entra depois que o pressionado ficou visível por <code>--atraso-navegacao</code> (100 ms, contados do toque). Quem segura mais que isso navega assim que solta; num toque rápido, a espera é só o que falta para completar os 100 ms. Enquanto espera, o elemento continua pressionado e um segundo toque é ignorado.</p>
+        <p class="am-nota">Toque num cartão: ele afunda, e só então a tela nova entra. O Voltar segue a mesma regra. Ação que fica na mesma tela (alternar, contar, salvar) é imediata.</p>
+        <div class="am-toque-demo" data-am-toque-demo>
+          <div data-am-toque-tela="lista">
+            <ul class="grade-atalhos" data-colunas="2"><li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="teal" style="--cor-categoria:var(--primitive-color-teal-action)" type="button" data-od-navega data-am-toque-ir="detalhe" data-am-toque-nome="Régua"><span class="quadro-icone"><svg class="icone" data-i="ruler-measure"></svg></span><span class="cartao-atalho-nome">Régua</span><span class="cartao-atalho-descricao">Medir na tela</span></button></li><li><button class="cartao-atalho cartao-atalho-quadro" data-categoria="plum" style="--cor-categoria:var(--primitive-color-plum-action)" type="button" data-od-navega data-am-toque-ir="detalhe" data-am-toque-nome="Afinador"><span class="quadro-icone"><svg class="icone" data-i="wave-sine"></svg></span><span class="cartao-atalho-nome">Afinador</span><span class="cartao-atalho-descricao">Nota do microfone</span></button></li></ul>
+          </div>
+          <div data-am-toque-tela="detalhe" hidden>
+            <header class="barra-superior"><button class="botao botao-terciario botao-icone" aria-label="Voltar" type="button" data-od-navega data-am-toque-ir="lista"><svg class="icone" data-i="arrow-left"></svg></button><div class="contexto"><h1 data-am-toque-titulo>Régua</h1></div></header>
+            <p class="texto-2" style="padding:var(--e-4)">A tela nova entrou depois do pressionado. Toque em Voltar para repetir.</p>
+          </div>
+        </div>
+        <p class="am-nota" style="margin-top:var(--e-4)">Linha do tempo: o dedo toca e o pressionado aparece no mesmo quadro (camada de 12% e, com a profundidade ao toque, 98%). Ao soltar, se já passaram 100 ms, a tela nova entra na hora; senão, entra quando completar 100 ms. Se o dedo andar além da margem de toque (rolagem), o pressionado some e nada abre.</p>
+      </div>
     </section>
 
     <!-- ====================================================== COMPONENTES -->

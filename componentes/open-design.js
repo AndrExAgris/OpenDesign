@@ -484,6 +484,48 @@
     try { if (navigator.vibrate) navigator.vibrate(typeof evento === 'string' ? (VIBRAR[evento] || 15) : evento); } catch (e) { /* sem vibração */ }
   }
 
+  /* Toque antes de navegar (6.3 da especificação). O pressionado aparece no pointerdown, no mesmo quadro (o :active do
+     navegador móvel espera para saber se é rolagem): a classe .od-pressionado repete o visual do :active.
+     Toque que leva a outra tela (link, data-od-ir, data-od-voltar ou data-od-navega) só navega depois que o pressionado
+     ficou visível por --atraso-navegacao, contado do pointerdown; quem segurou mais que isso navega na hora. */
+  var TOCAVEIS = '.botao, .cartao-atalho, .cartao-opcao, .chip, .chip-opcao, .atalho, .linha-item-abrir, .linha-config, .fab, .nav-inferior a, .stepper button, [data-od-navega]';
+  var NAVEGA = '[data-od-navega], [data-od-ir], [data-od-voltar], a[href]:not([href^="#"]):not([target]):not([download])';
+  var toque = { el: null, inicio: 0, x: 0, y: 0 };
+  function msAtrasoNavegacao() {
+    var v = parseFloat(getComputedStyle(raiz).getPropertyValue('--atraso-navegacao'));
+    return isNaN(v) ? 100 : v;
+  }
+  function soltar(el) { if (el && !el._odNavegando) el.classList.remove('od-pressionado'); }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    var el = e.target.closest && e.target.closest(TOCAVEIS);
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+    soltar(toque.el);
+    toque = { el: el, inicio: performance.now(), x: e.clientX, y: e.clientY };
+    el.classList.add('od-pressionado');
+  }, true);
+  document.addEventListener('pointermove', function (e) {
+    if (toque.el && Math.abs(e.clientX - toque.x) + Math.abs(e.clientY - toque.y) > 10) { soltar(toque.el); toque.el = null; }
+  }, true);
+  ['pointerup', 'pointercancel'].forEach(function (tipo) {
+    document.addEventListener(tipo, function () { var el = toque.el; if (el) setTimeout(function () { soltar(el); }, 0); }, true);
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest(NAVEGA);
+    if (!el || el._odLiberado || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (el._odNavegando) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    var agora = performance.now();
+    var inicio = toque.el && el.contains(toque.el) || toque.el === el ? toque.inicio : agora;
+    var falta = msAtrasoNavegacao() - (agora - inicio);
+    if (falta <= 0) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    el._odNavegando = true; el.classList.add('od-pressionado');
+    setTimeout(function () {
+      el._odNavegando = false; el._odLiberado = true;
+      try { el.click(); } finally { el._odLiberado = false; el.classList.remove('od-pressionado'); }
+    }, falta);
+  }, true);
+
   window.OpenDesign = { preferencias: copia, definir: definir, toast: toast, abrirDialogo: function (id) { abrirDialogo(typeof id === 'string' ? document.getElementById(id) : id); }, fecharDialogo: function (id, v) { fecharDialogo(typeof id === 'string' ? document.getElementById(id) : id, v); }, irPara: irPara, restaurar: restaurar, montarAparencia: function (refazer) { montarAparencia(refazer); marcar(); }, atualizarDeslizantes: function (raizEl) { deslizantes(raizEl); duplos(raizEl); }, textoSobre: tintaSobre, vibrar: vibrar };
   aplicar();
   document.addEventListener('DOMContentLoaded', marcar);
