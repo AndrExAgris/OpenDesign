@@ -281,7 +281,7 @@ def construtor(fundo, extra=None):
         opcaoFundo = OdFundo.{fundo},
 {papeis(extra)}        escalaReferencia = p.texto,
         primaria = p,
-        secundaria = familias[OdCor.VerdePetroleo.ordinal],
+        secundaria = familias[secundaria.ordinal],
         sucesso = {semantica("success", extra)},
         erro = {semantica("error", extra)},
         aviso = {semantica("warning", extra)},
@@ -291,8 +291,11 @@ def construtor(fundo, extra=None):
     )'''
 
 
-k.append(f'''/** Monta as cores com a família e o fundo escolhidos (3.2): Cinza (padrão), Ardósia (cinza azulado) ou OLED (preto). */
-fun odCores(familia: OdCor = OdCor.Laranja, fundo: OdFundo = OdFundo.Cinza, familiaPersonalizada: OdFamilia? = null): OdCores {{
+k.append(f'''/**
+ * Monta as cores com a família e o fundo escolhidos (3.2): Cinza (padrão), Ardósia (cinza azulado) ou OLED (preto).
+ * secundaria é a família complementar (padrão: Verde-petróleo), escolhida na Aparência desde a 2.2.0.
+ */
+fun odCores(familia: OdCor = OdCor.Laranja, fundo: OdFundo = OdFundo.Cinza, familiaPersonalizada: OdFamilia? = null, secundaria: OdCor = OdCor.VerdePetroleo): OdCores {{
     val p = familiaPersonalizada ?: familias[familia.ordinal]
     return when (fundo) {{
         OdFundo.Cinza -> {construtor("Cinza")}
@@ -302,8 +305,8 @@ fun odCores(familia: OdCor = OdCor.Laranja, fundo: OdFundo = OdFundo.Cinza, fami
 }}
 
 /** Forma da 2.0: oled = true é o fundo OLED; false, o Cinza. */
-fun odCores(familia: OdCor, oled: Boolean, familiaPersonalizada: OdFamilia? = null): OdCores =
-    odCores(familia, if (oled) OdFundo.Oled else OdFundo.Cinza, familiaPersonalizada)
+fun odCores(familia: OdCor, oled: Boolean, familiaPersonalizada: OdFamilia? = null, secundaria: OdCor = OdCor.VerdePetroleo): OdCores =
+    odCores(familia, if (oled) OdFundo.Oled else OdFundo.Cinza, familiaPersonalizada, secundaria)
 ''')
 (SAIDA / "GeradoCores.kt").write_text("".join(k))
 

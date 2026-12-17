@@ -102,7 +102,7 @@ for k in SEMANTICAS:
           f"  --feedback-{k}-on-solid: var(--text-inverse);"]
 r += [
     "",
-    "  /* Identidade padrão: Orange (primária) e Teal (complementar). <html data-familia=\"violet\"> troca a primária. */",
+    "  /* Identidade padrão: Orange (primária) e Teal (complementar). <html data-familia=\"violet\"> troca a primária; data-secundaria, a complementar. */",
 ]
 for papel, fam in (("primary", "orange"), ("secondary", "teal")):
     r += [f"  --action-{papel}-background: var(--primitive-color-{fam}-action);", f"  --action-{papel}-background-hover: var(--primitive-color-{fam}-action-hover);",
@@ -149,6 +149,14 @@ for f in FAMILIAS:
                f'--action-primary-background-pressed: var(--primitive-color-{i}-action-pressed); --action-primary-foreground: var(--primitive-color-{i}-on-action); '
                f'--accent-primary-foreground: var(--primitive-color-{i}-accent); --container-primary-background: var(--primitive-color-{i}-container); '
                f'--container-primary-foreground: var(--primitive-color-{i}-on-container); }}')
+# Cor secundária escolhida (data-secundaria, 2.2.0): os mesmos papéis da primária, para a complementar.
+css.append('/* Cor secundária (13): <html data-secundaria="violet"> troca a complementar (padrão: teal). */')
+for f in FAMILIAS:
+    i = f[0]
+    css.append(f':root[data-secundaria="{i}"] {{ --action-secondary-background: var(--primitive-color-{i}-action); --action-secondary-background-hover: var(--primitive-color-{i}-action-hover); '
+               f'--action-secondary-background-pressed: var(--primitive-color-{i}-action-pressed); --action-secondary-foreground: var(--primitive-color-{i}-on-action); '
+               f'--accent-secondary-foreground: var(--primitive-color-{i}-accent); --container-secondary-background: var(--primitive-color-{i}-container); '
+               f'--container-secondary-foreground: var(--primitive-color-{i}-on-container); }}')
 css.append('/* Opção OLED (3.2): escala própria, com degraus como os do padrão (1,15; 1,11; 1,21) a partir do preto.')
 css.append('   A primeira camada fica acima da faixa em que a tela OLED esmaga os pretos. Sem sombra visível no preto, o contorno do que flutua sobe para 16%. */')
 css.append(':root[data-superficie="oled"] { --surface-base: #000000; --surface-container: #151515; --surface-container-high: #1F1F1F; --surface-elevated: #2E2E2E; --border-overlay: rgb(255 255 255 / 0.16); }')

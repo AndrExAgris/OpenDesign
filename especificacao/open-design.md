@@ -1519,12 +1519,13 @@ O tema claro não faz parte desta versão.
 A tela de Aparência (pronta na Web com `data-od-aparencia` e no Android com `OdConteudoAparencia`) oferece, nesta ordem:
 
 - **Cor de destaque:** as doze famílias; Laranja é o padrão.
+- **Cor secundária:** a família complementar (selos, etiquetas e ícones de apoio, segundo grupo de progresso), entre as mesmas doze; Verde-petróleo é o padrão. Pode ser igual à de destaque.
 - **Fundo:** Cinza (padrão), Ardósia (cinza azulado) ou OLED (a base vira preto absoluto e as outras camadas descem para uma escala própria), num seletor segmentado (3.2).
 - **Profundidade ao toque:** ligada por padrão; botões e cartões encolhem 2% ao serem pressionados (linhas largas, 1%). Desliga sozinha com animações reduzidas ou nenhuma.
 - **Animações:** completas, reduzidas ou sem animação. Sem escolha da pessoa, segue o sistema: reduzidas quando ele pede menos movimento, completas nos outros casos (6.1).
 - **Densidade:** compacta, padrão ou confortável (4.5).
 
-Atributos no `<html>`: `data-familia`, `data-superficie="padrao|ardosia|oled"`, `data-od-toque="fixo"`, `data-movimento="completo|reduzido|nenhum"` e `data-densidade="compacta|equilibrada|arejada"`.
+Atributos no `<html>`: `data-familia`, `data-secundaria`, `data-superficie="padrao|ardosia|oled"`, `data-od-toque="fixo"`, `data-movimento="completo|reduzido|nenhum"` e `data-densidade="compacta|equilibrada|arejada"`.
 
 ---
 

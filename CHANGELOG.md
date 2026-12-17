@@ -15,6 +15,20 @@ Depois faça o que a seção **Nos projetos** de cada versão pede, de cima para
 
 Este arquivo fica só no repositório; o site de amostra não mostra o changelog.
 
+## 2.2.0 (17/12/2026)
+
+### Mudou
+
+- **Cor secundária na Aparência.** Além da cor de destaque, a pessoa escolhe a cor secundária (a família complementar), entre as mesmas doze famílias; o padrão continua Verde-petróleo (especificação, 13).
+- **Web:** nova preferência `secundaria` (guardada com as outras) e o atributo `data-secundaria` no `<html>`, que troca os tokens `--action-secondary-*`, `--accent-secondary-foreground` e `--container-secondary-*` (e, com eles, `--secundaria`, `--secundaria-texto` e `--secundaria-fundo`). O projeto pode declarar outro padrão com `data-secundaria` no `<html>`, como faz com `data-familia`.
+- **Android:** `OdPreferencias` ganha `familiaSecundaria` (padrão `OdCor.VerdePetroleo`, no fim do construtor), guardada com a chave `secundaria`; `odCores` ganha o parâmetro `secundaria`, também no fim. `OdConteudoAparencia` mostra a linha "Cor secundária".
+
+### Nos projetos
+
+1. Reinstale a cópia com `instalar.py`.
+2. Quem usa `data-od-aparencia` (Web) ou `OdConteudoAparencia`/`OdTelaConfiguracoes` (Android) já ganha a escolha. Uma Aparência feita à mão pode acrescentar os botões `data-od-definir="secundaria=<família>"`.
+3. Cor fixa que imita a secundária (por exemplo o verde-petróleo escrito no código em vez de `--secundaria` ou `cores.secundaria`) não muda com a escolha: troque pelo token.
+
 ## 2.1.0 (14/12/2026)
 
 ### Mudou
